@@ -234,3 +234,384 @@ says: Leave the grey-stone wells alone. Those were never ours to draw.
 says: Dunehaven waters anybody. Red, Blue, or dusty. It is the only place that does.
 says: Over the Scar by daylight, never at dusk. The sand moves at dusk.
 says: I counted twelve wagons into the dunes once. I do not count wagons any more.
+
+# ---------------- (polish1 F4) SUNSCAR'S PEOPLE AND QUESTS AS A COUNTRY ----------------
+# People: data/fantasy/places/sunscar.json. Quests: data/fantasy/quests/sunscar.json (7 main sm1-sm7, 18 side ss01-ss18).
+# Story: diary/DESIGN_SUNSCAR.md. Every line is a placeholder for the director.
+# RULE (director 2026-11-27): only the hero (the ragged stranger, Corin) and the entity know of the loops or the future.
+# Nobody else's lines may hint at it. A quest's `done` line is spoken by the person who GAVE the quest.
+# Caravan-master Tarek and Glasswright Noor use their entries above (they stand in Dunehaven). The Tallyman and the
+# Seventh Tally use their entries in 1_amberfield.txt. The old world's quests m16-m19 above are not used in the country.
+
+[person corin_firstwell]
+# WHO: Corin, the ragged stranger (the hero: the only person who knows). At Firstwell, just inside the border.
+name: Corin
+greeting: Three countries, and I did not guess one ending. I have stopped guessing.
+
+[person corin_stillwater]
+# WHO: Corin again, at Stillwater among the Bannerless.
+name: Corin
+greeting: I came ahead. I am trying to walk beside you instead of in front.
+
+[person corin_saltstair]
+# WHO: Corin again, at Saltstair by the Greenwald ferry, once the chapter is done.
+name: Corin
+greeting: They turned their spears for you. I do not know what that makes next, and I find I do not mind. North. The Queen has had time to think.
+
+[person driver_qasim]
+# WHO: Qasim, a caravan driver whose wagons are stranded at Firstwell's capped well.
+name: Driver Qasim
+greeting: Eleven days of sand behind us and a lid on the well in front. Sit. There is shade, at least.
+
+[person red_scout]
+# WHO: a scout of the Red Banner, at Firstwell.
+name: Red Banner Scout
+greeting: Stand where I can see your hands, outsider. The Blue are across the well.
+
+[person blue_scout]
+# WHO: a scout of the Blue Banner, at Firstwell.
+name: Blue Banner Scout
+greeting: Whatever she told you, ask her how it was done. She cannot say. Neither can I.
+
+[person hadiya_wellkeeper]
+# WHO: Hadiya, keeper of Firstwell's well.
+name: Well-keeper Hadiya
+greeting: My mother kept this well, and hers. None of them ever had to explain a lid.
+
+[person salma_warden]
+# WHO: Salma, water-warden of Dunehaven, who shares the stream out under the truce.
+name: Water-warden Salma
+greeting: Red jars on the left bank, Blue on the right, and nobody looks across. That is the truce.
+
+[person safiya]
+# WHO: War-Mother Safiya, who leads the Red Banner.
+name: War-Mother Safiya
+greeting: You are in my camp with your head on. Thank the truce-town's token, not me.
+
+[person safiya_field]
+# WHO: War-Mother Safiya again, on The Reddening on the last day of the chapter.
+name: War-Mother Safiya
+greeting: I have stood on this field forty times. Never once to listen.
+
+[person harun_red]
+# WHO: Old Harun, who keeps the Red Banner's wounded.
+name: Old Harun
+greeting: I mend what the Reddening sends back. It sends back less each year.
+
+[person idris]
+# WHO: Spear-Captain Idris, who leads the Blue Banner.
+name: Spear-Captain Idris
+greeting: Speak plainly. I have had a year of people speaking carefully.
+
+[person idris_field]
+# WHO: Spear-Captain Idris again, on The Reddening on the last day of the chapter.
+name: Spear-Captain Idris
+greeting: Both lines drawn and nobody moving. I do not know the drill for this.
+
+[person nasrin_blue]
+# WHO: Nasrin, the Blue Banner's provisioner at Spearwater.
+name: Nasrin of Spearwater
+greeting: The lake feeds the camp and the camp guards the lake. It is a simple life until someone lids a well.
+
+[person yara]
+# WHO: Yara, once of the Red Banner, who speaks for the Bannerless at Stillwater.
+name: Yara
+greeting: If a Banner sent you, we are already dead. So I will assume one did not.
+
+[person yara_field]
+# WHO: Yara again, standing between the lines on The Reddening on the last day of the chapter.
+name: Yara
+greeting: I am standing where I swore I would never stand again. It is quieter than I remember.
+
+[person bashir]
+# WHO: Bashir, called Kestrel-Eye, once of the Blue Banner, who speaks for the Bannerless with Yara.
+name: Kestrel-Eye Bashir
+greeting: Red and Blue share one fire here. It turns out we argue about the same things.
+
+[person omar_shelter]
+# WHO: Omar, who keeps the caravan shelter at Thirstmark's capped well.
+name: Omar of Thirstmark
+greeting: The well is lidded and the name finally fits. Come in out of the sun.
+
+[person lubna_ferry]
+# WHO: Lubna, who keeps the ferry landing at Hornhead.
+name: Lubna of Hornhead
+greeting: The ferry goes to Amberfield when the wind lets it. Lately more people want to leave than arrive.
+
+[person farid_stairs]
+# WHO: Farid, who keeps the cliff stair down to the Greenwald ferry at Saltstair.
+name: Farid of Saltstair
+greeting: Two hundred steps down to the ferry and I have swept every one. Mind the scorpions, they do not sweep.
+
+[person samir_beacon]
+# WHO: Samir, keeper of the beacon at Horn's End.
+name: Beacon-keeper Samir
+greeting: Last light in the country. After me it is only water.
+
+[person zaina_hunter]
+# WHO: Zaina, a hunter at Dry Run on the green south shore.
+name: Zaina of Dry Run
+greeting: Green shore, dry name. The antelope come down to graze and the crabs come up to argue.
+
+[person rafiq_pass]
+# WHO: Sergeant Rafiq, one of Tarek's caravan guards, who holds the watch at Scar Pass.
+name: Sergeant Rafiq
+greeting: One road over the Scar and I am standing on it. Red or Blue, you pass at a walk.
+
+[person jalila_cutter]
+# WHO: Jalila, who runs the sunstone diggings at Sunstone Cut.
+name: Jalila the Cutter
+greeting: Sunstone comes out of the rock warm. Leave it in your pocket and it will keep you warm all night.
+
+[quest sm1]
+# CHAPTER 4, main step 1 (THE FIRST WELL). GIVEN BY: Corin (Firstwell). NEEDS FIRST: bm7. ADVISED: Magic 18. REWARD: 700 Magic xp, 3 x Health Draught.
+title: The First Well
+hint: Inside the Sunscar border by the Dustgate road, a caravan has stopped beside a well and cannot go on.
+offer: Three countries, and I guessed none of them. I will not guess this one. There is a caravan dying beside a well it cannot open, and two patrols shouting over it. Start there. Tell me what you would do, and I will follow you for once.
+step 1: Speak to Driver Qasim at the well
+says 1: Eleven days from Dunehaven on full jars, and this well was to fill them again. Look at it. Glass, fused right over the shaft, and still warm when we found it. My oxen will not see morning.
+step 2: Draw water for the caravan: cast Water three times
+step 3: Speak to the Red Banner Scout
+says 3: Do not waste pity on the Blue. This is how they fight now. They cannot break us on the Reddening, so they lid our wells in the dark.
+step 4: Speak to the Blue Banner Scout
+says 4: She told you we did it. Naturally. Ask her how a Blue rider melts sand into glass in one night. Then ask us, because somebody can, and it is not us.
+done: You gave them water before you asked who was to blame. I had forgotten that was a choice.
+
+[quest sm2]
+# CHAPTER 4, main step 2 (TWO ANSWERS). GIVEN BY: the Blue Banner Scout (Firstwell). NEEDS FIRST: sm1. ADVISED: Magic 19. REWARD: 750 Magic xp.
+title: Two Answers
+hint: At Firstwell both Banners' scouts swear the other side sealed the well.
+offer: You will not believe me, and you should not believe her. Ride to both camps and hear it from the ones who give the orders. The Red are nearer, north past the Reddening. Then tell Spear-Captain Idris his scout is still at the well.
+step 1: Go to the Camp of the Red Banner
+step 2: Speak to War-Mother Safiya
+says 2: Six of my wells wear glass. Six. I buried a daughter on the Reddening and thought I knew how low the Blue would stoop. Go and ask Idris to his face. I would like to know if he can still lie.
+step 3: Go to the Camp of the Blue Banner
+step 4: Speak to Spear-Captain Idris
+says 4: Seven of ours. One more than hers, if she is counting, and she is always counting. I did not seal them. I cannot. Nobody in this camp can make glass. I am tired, outsider.
+done: So they both swore it. I thought they would. I half hoped one of them would not.
+
+[quest sm3]
+# CHAPTER 4, main step 3 (THE TRUCE TOWN). GIVEN BY: Spear-Captain Idris. NEEDS FIRST: sm2. ADVISED: Magic 20. REWARD: 800 Magic xp, 3 x Mana Tonic.
+title: The Truce Town
+hint: Spear-Captain Idris says one man sells water to both Banners and loves neither.
+offer: Dunehaven keeps the truce because it keeps the water. Caravan-master Tarek hears everything that crosses the sand. Go west over the Scar. If he will not speak to an outsider, tell him a thirsty man sent you.
+step 1: Cross Scar Pass to Dunehaven
+step 2: Speak to Caravan-master Tarek
+says 2: An outsider with a ragged friend. I know your friend. He turned my caravan back once, a day before the dunes took the road. Twelve wagons did not turn. I owe him, so I will owe you. But first earn your water like anyone. Scorpions are at the stream.
+step 3: Clear dune scorpions for Dunehaven
+step 4: Return to Caravan-master Tarek
+says 4: Good. Now what I would never say to a Banner. There are deserters. Red and Blue together, if you can picture it. One of them swears she watched a well close. Both sides would kill her for saying so.
+done: Tarek spoke to you. Then you have heard more than I have in a year.
+
+[quest sm4]
+# CHAPTER 4, main step 4 (THE BANNERLESS). GIVEN BY: Caravan-master Tarek. NEEDS FIRST: sm3. ADVISED: Magic 21. REWARD: 850 Magic xp, 3 x Health Draught.
+title: The Bannerless
+hint: Tarek knows of deserters from both Banners who camp at a spring on no well-road.
+offer: They call themselves the Bannerless. They camp at a spring called Stillwater, far west, past Thirstmark, on no road of mine. Go quietly. If either Banner follows you there, I have killed them.
+step 1: Find Stillwater in the far west
+step 2: Speak to Corin at Stillwater
+says 2: I came ahead. They do not trust me, I talk like a man who knows too much. They might trust you. What do we ask them? No. You ask. I will listen.
+step 3: Speak to Yara
+says 3: I rode with the Red nine years. I had the night watch at Sixth Well. No rider came. The sand rose in the shaft like water coming to the boil, and went still, and it was glass. I ran. A Banner does not forgive running.
+step 4: Clear sand wraiths from the West Sands
+step 5: Speak to Kestrel-Eye Bashir
+says 5: I was Blue. I saw the same at one of ours, and the ground hummed first. Something goes under us from well to well. It always comes back to one place, where the star fell.
+done: You found them and nobody followed. I will sleep a little better, and I do not sleep well.
+
+[quest sm5]
+# CHAPTER 4, main step 5 (THE MAW). GIVEN BY: Kestrel-Eye Bashir. NEEDS FIRST: sm4. ADVISED: Magic 24. REWARD: 1400 Magic xp, 1 x Ochre Pigment, one more element slot.
+title: Glassmaw
+hint: The Bannerless say whatever seals the wells always returns to the dunes under the peak.
+offer: Under the peak, above the round water where the star fell, the dunes are full of glass. That is its ground. The wraiths gather there before it wakes. We will not fight for a Banner. For a well, perhaps. But you go first.
+step 1: Clear sand wraiths in the Glass Dunes
+step 2: Go to Glassmaw's Pit
+step 3: Defeat Glassmaw
+done: The ground has stopped humming. Ochre, the colour of this country at peace. I have never seen it at peace.
+
+[quest sm6]
+# CHAPTER 4, main step 6 (THE COUNT AT THE GREY STONES). GIVEN BY: Glasswright Noor (Dunehaven, beside the pit where sm5 ends). NEEDS FIRST: sm5. ADVISED: Magic 24. REWARD: 600 Magic xp.
+title: The Count at the Grey Stones
+hint: In Dunehaven the glasswright has news from the well road.
+offer: The Maw is dead and the lids are still on. Glass does not heal. And grey men are on the well road, counting the grey stones as they do every dry season. They began at Firstwell. I would hear that count if I were you.
+step 1: Return to Firstwell
+step 2: Speak to the Tallyman at the well
+says 2: Grey stones, forty. Lids, thirteen, and no more coming. The share is short. It was short in the wheat, in the wood and in the salt, and now it is short in the water. You again.
+step 3: Speak to Well-keeper Hadiya
+says 3: He counted our well as if it were already his. Then a grey rider went north, toward the Reddening. Both Banners are drawn up there today. And the Bannerless went too, outsider. On foot. With no spears.
+done: Thirteen lids and none new. Then they can be broken, one well at a time. Bring me a hammer and a year.
+
+[quest sm7]
+# CHAPTER 4, main step 7 (THE BANNERS TURN), the end of Sunscar's chapter. GIVEN BY: Well-keeper Hadiya. NEEDS FIRST: sm6. ADVISED: Magic 25.
+# REWARD: 1200 Magic xp, 4 x Health Draught, 4 x Mana Tonic. Once this is done the Banners no longer fight on The Reddening (director 2026-11-28).
+title: The Banners Turn
+hint: Both Banners are drawn up on The Reddening, and a grey rider has gone to meet them.
+offer: Go to the Reddening. Whatever is said there today is said about our water, and nobody from a well has ever been asked.
+step 1: Go to The Reddening
+step 2: Speak to Yara, between the lines
+says 2: We walked out between them. Nobody loosed. I told them what I saw at Sixth Well, and a Blue man beside me told them the same of theirs. They are listening. I did not think they could.
+step 3: Hear the Seventh Tally
+says 3: The share is short. The one who made it short is standing here. Give us the outsider and the wells need not concern you. It is a fair price. It is always a fair price.
+step 4: Hear War-Mother Safiya
+says 4: You ask a Banner to hand over a guest who gave water to a dying caravan before asking its colour. I have fought the Blue all my life over wells that you were sealing. No.
+step 5: Hear Spear-Captain Idris
+says 5: For once the Red speaks for me. Spears, both lines, toward the grey. Outsider, there is a ferry at Saltstair and riders of both colours to see you to it. Go, before we remember that we hate each other.
+done: They turned their spears the same way. I am going home to tell my well.
+
+[quest ss01]
+# SIDE, A COMMISSION. GIVEN BY: Glasswright Noor (Dunehaven). NEEDS FIRST: sm3. She takes 6 sunstone and 4 palm logs and forges the staff
+# (director 2026-11-28: the Sunstone Staff is commissioned from Noor). REWARD: 1 x Sunstone Staff.
+title: The Sunstone Staff
+hint: Glasswright Noor in Dunehaven makes staffs for those who bring her the stone.
+offer: Sunstone holds a spell the way a jar holds water, and I can set six of them in palm wood so they hold yours. Bring me the stone and the wood. The fire and the hands are mine.
+step 1: Bring sunstone to Glasswright Noor
+step 2: Bring palm logs to Glasswright Noor
+done: There. Warm in the hand, is it not? It will stay warm. Do not thank me, tell people who made it.
+
+[quest ss02]
+# SIDE. GIVEN BY: Water-warden Salma (Dunehaven). NEEDS FIRST: sm5. ADVISED: Magic 25. REWARD: 1000 Magic xp, 4 x Mana Tonic.
+# Glassmaw's echo: the binding still trying to seal. Only the echo counts, not Glassmaw itself.
+title: A Hum in the Stream
+hint: Dunehaven's water-warden says the stream has started to hum again at dusk.
+offer: At dusk the stream shivers in its bed, the way it did before the lids came. Something pale is in the pit under the peak where the Maw died. I will not have my stream lidded.
+step 1: Bring down Glassmaw's echo in its pit
+done: The stream lay still tonight. It will come again, they say. Then so will you, I hope.
+
+[quest ss03]
+# SIDE. GIVEN BY: Driver Qasim (Firstwell). NEEDS FIRST: sm1. REWARD: 500 Magic xp.
+title: Twelve Wagons West
+hint: The driver at Firstwell must take his caravan over the Scar and does not know if the road is open.
+offer: My wagons can move now, thanks to you, but I will not take them blind over the Scar. Walk the road for me. Past the sunstone diggings and up to the pass. Ask the sergeant there if wheels can cross.
+step 1: Walk the road to Sunstone Cut
+step 2: Climb to Scar Pass
+step 3: Speak to Sergeant Rafiq
+says 3: Wheels? At a walk, with the brakes on, and nobody sings. Tell your driver I will hold the road for him till dusk.
+done: Open, at a walk. That is the best news I have had since the lid. We roll at first light.
+
+[quest ss04]
+# SIDE. GIVEN BY: Well-keeper Hadiya (Firstwell). NEEDS FIRST: sm1. REWARD: 520 Magic xp, 4 x Bread.
+title: The Well Road
+hint: The keeper of Firstwell says scorpions have taken the road since the caravans stopped.
+offer: When wagons ran, the wheels kept the scorpions off the road. No wagons now. Clear the Well Road and somebody might risk it again.
+step 1: Clear dune scorpions on the Well Road
+done: A clear road and a dry well. One of the two is mended. Take bread, I have more bread than water.
+
+[quest ss05]
+# SIDE. GIVEN BY: Old Harun (Camp of the Red Banner). NEEDS FIRST: sm2. REWARD: 560 Magic xp.
+title: What Follows the Wounded
+hint: In the Red camp, the old man who tends the wounded says the dead of the sands come for them.
+offer: Sand wraiths follow the smell of the hurt. They circle my tents at night and the wounded will not sleep. I am too old to chase a thing with no feet.
+step 1: Put down sand wraiths
+done: They slept tonight. So did I. You are a strange guest for a Banner to have.
+
+[quest ss06]
+# SIDE. GIVEN BY: Old Harun (Camp of the Red Banner). NEEDS FIRST: ss05. REWARD: 520 Farming xp, 3 x Health Draught.
+title: Sunpetal
+hint: Old Harun in the Red camp is out of the one flower that closes a spear wound.
+offer: Sunpetal, pounded, on a clean cloth. It is the only thing that closes what a Blue spear opens. I have used my last. It grows where the sand is hottest.
+step 1: Bring sunpetal to Old Harun
+done: Enough for a month of the Reddening. I would rather have no use for it.
+
+[quest ss07]
+# SIDE. GIVEN BY: Nasrin of Spearwater (Camp of the Blue Banner). NEEDS FIRST: sm2. REWARD: 540 Fishing xp.
+title: Spearwater's Catch
+hint: The Blue camp's provisioner feeds two hundred from one lake.
+offer: Half my fishers are standing in a line on the Reddening instead of in the shallows. Sandskipper, from the lake. Six will feed the watch tonight.
+step 1: Bring sandskipper to Nasrin
+done: Good fish. If you ever tire of wandering, I have a line with no name on it.
+
+[quest ss08]
+# SIDE. GIVEN BY: Nasrin of Spearwater (Camp of the Blue Banner). NEEDS FIRST: ss07. REWARD: 560 Magic xp.
+title: The Shallows
+hint: Nasrin's fishers will not wade at Spearwater any more.
+offer: Scorpions have come down to the lake shore to drink, since they cannot drink anywhere else either. My fishers wade barefoot. You see the difficulty.
+step 1: Clear dune scorpions on Spearwater Shore
+done: Barefoot again by morning. Even the scorpions are thirsty this year. I almost pity them.
+
+[quest ss09]
+# SIDE. GIVEN BY: Kestrel-Eye Bashir (Stillwater). NEEDS FIRST: sm4. REWARD: 520 Magic xp.
+title: A Way Out
+hint: The Bannerless at Stillwater want to know which roads are watched.
+offer: More will desert before this is over, and they will need a road no Banner sits on. Walk to the beacon at Horn's End and back by Thirstmark. Tell me who you meet with a spear.
+step 1: Walk to Horn's End
+step 2: Walk to Thirstmark
+step 3: Return to Kestrel-Eye Bashir
+says 3: Nobody with a spear, the whole way? Then the west is ours for now. Thank you. That is worth more than you know.
+done: A road with no Banner on it. In this country that is a kind of wealth.
+
+[quest ss10]
+# SIDE. GIVEN BY: Yara (Stillwater). NEEDS FIRST: sm4. REWARD: 520 Woodcutting xp.
+title: Shade for Forty
+hint: Stillwater has more people than tents.
+offer: We came with what we could carry running. Forty people, six tents. Palm logs make a frame and a frame makes shade. Eight would do.
+step 1: Bring palm logs to Yara
+done: Shade for all of us by tomorrow. You would be surprised what people forgive each other in the shade.
+
+[quest ss11]
+# SIDE. GIVEN BY: Yara (Stillwater). NEEDS FIRST: ss10. REWARD: 540 Magic xp, 3 x Mana Tonic.
+title: Passage
+hint: Some of the Bannerless have children and want them out of the country.
+offer: Not everyone here can wait for the Banners to grow sense. There is a ferry at Hornhead, to Amberfield. Ask the woman who keeps it what passage costs for people with nothing.
+step 1: Speak to Lubna at Hornhead
+says 1: Deserters with children? I carry wheat and I carry goats. I can carry them, at night, and I will forget their faces by morning. No charge. Do not tell anyone I said no charge.
+step 2: Return to Yara
+says 2: At night, and she will forget their faces. Then the little ones go this week. I had stopped expecting kindness from strangers. You keep correcting me.
+done: The first boat went last night. Nobody looked back, which I take as a good sign.
+
+[quest ss12]
+# SIDE. GIVEN BY: Omar of Thirstmark. NEEDS FIRST: sm1. REWARD: 480 Magic xp, 2 x Mana Tonic.
+title: Jars
+hint: The shelter at Thirstmark has travellers, a lidded well and empty jars.
+offer: A shelter by a well is a fine thing. A shelter by a lid is a room full of thirsty people. You carry water in that stick, I hear. My jars are over there.
+step 1: Fill the shelter's jars: cast Water five times
+done: Full to the neck. I will tell every caravan a mage did it and they will call me a liar.
+
+[quest ss13]
+# SIDE. GIVEN BY: Lubna of Hornhead. NEEDS FIRST: sm1. REWARD: 500 Fishing xp.
+title: Ferry Fare
+hint: The ferry-keeper at Hornhead feeds her passengers while they wait for the wind.
+offer: People wait three days for a wind here and they wait hungry. Silverfin, from the sea side. I will salt what they do not eat.
+step 1: Bring silverfin to Lubna
+done: That will see a boatload across. The wind, of course, has just turned.
+
+[quest ss14]
+# SIDE. GIVEN BY: Farid of Saltstair. NEEDS FIRST: sm1. REWARD: 500 Magic xp.
+title: Two Hundred Steps
+hint: The stair-keeper at Saltstair says his steps have lodgers.
+offer: Scorpions like a warm stone step as much as I do. Go down to the ferry landing and deal with what you meet on the way. I will hold the broom.
+step 1: Go down to the Greenwald ferry
+step 2: Clear dune scorpions
+done: Swept and cleared. The ferry master will say I did it. Let him.
+
+[quest ss15]
+# SIDE. GIVEN BY: Beacon-keeper Samir (Horn's End). NEEDS FIRST: sm1. REWARD: 520 Firemaking xp.
+title: Last Light
+hint: The beacon at Horn's End has gone dark for want of wood.
+offer: No trees out here, and the wood boat has not come since the caravans stopped. A dark beacon is a wreck waiting. Light me fires tonight and bring palm for tomorrow.
+step 1: Light three fires
+step 2: Bring palm logs to Samir
+done: Lit. Somewhere out there a pilot just stopped swearing.
+
+[quest ss16]
+# SIDE. GIVEN BY: Zaina of Dry Run. NEEDS FIRST: sm1. REWARD: 480 Magic xp, 4 x Bread.
+title: Crabs on the Green
+hint: At Dry Run the hunters cannot get near the grazing for crabs.
+offer: Reef crabs, up from the south shore, all over the grass. The antelope will not come down while they are there, and then what do I hunt?
+step 1: Clear reef crabs
+done: The herd came down at dusk. I let them graze. Tomorrow is soon enough.
+
+[quest ss17]
+# SIDE. GIVEN BY: Sergeant Rafiq (Scar Pass). NEEDS FIRST: sm1. REWARD: 540 Magic xp.
+title: The Scar at Dusk
+hint: The sergeant at Scar Pass loses the road every evening.
+offer: At dusk the wraiths come up both sides of the Scar and I close the pass. Thin them out, then walk down to the diggings and tell Jalila her ore carts can run late.
+step 1: Put down sand wraiths
+step 2: Go down to Sunstone Cut
+done: Carts ran till moonrise. First time this season. I may even let someone sing.
+
+[quest ss18]
+# SIDE. GIVEN BY: Jalila the Cutter (Sunstone Cut). NEEDS FIRST: sm1. REWARD: 560 Mining xp.
+title: Warm Stone
+hint: The diggings at Sunstone Cut have orders from both Banners and half a crew.
+offer: Red wants sunstone, Blue wants sunstone, and my cutters keep deserting to go and be shot at. Eight stones. Cut them anywhere, I am not proud.
+step 1: Bring sunstone to Jalila
+done: Four for the Red, four for the Blue, same price, same day. That is how you stay alive between two Banners.

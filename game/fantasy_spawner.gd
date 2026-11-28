@@ -26,6 +26,7 @@ var _player: Node3D
 var _enemies: Dictionary
 var _cfg: Dictionary
 var _tribes: Dictionary  # data "tribes": the battlefield, the camps, how many warriors a side
+var tribes_at_peace := false  # (polish1 F4, director 2026-11-28) set by game/fantasy_world.gd once the quest tribes.peace_after is done: nobody lines up on the field
 var _field := Vector2.ZERO
 var _camps := {}  # banner -> Vector2
 var _zones := {}  # (polish1 item 111) Vector2i zone -> {"left": creatures before it falls quiet, "quiet_until": engine time}
@@ -359,7 +360,7 @@ func _tribe_tick(all: Array) -> void:
 		return
 	var middle: Vector3 = _world.ground_world(_field.x, _field.y)
 	var near := _nearest(all, middle)
-	var awake := Vector2(near.global_position.x - middle.x, near.global_position.z - middle.z).length() < float(_tribes["wake_m"])
+	var awake := not tribes_at_peace and Vector2(near.global_position.x - middle.x, near.global_position.z - middle.z).length() < float(_tribes["wake_m"])
 	for i in range(_warriors.size() - 1, -1, -1):
 		if not is_instance_valid(_warriors[i]) or _warriors[i].health.is_dead():
 			_warriors.remove_at(i)

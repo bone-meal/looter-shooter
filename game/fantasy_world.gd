@@ -1215,6 +1215,7 @@ func refresh_marks() -> void:  # (polish1 item 101) grey "?" in progress, gold "
 		var step := quests.step(id)
 		if String(step.get("type", "")) == "talk":
 			over_heads[String(step["npc"])] = "?gold"
+	spawner.tribes_at_peace = quests.is_done(String((data["enemies"]["tribes"] as Dictionary).get("peace_after", "")))  # (polish1 F4) the Banners' war ends with the story
 	var gone := {}  # (polish1 F4) people the story has not brought here yet or has taken away; never one a quest needs right now
 	for person: Dictionary in places.people:
 		var after := String(person.get("after", ""))

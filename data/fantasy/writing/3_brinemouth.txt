@@ -438,7 +438,7 @@ says 2: Built for sixty. We are past three hundred, and more come down the road 
 step 3: Clear reef crabs from the Pans
 step 4: Return to Netmender Brill
 says 4: Thank you. Now the clever question. The salt goes out on grey barges for the Crown Beyond, and grey men count us at the pans each season. It has always been so. What changed, I cannot tell you. There is a captain on the south shore who might.
-done: Lantern Cove. The free captains post no list, so they lose no names. The Table hates them for it. Mind the path down.
+done: Then the answer is not in my pans. There is a captain on the south shore I do not do business with. Ask her, and leave my name out of it.
 
 [quest bm4]
 # CHAPTER 3, main step 4 (THE FREE CAPTAINS). GIVEN BY: Netmender Brill. NEEDS FIRST: bm3. ADVISED: Magic 15. REWARD: 600 Magic xp, 3 x Health Draught.
@@ -453,7 +453,7 @@ says 3: He paid my harbour debt the day they came to seize my ship, and walked o
 step 4: Put down drowned sailors
 step 5: Return to Captain Ysolde
 says 5: Good. Now listen. I have watched three ships sail with a struck name aboard. All three went down in the same water, off the Tidal Flats, in a flat calm. Something there keeps the tide.
-done: The crews it takes walk the flats afterwards. I have seen faces I knew. We end it at low water.
+done: So she has seen it. Three ships and the same water. Then it is the flats, and it always was.
 
 [quest bm5]
 # CHAPTER 3, main step 5 (THE FLATS). GIVEN BY: Captain Ysolde. NEEDS FIRST: bm4. ADVISED: Magic 17. REWARD: 1100 Magic xp, 1 x Azure Pigment, one more element slot.
@@ -466,10 +466,10 @@ step 3: Defeat the Tidewarden
 done: The tide is only a tide again. Azure, the colour of deep water. It is yours, you paid for it.
 
 [quest bm6]
-# CHAPTER 3, main step 6 (THE COUNT AT THE PANS). GIVEN BY: Captain Ysolde. NEEDS FIRST: bm5. ADVISED: Magic 17. REWARD: 450 Magic xp.
+# CHAPTER 3, main step 6 (THE COUNT AT THE PANS). GIVEN BY: Netmender Brill (Saltmarsh is beside the flats where bm5 ends). NEEDS FIRST: bm5. ADVISED: Magic 17. REWARD: 450 Magic xp.
 title: The Count at the Pans
 hint: The tide is quiet. At Saltmarsh, grey men are counting hands.
-offer: The grey counters came down to Saltmarsh the same night. Go and listen. I would sooner know what they count than guess.
+offer: Grey counters came down the road the same night the tide went quiet. They are at the pans now. Go and listen. They do not talk to the Struck.
 step 1: Return to Saltmarsh
 step 2: Speak to the Tallyman at the pans
 says 2: Nine, and none. No new hands come down the road. The share is short. It was short in the wheat, and short in the wood, and now it is short in the salt. You again.
@@ -477,7 +477,7 @@ step 3: Speak to Netmender Brill
 says 3: Nobody new this morning. First morning in twenty years. But we who are struck are still struck, he says. Still owed. A grey rider has gone up the port road.
 step 4: Speak to Old Tobias at the Roll House
 says 4: I pinned the lists at dusk and at dawn there was not a line on them. Forty years. I sat down on the step and laughed like a fool. Then the grey rider went in to the Table.
-done: Whatever is said in there is said in prices. Stay close to my door.
+done: So it has gone to the Table. Then it is prices now, and we were never good at those.
 
 [quest bm7]
 # CHAPTER 3, main step 7 (THE PORT SELLS), the end of Brinemouth's chapter. GIVEN BY: Old Tobias. NEEDS FIRST: bm6. ADVISED: Magic 18. REWARD: 900 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
@@ -495,7 +495,7 @@ says 4: We sail at dawn. Bought with you. I know what that makes us. Captain Yso
 step 5: Take the jungle road south-west to Dustgate
 step 6: Find Corin at Dustgate
 says 6: Refused, bowed to, and now sold. Three countries and I have not guessed one ending. I used to know every step of this road. West. Sunscar. The sand does not keep ledgers.
-done: The captains have ships and a grudge. That is worth more than a queen. Keep walking.
+done: Forty years of lists and I never struck a name myself. Tonight I would have liked to. Go west, and walk fast.
 
 [quest bs01]
 # SIDE. GIVEN BY: Sabela Roe (Brinemouth). NEEDS FIRST: bm1. REWARD: 300 Magic xp. Opens her stall: bs02 sells the Coral Staff.
