@@ -1,11 +1,4 @@
-Aurelind fixes: far land matches the ground underfoot, quest voices, war stops a step earlier
+ARCHITECTURE.md: where the far land's material lives and why it is tinted
 
-- Far land: it showed the raw land colour while the near ground shows that colour times its ground photo, which on the OpenGL renderer comes out much paler (ALBEDO is sRGB there and the photo multiplies in sRGB). Result: a patch of pale ground that moved with the player inside darker, more orange land, plainest on Sunscar sand. The far material now lives in game/fantasy_ground.gd beside the near one: same toned sum, same toon switch, same roughness and specular, and a per-corner tint (gain ^ 0.545 of the surfaces mixed there: regions, rock on slopes, trodden ground) on the OpenGL renderer with textures on.
-- Greenwald gm6 is given by Maren Tolley at Cinderglade, 230 m from where gm5 ends (was Rook Calder, 1 km back); its offer and closing line rewritten in her voice.
-- Closing lines in the giver's voice: am2 (Farmer Hale), gm1 (Hob Mosswick), gm4 (Queen Elspeth).
-- Sunscar: the Banners stop fighting once sm6 is done (was sm7), so nobody fights beside the people talking in the last step.
-- Dev: !ftalk prints who answered. Every person standing in Greenwald, Brinemouth and Sunscar from the start (77) answers.
-- tools/pair_war_*: two copies at The Reddening, the field falls quiet for both when the host finishes sm6.
-
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
