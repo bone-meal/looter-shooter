@@ -2971,6 +2971,8 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				player.call("teleport", fw.call("ground_world", at_t.x + 1.0, at_t.z), 0.0)
 				await get_tree().create_timer(0.8, true, false, true).timeout
 				player.call("look_at_point", fw.call("ground_world", at_t.x, at_t.z) + Vector3(0.0, 1.5, 0.0))
+				var heard: Dictionary = fw.get("places").call("person_near", fw.call("player_local"), 3.0)
+				_lines.append("FTALK %s -> %s" % [words[1], String(heard.get("id", "NOBODY"))])  # who is really in reach: a person too near a fire or a wall is not
 				fw.get("work").call("interact")
 				await get_tree().create_timer(0.6, true, false, true).timeout
 		"lootprobe":  # "!lootprobe <note>": (polish1 B3) what the drops lying here show: name, beam, name tag, model

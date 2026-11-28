@@ -1,12 +1,11 @@
-Polish1 F4 Sunscar: its people and 25 quests; the Banners stop fighting when the story ends
+Aurelind fixes: far land matches the ground underfoot, quest voices, war stops a step earlier
 
-- director 2026-11-28: 18 side quests on the 7 main steps; the Sunstone Staff is commissioned from Glasswright Noor; once the last story step is done The Reddening falls quiet
-- data/fantasy/quests/sunscar.json: sm1 The First Well to sm7 The Banners Turn (chapter 4, after bm7), ss01-ss18 with chains in both Banner camps and at Stillwater; 28 people in places/sunscar.json; words in writing/4_sunscar.txt
-- story people come and go: Corin at Firstwell, Stillwater and Saltstair; the scouts leave the well; the war-leaders, Yara and the Seventh Tally stand on the field for the last step
-- the war: enemies.json tribes.peace_after sm7; game/fantasy_world.gd tells game/fantasy_spawner.gd (tribes_at_peace) from the quest log and nobody lines up on the field any more
-- ss01: Noor takes 6 sunstone and 4 palm logs and gives the Sunstone Staff
-- Brinemouth: bm6 is now given by Netmender Brill beside the flats (was Captain Ysolde, 2.2 km back), and four closing lines are in their givers own voices
-- checked on the 1080: the main line played by script from Firstwell to Saltstair, every story person present at their step, the field quiet after sm7, the staff in the bag, no script errors
+- Far land: it showed the raw land colour while the near ground shows that colour times its ground photo, which on the OpenGL renderer comes out much paler (ALBEDO is sRGB there and the photo multiplies in sRGB). Result: a patch of pale ground that moved with the player inside darker, more orange land, plainest on Sunscar sand. The far material now lives in game/fantasy_ground.gd beside the near one: same toned sum, same toon switch, same roughness and specular, and a per-corner tint (gain ^ 0.545 of the surfaces mixed there: regions, rock on slopes, trodden ground) on the OpenGL renderer with textures on.
+- Greenwald gm6 is given by Maren Tolley at Cinderglade, 230 m from where gm5 ends (was Rook Calder, 1 km back); its offer and closing line rewritten in her voice.
+- Closing lines in the giver's voice: am2 (Farmer Hale), gm1 (Hob Mosswick), gm4 (Queen Elspeth).
+- Sunscar: the Banners stop fighting once sm6 is done (was sm7), so nobody fights beside the people talking in the last step.
+- Dev: !ftalk prints who answered. Every person standing in Greenwald, Brinemouth and Sunscar from the start (77) answers.
+- tools/pair_war_*: two copies at The Reddening, the field falls quiet for both when the host finishes sm6.
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

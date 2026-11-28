@@ -442,7 +442,7 @@ done: Thirteen lids and none new. Then they can be broken, one well at a time. B
 
 [quest sm7]
 # CHAPTER 4, main step 7 (THE BANNERS TURN), the end of Sunscar's chapter. GIVEN BY: Well-keeper Hadiya. NEEDS FIRST: sm6. ADVISED: Magic 25.
-# REWARD: 1200 Magic xp, 4 x Health Draught, 4 x Mana Tonic. Once this is done the Banners no longer fight on The Reddening (director 2026-11-28).
+# REWARD: 1200 Magic xp, 4 x Health Draught, 4 x Mana Tonic. The Banners stand and listen all through this step: the fighting on The Reddening stopped when sm6 was done.
 title: The Banners Turn
 hint: Both Banners are drawn up on The Reddening, and a grey rider has gone to meet them.
 offer: Go to the Reddening. Whatever is said there today is said about our water, and nobody from a well has ever been asked.

@@ -1,0 +1,1 @@
+!uncap;!wait 2;!immortal;!wait 15;!go fantasy;!wait 30;!wait 100;!goto 1790 372;!wait 34;!shot war_guest_before;!wait 30;!shot war_guest_after;!e1 note;!wait 4

@@ -17,21 +17,6 @@ const CELLS := 12  # squares along one side of a chunk
 const FAR_CELLS := 120  # squares along one side of the whole-land mesh (50 m each since the world is 6 km wide)
 # The whole-land mesh is coarse: where real ground chunks are shown it is cut away (uniform `hole`), or it would lie
 # over gorges and hollows it knows nothing about.
-const FAR_CODE := """shader_type spatial;
-render_mode cull_back;
-uniform vec4 hole = vec4(0.0, 0.0, -1.0, 0.0);
-varying vec3 spot;
-void vertex() {
-	spot = VERTEX;
-}
-void fragment() {
-	if (abs(spot.x - hole.x) < hole.z && abs(spot.z - hole.y) < hole.z) {
-		discard;
-	}
-	ALBEDO = mix(pow((COLOR.rgb + vec3(0.055)) * (1.0 / 1.055), vec3(2.4)), COLOR.rgb * (1.0 / 12.92), lessThan(COLOR.rgb, vec3(0.04045)));
-	ROUGHNESS = 1.0;
-	SPECULAR = 0.1;
-}"""
 const COUNTRY_FAR_M := 16.0  # (polish1 F1a) metres a square of a country's whole-land mesh
 const FAR_DROP := 5.0  # the far mesh sits this much lower so near ground always covers it
 const APPLY_PER_FRAME := 2
@@ -46,7 +31,9 @@ var _grids := {}  # Vector2i -> [vertices, blend] of a shown chunk's mesh: cheap
 var _ready_list: Array = []  # [key, arrays, faces] from the threads
 var _lock := Mutex.new()
 var _center := Vector2i(9999, 9999)
-var _far_mat := ShaderMaterial.new()
+var _far_mat: ShaderMaterial = FantasyGround.far_material()  # one colour sum and one light with the near ground
+var _far_tints: Array[Color] = []  # per region: FantasyGround.far_tint of its surface (read by the far mesh's worker)
+var _rock_tint := Color.WHITE
 
 
 func setup(land: FantasyTerrain) -> void:
@@ -327,7 +314,10 @@ func _arrays(x0: float, z0: float, cell: float, cells: int, drop: float, relativ
 			verts.append(Vector3(x if relative else x0 + x, h - drop, z if relative else z0 + z))
 			normals.append(n)
 			colors.append(terrain.color(x0 + x, z0 + z, h, 1.0 - n.y))
-			if first >= 0:
+			if first < 0:  # the far land: what the photos of the ground here would do to its colour (FantasyGround.far_tint)
+				var tint := _far_tint(x0 + x, z0 + z, 1.0 - n.y)
+				blend.append_array(PackedFloat32Array([tint.r, tint.g, tint.b, 0.0]))
+			else:
 				var w := terrain.weights(x0 + x, z0 + z)
 				var share := 0.0 if first == second else w[second] / maxf(w[first] + w[second], 0.001)
 				blend.append_array(PackedFloat32Array([share, smoothstep(0.3, 0.6, 1.0 - n.y), terrain.trodden(x0 + x, z0 + z), terrain.snow_at(x0 + x, z0 + z, h)]))  # (polish1 F1a) the 4th: snow lying here
@@ -341,18 +331,35 @@ func _arrays(x0: float, z0: float, cell: float, cells: int, drop: float, relativ
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_COLOR] = colors
-	if first >= 0:
-		arrays[Mesh.ARRAY_CUSTOM0] = blend
+	arrays[Mesh.ARRAY_CUSTOM0] = blend
 	arrays[Mesh.ARRAY_INDEX] = index
 	return arrays
+
+
+
+# The near ground's own mix (regions, rock on slopes, trodden ground) made of each surface's average instead of its photo.
+func _far_tint(x: float, z: float, slope: float) -> Color:
+	var w := terrain.weights(x, z)
+	var tint := Color(0, 0, 0)
+	var total := 0.0
+	for i in w.size():
+		if w[i] > 0.002:
+			tint += _far_tints[i] * w[i]
+			total += w[i]
+	tint = tint / total if total > 0.0 else Color.WHITE
+	tint = tint.lerp(_rock_tint, smoothstep(0.3, 0.6, slope))
+	var worn := terrain.trodden(x, z)
+	if worn > 0.0:
+		tint = tint.lerp(FantasyGround.far_tint(String(terrain.place_at(x, z).get("yard", "g_dirt"))), worn)
+	return tint
 
 
 # The whole land as one coarse mesh for the distance. Its heights are worked out on a worker thread (it is not needed
 # for the first steps: the chunks under the player come first).
 func _add_far_mesh() -> void:
-	var shader := Shader.new()
-	shader.code = FAR_CODE
-	_far_mat.shader = shader
+	for region: Dictionary in terrain.regions:
+		_far_tints.append(FantasyGround.far_tint(String(region.get("surface", "g_grass"))))
+	_rock_tint = FantasyGround.far_tint(FantasyGround.ROCK)
 	WorkerThreadPool.add_task(_far_work, true)
 
 
@@ -365,7 +372,7 @@ func _far_work() -> void:
 
 func _show_far(arrays: Array) -> void:
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	mesh.surface_set_material(0, _far_mat)
 	var far := MeshInstance3D.new()
 	far.mesh = mesh

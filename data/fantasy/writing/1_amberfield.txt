@@ -486,7 +486,7 @@ step 3: Hand over the ten sheaves
 step 4: Follow the road to Amberhall
 step 5: Speak for Hale before Baroness Isolde
 says 5: A full cart from Hale Farm. Then the debt is met and the land stays his. Callow, strike the line. Strike it, I said.
-done: Hale keeps his land. My steward looks as if the ledger bit him.
+done: She struck the line. Three generations on this land and I never thought to hear a steward told to be quiet.
 
 [quest am3]
 # CHAPTER 1, main step 3 (THE FAR FIELDS). GIVEN BY: Baroness Isolde. NEEDS FIRST: am2. ADVISED: Magic 5. REWARD: 500 Magic xp, Amber Pigment (one more element slot for the party).

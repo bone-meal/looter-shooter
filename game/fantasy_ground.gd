@@ -94,11 +94,49 @@ void fragment() {
 }
 """
 
+# The whole land seen from afar (the far mesh of game/fantasy_land.gd): the land's own colour through the same toned()
+# sum and under the same light as the near ground, times what the near ground's photos do to that colour on average
+# (TINTED, per corner in CUSTOM0: see far_tint), so the ground under the player and the land beyond are one colour.
+# (Before: raw colour, no tint: far sand was orange round a patch of pale sand that moved with the player.)
+# `hole` = the square where the near ground is shown instead.
+const FAR_CODE := """
+shader_type spatial;
+#ifdef TOON
+render_mode cull_back, diffuse_toon, specular_toon;
+#else
+render_mode cull_back;
+#endif
+uniform vec4 hole = vec4(0.0, 0.0, -1.0, 0.0);
+varying vec3 spot;
+#ifdef TINTED
+varying vec3 tint;
+#endif
+void vertex() {
+	spot = VERTEX;
+#ifdef TINTED
+	tint = CUSTOM0.rgb;
+#endif
+}
+void fragment() {
+	if (abs(spot.x - hole.x) < hole.z && abs(spot.z - hole.y) < hole.z) {
+		discard;
+	}
+	vec3 lin = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
+	ALBEDO = mix(vec3(dot(lin, vec3(0.2126, 0.7152, 0.0722))), lin, 0.7) * 0.62;
+#ifdef TINTED
+	ALBEDO *= tint;
+#endif
+	ROUGHNESS = 0.94;  // the near ground's own two numbers
+	SPECULAR = 0.3;
+}
+"""
+
 const ROCK := "g_rock"
 
 static var _materials := {}  # "a|b|yard" -> ShaderMaterial
 static var _shaders := {}  # "#define ..." prefix -> Shader
 static var _toon := false
+static var _far: ShaderMaterial
 
 
 # The material for land whose two regions use surfaces `a` and `b` and whose trodden ground is `yard`.
@@ -121,6 +159,33 @@ static func configure(toon: bool) -> void:
 	_toon = toon
 	for key: String in _materials:
 		_fill(key)
+	if _far != null:
+		_fill_far()
+
+
+static func far_material() -> ShaderMaterial:
+	if _far == null:
+		_far = ShaderMaterial.new()
+		_fill_far()
+	return _far
+
+
+static func _fill_far() -> void:
+	var prefix := "#define TOON\n" if _toon else ""
+	if SurfaceLibrary.is_textured() and RenderingServer.get_rendering_device() == null:
+		prefix += "#define TINTED\n"
+	var shader := Shader.new()
+	shader.code = FAR_CODE.replace("shader_type spatial;", "shader_type spatial;\n" + prefix)
+	_far.shader = shader
+
+
+# What surface `id`'s photo does to the land's colour on average, for land drawn without the photo (the far land).
+# On the OpenGL renderer a shader's ALBEDO is sRGB and the engine turns it linear afterwards, so the photo multiplies
+# the colour in sRGB and the ground comes out paler than the land's own colour: by gain ^ (1 - 1 / 2.2), because the
+# gains of data/surfaces.json are one over the photo's linear average. (On Forward+ the photo averages white: no tint.)
+static func far_tint(id: String) -> Color:
+	var g: Array = SurfaceLibrary.definition(id).get("gain", [1.0, 1.0, 1.0])
+	return Color(pow(float(g[0]), 0.545), pow(float(g[1]), 0.545), pow(float(g[2]), 0.545))
 
 
 static func _fill(key: String) -> void:

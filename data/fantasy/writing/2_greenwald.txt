@@ -470,7 +470,7 @@ says 2: So you are the one. A man I owe told me a mage from the wheat country wo
 step 3: Drive off mossgoblins
 step 4: Report to Warden-Captain Oska
 says 4: Good. I cannot stop the fellers, mage. But I can tell you where the turned-out families went.
-done: Hob's door will come down all the same. Go to Cinderglade. See what the law leaves behind.
+done: My door comes down all the same. Go to Cinderglade. See what the law leaves behind it.
 
 [quest gm2]
 # CHAPTER 2, main step 2 (THE RINGED). GIVEN BY: Warden-Captain Oska. NEEDS FIRST: gm1. ADVISED: Magic 7. REWARD: 400 Magic xp, 2 x Mana Tonic.
@@ -512,7 +512,7 @@ says 2: The Queen sends a mage to the thief. I like her already. The rings? Clea
 step 3: Clear mossgoblins from Ringwater Reach
 step 4: Speak to Rook Calder
 says 4: Watch the water. Every ringed log comes down from one place. Upriver, past Alderwick, where the ground is a bowl and nothing sings. The old crater.
-done: I rob rafts. I do not rob graves, and that wood feels like one. You go. I will hold the river.
+done: So the river thieves took you where my wardens could not. I did not hear that, and I am glad of it.
 
 [quest gm5]
 # CHAPTER 2, main step 5 (THE HOLLOW). GIVEN BY: Rook Calder. NEEDS FIRST: gm4. ADVISED: Magic 11. REWARD: 800 Magic xp, Verdant Pigment (one more element slot for the party).
@@ -525,10 +525,10 @@ step 3: Bring down the Rootmother
 done: Roots. Roots under the whole wood, and a ring wherever they came up. Well. They will not come up again.
 
 [quest gm6]
-# CHAPTER 2, main step 6 (THE COUNT ON THE RIVER). GIVEN BY: Rook Calder. NEEDS FIRST: gm5. ADVISED: Magic 11. REWARD: 350 Magic xp.
+# CHAPTER 2, main step 6 (THE COUNT ON THE RIVER). GIVEN BY: Maren Tolley (Cinderglade, 230 m from the hollow where gm5 ends; was Rook Calder, a 1 km walk back). NEEDS FIRST: gm5. ADVISED: Magic 11. REWARD: 350 Magic xp.
 title: The Count on the River
 hint: No new rings since the Rootmother fell. At Ringwater Landing, grey men are counting logs.
-offer: The rings have stopped. So has the ringed timber, and the grey counters are at the Landing with their cords. Go and hear what a short count sounds like. I will stay off that quay, for my health.
+offer: No new rings this morning. Not one. And the carters say grey counters are at Ringwater Landing with their cords, counting logs that are not there. Go and hear what a short count sounds like. We have never heard one.
 step 1: Go to Ringwater Landing
 step 2: Speak to the Tallyman on the quay
 says 2: Nine, and none. The marked wood has stopped. The share is short. It is short in the wheat country and now it is short here. Who are you, to be standing in both?
@@ -536,7 +536,7 @@ step 3: Speak to Mistress Holloway
 says 3: No ringed timber, no fee. Do you know what that costs me a season? Someone will answer for my river, and I have told the council who.
 step 4: Warn Warden-Captain Oska
 says 4: A grey rider passed my gate at dawn, making for Oakenhold. I have never seen one hurry before.
-done: Whatever it wants, it wants it from the Queen. Get there before her council does her thinking for her.
+done: So it has gone to the Queen. Then our doors are in her hands now, and she is very young.
 
 [quest gm7]
 # CHAPTER 2, main step 7 (THE CROWN BOWS), the end of Greenwald's chapter. GIVEN BY: Warden-Captain Oska. NEEDS FIRST: gm6. ADVISED: Magic 12. REWARD: 700 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
