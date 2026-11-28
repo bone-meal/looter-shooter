@@ -152,6 +152,12 @@ name: Mossgoblin
 # Its own attack (a zones). The name is not shown on screen today, it is here for the writers:
 move spore_pot: Spore Pot
 
+[creature grey_warden]
+# WHAT: the Seventh Tally's escort on the return to Greenwald (polish1 F2 chapter 5), level 24; walks Greenwald once sm7 is done (enemies.json patrols).
+name: Grey Warden
+# Its own attack (a hook: the knotted counting cords lash out and haul the player in). The name is not shown on screen today, it is here for the writers:
+move counting_cords: Counting Cords
+
 [creature barkhide]
 # WHAT: a common creature, level 10.
 name: Barkhide
@@ -459,6 +465,58 @@ greeting: From here I see both ferries and most of the bay. Nobody passes Hornwa
 name: Old Kerra
 greeting: Mind the edge. We lose a goat a year and a visitor every other.
 
+# ---------------- CHAPTER 5, THE RETURN (director 2026-11-28, diary/DESIGN_GREENWALD_RETURN.md): people who appear or move ----------------
+
+[person corin_harrowmouth]
+# WHO: the ragged stranger, Corin, off the Saltstair ferry at Harrowmouth (from sm7 until gm8 is done).
+name: Corin
+greeting: Same quay. I said south from here, last time, as if I knew. I will not say anything that sure again.
+
+[person ferryman_osric]
+# WHO: the Harrowmouth ferryman, who brought the player back from Saltstair.
+name: Ferryman Osric
+greeting: Mind the grey coats on the quay. They do not pay their fare and nobody asks them to.
+
+[person rider_hakim]
+# WHO: a rider of the Red Banner who came over with the player from Sunscar (Harrowmouth, until gm12).
+name: Hakim of the Red Banner
+greeting: So many trees. How does anyone see who is coming?
+
+[person ysolde_landing]
+# WHO: Captain Ysolde of Brinemouth's free captains, her ships come up the Ringwater (Ringwater Landing, from gm10).
+name: Captain Ysolde
+greeting: Fresh water under my keel. It feels like cheating.
+
+[person queen_held]
+# WHO: Queen Elspeth, held at the Verderers' Lodge and said to be unwell (from sm7 until gm13).
+name: Queen Elspeth
+greeting: They bring me broth and tell me I am feverish. I am perfectly well. I am only locked in.
+
+[person queen_restored]
+# WHO: Queen Elspeth back in her own hall at Oakenhold (from gm13).
+name: Queen Elspeth
+greeting: My hall again. It is smaller than I remembered, and the chair is harder.
+
+[person tally_return]
+# WHO: the Seventh Tally, come to Oakenhold in person with grey wardens to collect the outsider (gm12 to gm14).
+name: The Seventh Tally
+greeting: Three countries. I have never had to come three times.
+
+[person rider_nadia]
+# WHO: a rider of the Blue Banner, waiting at Oakenhold's gate with the others (from gm12).
+name: Nadia of the Blue Banner
+greeting: The Red and I share a campfire now. Do not tell my mother.
+
+[person oska_oakenhold]
+# WHO: Warden-Captain Oska, in command of her wardens again, at the Queen's side in Oakenhold (from gm13).
+name: Warden-Captain Oska
+greeting: My wardens, my post, my Queen. In that order this morning, and I am not sorry.
+
+[person corin_oakenhold]
+# WHO: Corin at Oakenhold after the crown turned (from gm13).
+name: Corin
+greeting: I keep waiting to feel that I knew this would happen. I did not. It is a better feeling than I expected.
+
 [quest gm1]
 # CHAPTER 2, main step 1 (OVER THE FORD). GIVEN BY: Hob Mosswick (Mossford). NEEDS FIRST: am6. ADVISED: Magic 6. REWARD: 350 Magic xp, 2 x Health Draught.
 title: Over the Ford
@@ -757,3 +815,229 @@ hint: An old fishwife at Gullcombe no longer goes down to the water.
 offer: The path to the shore is two hundred steps and I have counted my last. Grill me five sprats, there is a dear.
 step 1: Grill five sprats on a fire
 done: Just like my mother's. She burnt them too.
+
+# ---------------- CHAPTER 5, THE RETURN: main steps gm8-gm14 (gm8 needs sm7) ----------------
+
+[quest gm8]
+# CHAPTER 5, main step 1 (THE CLIFF ROAD BACK). GIVEN BY: Corin (Harrowmouth). NEEDS FIRST: sm7. ADVISED: Magic 24. REWARD: 900 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Cliff Road Back
+hint: The ferry from Saltstair has put in at Harrowmouth, and the quay is watched.
+offer: Harrowmouth looks the same and is not. There are grey coats on the quay that were never here before. Ask the ferryman what has happened while we were away, then we go inland. The riders came this far with us; let them see Greenwald.
+step 1: Ask Ferryman Osric for news
+says 1: You came back? The Queen has not been seen since the spring court. Unwell, they say. The Lord Verderer speaks for her now, and the grey ones walk the roads with staves.
+step 2: Speak to Hakim of the Red Banner
+says 2: Red and Blue both came. We have never ridden together further than the next well. Point us at whatever needs stopping.
+step 3: Drive off grey wardens on the cliff road
+step 4: Go to Cinderglade
+done: I stood on that quay last time and told you where to go. This time I do not know. Cinderglade first: they will know more than I do.
+
+[quest gm9]
+# CHAPTER 5, main step 2 (THE FELLED DOORS). GIVEN BY: Maren Tolley (Cinderglade). NEEDS FIRST: gm8. ADVISED: Magic 24. REWARD: 900 Magic xp.
+title: The Felled Doors
+hint: The Ringed are still at Cinderglade, and the rains are coming.
+offer: You came back. Not many do, for us. The fellers came the week after you left: every ringed house is down, mine too. Old Tibb is trying to roof the camp before the rains. Help him, then go to Rook at the Hide. He hears things on the river that we do not.
+step 1: Ask Old Tibb what the camp needs
+says 1: Logs. Oak, if you have it. We had walls once. Now we have a tarpaulin and opinions.
+step 2: Bring Old Tibb six oak logs
+step 3: Speak to Rook Calder at the Greenjacks' Hide
+says 3: The Queen tried to stop it, you know. The day after you went she sent the fellers home and called for Oska. A day later she was unwell, and Oska was a prisoner in her own post. Nobody has seen either of them since.
+done: So she tried. I did not think she would. It does not give me my mill back, but it is something to hold on to.
+
+[quest gm10]
+# CHAPTER 5, main step 3 (THE CAPTAIN UNDER WATCH). GIVEN BY: Rook Calder (the Greenjacks' Hide). NEEDS FIRST: gm9. ADVISED: Magic 25. REWARD: 1000 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Captain Under Watch
+hint: Warden-Captain Oska is kept at Fernhollow, and grey wardens stand at her door.
+offer: The grey ones keep Oska at Fernhollow: four of them at her door, day and night, and the wardens told to look the other way. Wardens do not like being told that. Take those four away and see if she still remembers your face.
+step 1: Go to Fernhollow
+step 2: Drive off the grey wardens at Fernhollow
+step 3: Speak to Warden-Captain Oska
+says 3: I said I owed the ragged man nothing more. I owe you now. The Queen is at the Verderers' Lodge, resting, with grey wardens at every window. Half my wardens will come if I call. The river first: Thorne pays for that lodge with Brenna's barges.
+done: Oska free and owing you. I will tell the lads to stop robbing her wardens. Mostly.
+
+[quest gm11]
+# CHAPTER 5, main step 4 (THE RIVER). GIVEN BY: Warden-Captain Oska (Fernhollow). NEEDS FIRST: gm10. ADVISED: Magic 25. REWARD: 1000 Magic xp.
+title: The River
+hint: The royal wood goes down the Ringwater, and strange sails are coming up it.
+offer: The royal wood goes down the Ringwater to the grey barges, and the Lord Verderer is paid at the Landing. Stop the barges and he has nothing to pay the lodge guards with. There are strange sails on the river this morning, coming upstream. I hope they are yours.
+step 1: Go to Ringwater Landing
+step 2: Speak to Captain Ysolde
+says 2: Brinemouth sold you, and I never liked the smell of it. Three hulls came up the river behind you. The grey barges will not get past them. Clear the grey ones off the reach and the Landing is ours.
+step 3: Clear grey wardens from Ringwater Reach
+step 4: Speak to Brenna Holloway
+says 4: Ships across my river and the barges tied up. Very well. I was paid by whoever held the water, and today that is you. The Lord Verderer's money stops here.
+done: The barges are tied up and Brenna has found her conscience where she keeps her purse. Good. Now the lodge.
+
+[quest gm12]
+# CHAPTER 5, main step 5 (THE LODGE IN THE WOOD). GIVEN BY: Captain Ysolde (Ringwater Landing). NEEDS FIRST: gm11. ADVISED: Magic 25. REWARD: 1100 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Lodge in the Wood
+hint: The Queen is held at the Verderers' Lodge, east of Oakenhold.
+offer: The Queen is in a hunting lodge, Oska says. I have never broken a queen out of anything. Go on ahead. My people will hold the river behind you, so nobody carries word to the lodge before you get there.
+step 1: Go to the Verderers' Lodge
+step 2: Drive the grey wardens from the lodge
+step 3: Speak to Queen Elspeth
+says 3: They told the court I had a fever. I had an opinion. You came back, after what I named you. I will not ask why. I will take back my seal before my council, and I would like you there when I do.
+done: A queen out of a lodge. I will put it in the log, and nobody in Brinemouth will believe a word.
+
+[quest gm13]
+# CHAPTER 5, main step 6 (GREY ON THE ROAD). GIVEN BY: Queen Elspeth (the Verderers' Lodge). NEEDS FIRST: gm12. ADVISED: Magic 26. REWARD: 1100 Magic xp.
+title: Grey on the Road
+hint: The Seventh Tally has come to Oakenhold to collect the outsider.
+offer: The Seventh Tally has come to Oakenhold to take you from my Lord Verderer, as payment for the share. Her grey wardens are on the road between here and my town. Clear it, and I will walk in by my own gate.
+step 1: Drive off grey wardens on the Oakenhold road
+step 2: Go to Oakenhold
+step 3: Speak to Nadia of the Blue Banner
+says 3: Both Banners are at the gate, and the captain's people, and your forest folk with their axes. I have never seen a crowd like it. They are waiting for the Queen.
+step 4: Hear the Seventh Tally
+says 4: Three countries short. The share is owed, and the one who made it short is here. Your Lord Verderer promised me the outsider. A promise is a debt. Debts are always paid.
+done: Then she has said it in my hall. Good. Let her hear my answer in the same place.
+
+[quest gm14]
+# CHAPTER 5, main step 7 (THE CROWN TURNS), the end of the return. GIVEN BY: Queen Elspeth (Oakenhold). NEEDS FIRST: gm13. ADVISED: Magic 26.
+# REWARD: 1400 Magic xp, The Queen's Warrant, 4 x Health Draught, 4 x Mana Tonic. After this the grey wardens no longer walk Greenwald.
+title: The Crown Turns
+hint: The Queen's council sits in her hall as if nothing had happened.
+offer: My council is sitting in my hall as if nothing happened. Stand with me while I finish it.
+step 1: Hear the Lord Verderer
+says 1: Majesty, you are unwell. The law is plain: what is owed is paid, and the outsider is owed.
+step 2: Hear the Queen's answer
+says 2: I am well, Aldous. Go home to your own wood: what you think is no longer the crown's business. Seventh Tally, no. The outsider is a guest of Greenwald, under my warrant. Take that back to whoever counts for you.
+step 3: Hear the Seventh Tally
+says 3: Refused. I have not been refused by a crown before. It will be counted.
+step 4: Speak to Warden-Captain Oska
+says 4: Wardens, riders, captains, axes. She did not even have to raise her voice. I am glad I lived to see it.
+step 5: Speak to Corin
+says 5: A queen who turned. I could not have told you that would happen, and it did. The north is next, over the water to Frostmere. I am done pretending I know the way. Let us find it.
+done: Carry my warrant. In Greenwald nobody will call you outlaw again while I wear this crown.
+
+# ---------------- CHAPTER 5, THE RETURN: side quests gs25-gs39 ----------------
+
+[quest gs25]
+# SIDE (the return). GIVEN BY: Hob Mosswick (Mossford). NEEDS FIRST: gm8. REWARD: 450 Magic xp, 300 Carpentry xp.
+title: Where the Door Was
+hint: Hob of Mossford is building his house again, one plank at a time.
+offer: They took my door and the walls behind it. The ground they left me. Eight oak planks and I can start again on the same stones.
+step 1: Bring Hob eight oak planks
+done: Same stones, new door. I will paint a ring on it myself, just to see who dares.
+
+[quest gs26]
+# SIDE (the return). GIVEN BY: Goody Marsh (Mossford). NEEDS FIRST: gm8. REWARD: 520 Magic xp.
+title: Grey at the Ford
+hint: Grey wardens stop everyone who crosses at Mossford.
+offer: Grey coats at the ford, asking every carter his name and writing it on a cord. My grandson will not cross. Send three of them back where they came from.
+step 1: Drive off grey wardens
+done: The carts are moving. My grandson is still not crossing, but now it is because he is lazy.
+
+[quest gs27]
+# SIDE (the return). GIVEN BY: Reeve Ingram (Alderwick). NEEDS FIRST: gm8. REWARD: 420 Magic xp.
+title: The Reeve's Roll
+hint: Alderwick's reeve is writing down every house that was felled.
+offer: Somebody should write down what was taken, house by house, before people start to forget. Walk to Hazelmere, the chapel and Cinderglade and look. I will write what you tell me.
+step 1: Walk to Hazelmere
+step 2: Walk to the Ringed Chapel
+step 3: Walk to Cinderglade
+done: Forty-one roofs. I have written them all. A roll can be read out, one day, in front of the right people.
+
+[quest gs28]
+# SIDE (the return). GIVEN BY: Fenna Hazel (Hazelmere). NEEDS FIRST: gm8. REWARD: 300 Magic xp, 400 Cooking xp.
+title: Bread for the Ringed
+hint: Hazelmere is baking for the camp at Cinderglade.
+offer: Our oven is the only one left standing this side of the river. Bake six loaves and bring them; I will see they get to Cinderglade.
+step 1: Bake six loaves of bread
+step 2: Bring Fenna six loaves of bread
+done: Still warm. Tibb will complain about the crust, so they must be good.
+
+[quest gs29]
+# SIDE (the return). GIVEN BY: Brother Anselm (the Ringed Chapel). NEEDS FIRST: gm8. REWARD: 500 Magic xp.
+title: Names on the Lintel
+hint: The chapel's brother wants to carve the felled houses' names over his door.
+offer: The chapel was ringed and still stands, because nobody would fell it. I want the names of every felled house carved over the door. Two grey ones keep watch on me; send them off, and bring four oak logs for the lintel.
+step 1: Drive off grey wardens
+step 2: Bring Brother Anselm four oak logs
+done: The names go up tomorrow. Let them count those.
+
+[quest gs30]
+# SIDE (the return). GIVEN BY: Dunstan Pike (Sawpit). NEEDS FIRST: gm9. REWARD: 550 Carpentry xp.
+title: Idle Saws
+hint: Sawpit's saws stopped when the royal wood went to the barges.
+offer: The crown's wood went down the river and my saws stood still. Now there is timber again and houses to put up. Saw me ten oak planks and we are back in business.
+step 1: Saw ten oak planks at a sawhorse
+done: That is the sound I missed. Not the money. Well, also the money.
+
+[quest gs31]
+# SIDE (the return). GIVEN BY: Huntsman Corwin (the Verderers' Lodge). NEEDS FIRST: gm12. REWARD: 450 Magic xp, 400 Hunting xp.
+title: The Huntsman's Silence
+hint: The lodge's huntsman kept his head down while the Queen was held there.
+offer: I kept the Queen's broth hot and my mouth shut, and I am not proud of either. Let me do something useful. Wolves have come close while the lodge was full of grey coats. Six of them, and three haunches of venison for the riders at the gate.
+step 1: Hunt forest wolves
+step 2: Bring three haunches of raw venison
+done: Better. Not good. Better.
+
+[quest gs32]
+# SIDE (the return). GIVEN BY: Edith Brackwell (Brackwell Farm). NEEDS FIRST: gm8. REWARD: 380 Magic xp, 300 Farming xp.
+title: Fodder for Strangers
+hint: The desert riders' horses do not care for Greenwald grass.
+offer: Those desert horses turn their noses up at our grass. Ten bundles of wheat, and I will feed them like guests.
+step 1: Bring Edith ten wheat
+done: They ate it. Then they ate my hat. Guests.
+
+[quest gs33]
+# SIDE (the return). GIVEN BY: Gatewarden Merrick (Stonegate). NEEDS FIRST: gm8. REWARD: 620 Magic xp.
+title: Who Holds the Gate
+hint: Grey wardens have taken Stonegate's road from its own gatewarden.
+offer: Four grey coats walked up my road and told me the gate was theirs now. It is not. It has my name on it. Shift them.
+step 1: Drive off grey wardens
+done: My gate. My name. Come through any time, toll-free, and do not tell my reeve.
+
+[quest gs34]
+# SIDE (the return). GIVEN BY: Netmaker Lowri (Baywick). NEEDS FIRST: gm11. REWARD: 420 Magic xp, 350 Smithing xp.
+title: Nails for the Hulls
+hint: The captains' ships took knocks coming up the Ringwater.
+offer: The captains' hulls scraped every rock between the sea and the Landing. They need nails, and I have nets. Three iron bars, and I will see the shipwrights get them.
+step 1: Bring Lowri three iron bars
+done: The captain says they will float a while longer. Sailors always say that.
+
+[quest gs35]
+# SIDE (the return). GIVEN BY: Innkeep Barnaby (Narrowstrand). NEEDS FIRST: gm8. REWARD: 350 Magic xp, 400 Cooking xp.
+title: A Table for the Riders
+hint: Narrowstrand's inn has never had desert riders at its tables.
+offer: Red riders, blue riders, and all of them hungry. I have never roasted for so many. Roast four fowl and bring them, and I will find the plates.
+step 1: Roast four fowl
+step 2: Bring Barnaby four roast fowl
+done: They sang. I did not understand a word, but they sang.
+
+[quest gs36]
+# SIDE (the return). GIVEN BY: Collier Jeb (the Colliers' Camp). NEEDS FIRST: gm8. REWARD: 520 Magic xp.
+title: Grey Coats in the Smoke
+hint: Grey wardens count the charcoal at the colliers' camp.
+offer: Grey ones come into the smoke and count my sacks. Three of them, every morning, and they cough the whole time. Send them off coughing.
+step 1: Drive off grey wardens
+done: Nobody counting. The charcoal burns the same, but it smells better.
+
+[quest gs37]
+# SIDE (the return). GIVEN BY: Keeper Tobin (the Halfway House). NEEDS FIRST: gm8. REWARD: 400 Magic xp.
+title: The Halfway Word
+hint: The keeper of the Halfway House wants to hear both ends of the road.
+offer: Half the road says the Queen is dead and half says she is dancing. Walk to Harrowmouth and to Oakenhold and come back with what people are really saying.
+step 1: Walk to Harrowmouth
+step 2: Walk to Oakenhold
+done: So nobody knows anything at either end. That is the truest news I have had all year.
+
+[quest gs38]
+# SIDE (the return). GIVEN BY: Warden Ysbel (Hornwatch). NEEDS FIRST: gm10. REWARD: 620 Magic xp.
+title: Wardens Who Waited
+hint: Hornwatch's warden waited for word from her captain.
+offer: We were told to look elsewhere, so we looked at the sea for a month. Now the captain is free. Go to Fernhollow, tell her Hornwatch is with her, and clear any grey coats on the way.
+step 1: Walk to Fernhollow
+step 2: Speak to Warden-Captain Oska
+says 2: Hornwatch? Tell Ysbel to stop staring at the sea and come home. I have work for her.
+step 3: Drive off grey wardens
+done: Home. Good. I was running out of sea.
+
+[quest gs39]
+# SIDE (the return). GIVEN BY: Old Kerra (Gullcombe). NEEDS FIRST: gm8. REWARD: 300 Magic xp, 500 Alchemy xp.
+title: Brew for a Long Road
+hint: Old Kerra thinks the riders will need more than courage.
+offer: Those riders came over the sea for a stranger, and they have nothing for their wounds but sand. Brew three health draughts, there is a dear.
+step 1: Brew three health draughts
+step 2: Bring Kerra three health draughts
+done: Good colour. Tell them to drink it, not to look at it.

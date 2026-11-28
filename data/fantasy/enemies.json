@@ -1783,6 +1783,42 @@
    ],
    "attack_sound": "atk_blade"
   },
+  "grey_warden": {
+   "model": "grey_warden",
+   "level": 24,
+   "max_hp": 950,
+   "speed": 4.0,
+   "attack_type": "melee",
+   "damage": 58,
+   "attack_range": 2.8,
+   "attack_interval": 1.3,
+   "size": [0.95, 2.0, 0.95],
+   "color": [0.75, 0.72, 0.62],
+   "body_color": [0.5, 0.51, 0.53],
+   "xp": 330,
+   "drops": {"iron_ore": 0.25},
+   "walks": "land",
+   "debris": [0.6, 0.6, 0.62],
+   "weak": "F",
+   "strong": "A",
+   "role": "front",
+   "attack_windup": 0.55,
+   "moves": [
+    {
+     "id": "counting_cords",
+     "kind": "hook",
+     "every": 11,
+     "windup": 0.8,
+     "range": 15,
+     "width": 1.6,
+     "pull": 18.0,
+     "damage": 0.7,
+     "color": [0.75, 0.72, 0.62],
+     "hold": true
+    }
+   ],
+   "attack_sound": "atk_blade"
+  },
   "slimelet": {
    "model": "field_slime",
    "level": 1,
@@ -2173,6 +2209,10 @@
    "temper": "skittish",
    "notice_m": 24
   }
+ },
+ "patrols": {
+  "_about": "(polish1 F2, Greenwald's return) creatures that walk a country only for part of the story: while quest `after` is done and quest `until` (if any) is not, a share of the creature groups spawned in `region` are this one instead of the region's own (game/fantasy_spawner.gd patrols, set from the quest log by game/fantasy_world.gd). The grey wardens are the Seventh Tally's escort.",
+  "grey_warden": {"region": "greenwald", "after": "sm7", "until": "gm14", "share": 0.45}
  },
  "tribes": {
   "peace_after": "sm6",

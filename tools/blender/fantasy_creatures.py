@@ -93,9 +93,19 @@ def biped(m, s):
     elif kind == "skull":
         m.ball(c(skin), (0.13, 0.15, 0.15), (0, hy + 0.04, 0.0))
         m.box(c(skin), (0.14, 0.08, 0.12), (0, hy - 0.1, 0.06), bevel=0.02)
+    elif kind == "hood":  # (polish1 F2, grey warden) a deep cowl round a flat bone-white board scored with tally marks
+        cowl = s.get("cloak", shade(body, 0.85))
+        m.loft(c(cowl), [(0, neck - 0.04, -0.02, 0.21, 0.18), (0, hy - 0.02, -0.03, 0.2, 0.2), (0, hy + 0.1, -0.05, 0.18, 0.18), (0, hy + 0.17, -0.12, 0.11, 0.12), (0, hy + 0.15, -0.22, 0.04, 0.04), (0, hy + 0.06, -0.27, 0.012, 0.012)], segs=12)  # rounded, the tip falling back (never a point upward)
+        m.box(c(skin), (0.19, 0.26, 0.03), (0, hy, 0.165), bevel=0.008)
+        ink = (0.03, 0.03, 0.04)
+        for k in range(4):  # four strokes and the bar across them, low on the board
+            m.box(c(ink), (0.008, 0.07, 0.006), (-0.045 + k * 0.03, hy - 0.06, 0.182), bevel=0.0)
+        m.box(c(ink), (0.13, 0.008, 0.006), (0, hy - 0.06, 0.183), tilt=24, bevel=0.0)
+        for side in (-1, 1):  # two narrow slits, faintly lit
+            m.box(GLOW, (0.045, 0.012, 0.006), (side * 0.04, hy + 0.06, 0.182), bevel=0.0)
     else:
         m.ball(c(skin), (0.14, 0.15, 0.15), (0, hy + 0.03, 0.0))
-    if kind != "helm":
+    if kind not in ("helm", "hood"):
         eyes(m, (0, hy + 0.05, 0.13), 0.055, 0.028)
     return {"neck": neck, "head": hy, "chest": chest, "hip": hip, "B": B}
 
@@ -364,6 +374,28 @@ def dress(m, s, b):
         for k in range(6):
             a = k * 1.9
             m.ball(GLOW, 0.035, (math.cos(a) * 0.2 * b["B"], 0.9 + k * 0.12, math.sin(a) * 0.14 * b["B"] + 0.05), u=6, v=4)
+    if "long_coat" in X:  # a coat to below the knee, flaring, over a short shoulder mantle
+        coat = s.get("cloak", shade(body, 0.85))
+        m.loft(c(body), [(0, b["chest"] + 0.02, 0.01, 0.22 * b["B"], 0.15 * b["B"]), (0, 1.0, 0.0, 0.21 * b["B"], 0.15 * b["B"]), (0, 0.62, -0.01, 0.27 * b["B"], 0.2 * b["B"]), (0, 0.3, -0.02, 0.33 * b["B"], 0.25 * b["B"])], segs=12, steps=3)
+        m.loft(c(coat), [(0, b["neck"] + 0.02, -0.01, 0.15, 0.13), (0, b["chest"] + 0.1, -0.01, 0.29 * b["B"], 0.18 * b["B"]), (0, b["chest"] - 0.06, -0.02, 0.3 * b["B"], 0.19 * b["B"])], segs=12, steps=2)
+    if "tally_belt" in X:  # a belt hung with notched tally sticks
+        m.loft(c(s.get("cord", (0.4, 0.3, 0.2))), [(0, 0.98, 0.0, 0.22 * b["B"], 0.16 * b["B"]), (0, 1.03, 0.0, 0.22 * b["B"], 0.16 * b["B"])], segs=12, steps=1, flat=True)
+        for k, x in enumerate((-0.2, -0.13, 0.12, 0.19)):
+            m.box(c((0.62, 0.5, 0.32)), (0.025, 0.2 + 0.04 * (k % 2), 0.02), (x * b["B"], 0.86 - 0.02 * (k % 2), 0.14 * b["B"]), tilt=(k - 1.5) * 6, bevel=0.003)
+    if "tally_staff" in X:  # a tall ash staff, an iron ring at its head, knotted counting cords hanging from the ring
+        x, y, f = 0.29 * b["B"], 0.74, 0.07
+        top = y + 1.45
+        m.rod(c((0.35, 0.25, 0.14)), 0.025, (x, y - 0.62, f), (x, top, f), node="ArmR", segs=7)
+        iron = (0.3, 0.32, 0.35)
+        ring = [(x + 0.12 * math.cos(k * math.pi / 5), top + 0.12 + 0.12 * math.sin(k * math.pi / 5), f) for k in range(10)]
+        for a, b2 in zip(ring, ring[1:] + ring[:1]):
+            m.rod(c(iron), 0.016, a, b2, node="ArmR", segs=5)
+        cord = s.get("cord", (0.72, 0.66, 0.52))
+        for k, (px, py, pf) in enumerate(ring[5:]):  # from the lower half of the ring
+            drop = 0.3 + 0.07 * ((k * 3) % 4)
+            m.rod(c(cord), 0.008, (px, py, pf), (px + 0.01, py - drop, pf + 0.01), node="ArmR", segs=4)
+            for j in range(1, 3):
+                m.ball(c(shade(cord, 0.8)), 0.016, (px + 0.005 * j, py - drop * j / 3.0, pf), node="ArmR", u=5, v=4)
     if "wheat_crown" in X:
         for k in range(9):
             a = k * 2 * math.pi / 9
@@ -479,6 +511,9 @@ SPEC = {
     "ox": dict(plan="quad", len=2.15, h=1.22, w=0.42, neck=0.22, snout=0.4, tail=0.8, body=(0.4, 0.35, 0.3), limb=(0.3, 0.26, 0.22), extras=["horns"], horn=(0.92, 0.88, 0.78), kinds={"body": "fur", "limb": "fur"}),
     "sheep": dict(plan="quad", len=1.0, h=0.56, w=0.3, neck=0.12, snout=0.2, tail=0.1, body=(0.9, 0.87, 0.78), limb=(0.22, 0.2, 0.18), kinds={"body": "fur", "limb": "fur"}),
     "hen": dict(plan="gamebird", body=(0.8, 0.6, 0.38), kinds={"body": "feather"}),
+    # polish1 F2 (Greenwald's return): the Seventh Tally's escort, an original design: tall, grey-coated, a hood round a
+    # scored white board, a counting staff with knotted cords (its own move hauls a player in on the cords)
+    "grey_warden": dict(plan="biped", bulk=1.1, head="hood", body=(0.5, 0.51, 0.53), limb=(0.3, 0.31, 0.33), skin=(0.86, 0.84, 0.78), cloak=(0.42, 0.43, 0.45), cord=(0.72, 0.66, 0.52), extras=["long_coat", "tally_belt", "tally_staff"], kinds={"body": "cloth", "limb": "cloth", "skin": "bone", "cloak": "cloth", "cord": "cloth"}),
     "pallid_king": dict(plan="biped", bulk=1.2, head="skull", body=(0.9, 0.9, 0.9), limb=(0.78, 0.78, 0.8), skin=(0.96, 0.96, 0.94), trim=(0.85, 0.75, 0.4), extras=["crown", "cloak", "sword", "plates"], cloak=(0.82, 0.82, 0.86), crown=(0.9, 0.8, 0.4), kinds={"body": "cloth", "limb": "cloth", "skin": "bone"}),
 }
 

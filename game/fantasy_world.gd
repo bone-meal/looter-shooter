@@ -1215,6 +1215,14 @@ func refresh_marks() -> void:  # (polish1 item 101) grey "?" in progress, gold "
 		var step := quests.step(id)
 		if String(step.get("type", "")) == "talk":
 			over_heads[String(step["npc"])] = "?gold"
+	var patrols: Array = []  # (polish1 F2) enemies.json patrols: in force between their `after` and `until` quests
+	for id: String in data["enemies"].get("patrols", {}):
+		if id.begins_with("_"):
+			continue
+		var p: Dictionary = data["enemies"]["patrols"][id]
+		if quests.is_done(String(p["after"])) and (String(p.get("until", "")) == "" or not quests.is_done(String(p["until"]))):
+			patrols.append({"enemy": id, "region": String(p["region"]), "share": float(p["share"])})
+	spawner.patrols = patrols
 	spawner.tribes_at_peace = quests.is_done(String((data["enemies"]["tribes"] as Dictionary).get("peace_after", "")))  # (polish1 F4) the Banners' war ends with the story
 	var gone := {}  # (polish1 F4) people the story has not brought here yet or has taken away; never one a quest needs right now
 	for person: Dictionary in places.people:

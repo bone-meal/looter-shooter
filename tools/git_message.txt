@@ -1,9 +1,10 @@
-Aurelind coaches: open towns get a coach house too (director 2026-11-28)
+Greenwald, the return (chapter 5): grey wardens, the Queen freed, the crown turns
 
-- data/fantasy/coaches.json kinds = town, town_palisade, town_open; game/fantasy_world.gd coach_towns and game/fantasy_places.gd add_coachmen read it.
-- data/fantasy/layouts.json: the coach house rule (no_salt) added to town_open and to Amberhall's manor plan.
-- New rides: Amberhall (Amberfield), Ringwater Landing (Greenwald), Sweetwater (Brinemouth: now a ride to the port). Sunscar still has one town.
-- Tested on his PC: coachman found at all three, Sweetwater to Brinemouth ridden (40 gil).
+- New enemy grey_warden (director: brand new): own model in tools/blender/fantasy_creatures.py (hood round a white tally board, long grey coat, belt of tally sticks, counting staff with knotted cords), level 24, its move counting_cords hauls a player in (hook). 3.6k triangles.
+- enemies.json patrols: grey wardens take 45 % of Greenwald's creature groups from sm7 until gm14 (fantasy_spawner.gd patrols, set by fantasy_world.gd).
+- People: Corin, Ferryman Osric, Hakim (Red) at Harrowmouth; Ysolde at Ringwater Landing; the Queen held at the Verderers' Lodge, then back in Oakenhold; the Seventh Tally, Nadia (Blue), Oska and Corin at Oakenhold for the end. Old Queen / Tally / Wanderer / Oska / Lord Verderer get until-quests.
+- Quests gm8-gm14 (gm8 needs sm7) and 15 side quests gs25-gs39; gm14 gives the Queen's Warrant (a keepsake: no outlaw rule exists to lift).
+- Played on his PC: the whole main line by script, every person answered, the warrant given; the warden fought solo; two copies: the host saw the wardens (guest picture did not frame them).
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

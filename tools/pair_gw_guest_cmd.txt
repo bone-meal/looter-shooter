@@ -1,0 +1,1 @@
+!uncap;!wait 2;!immortal;!wait 15;!go fantasy;!wait 30;!wait 40;!goto 64 290;!wait 30;!look 180 -8;!wait 1;!shot gw_guest;!wait 3;!look 150 -8;!shot gw_guest2;!e1 note;!wait 15

@@ -26,6 +26,7 @@ var _player: Node3D
 var _enemies: Dictionary
 var _cfg: Dictionary
 var _tribes: Dictionary  # data "tribes": the battlefield, the camps, how many warriors a side
+var patrols: Array = []  # (polish1 F2) the enemies.json patrols in force now, {enemy, region, share}: set by game/fantasy_world.gd from the quest log
 var tribes_at_peace := false  # (polish1 F4, director 2026-11-28) set by game/fantasy_world.gd once the quest tribes.peace_after is done: nobody lines up on the field
 var _field := Vector2.ZERO
 var _camps := {}  # banner -> Vector2
@@ -285,7 +286,11 @@ func _spawn_group(near: Node3D) -> void:
 			return
 	if zone_quiet(x, z):  # (polish1 item 111) a cleared stretch stays quiet a while
 		return
-	var kinds: Array = _world.terrain.region_at(x, z)["enemies"]
+	var region: Dictionary = _world.terrain.region_at(x, z)
+	var kinds: Array = region["enemies"]
+	for patrol: Dictionary in patrols:  # (polish1 F2) a story patrol takes this share of the region's groups
+		if String(patrol["region"]) == String(region["id"]) and _rng.randf() < float(patrol["share"]):
+			kinds = [patrol["enemy"]]
 	if kinds.is_empty():
 		return
 	for i in _rng.randi_range(1, int(_cfg["group_max"])):

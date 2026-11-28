@@ -202,6 +202,7 @@ flawless_gem: Flawless Gem
 copper_ore: Copper Ore
 iron_ore: Iron Ore
 sunstone: Sunstone
+queens_warrant: The Queen's Warrant
 frost_crystal: Frost Crystal
 obsidian: Obsidian
 skysteel_ore: Skysteel Ore

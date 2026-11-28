@@ -1,0 +1,1 @@
+!uncap;!wait 2;!immortal;!net wait_guest;!wait 15;!go fantasy;!wait 25;!wait 45;!goto 60 300;!wait 20;/spawn grey_warden 2;!wait 10;!aimnear;!wait 1;!shot gw_host;!wait 20
