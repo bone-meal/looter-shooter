@@ -191,14 +191,14 @@ func _add_guard(place: Dictionary, n: int, looks: Array, spot: Vector2, words: D
 	return who
 
 
-# (polish1 E5, item 126) The coachman of every walled town: standing before its coach house (layout station
+# (polish1 E5, item 126) The coachman of every coach town (coaches.json kinds): standing before its coach house (layout station
 # "coach"), facing the town's middle; data/fantasy/coaches.json gives his name and look. Talking to him opens the
 # coach page (game/fantasy_work.gd).
 func add_coachmen(coaches: Dictionary) -> void:
 	var who: Dictionary = coaches.get("coachman", {})
 	var lines: Array = coaches.get("lines", [])
 	for place: Dictionary in terrain.places:
-		if not String(place["kind"]) in ["town", "town_palisade"]:
+		if not String(place["kind"]) in coaches.get("kinds", ["town", "town_palisade"]):
 			continue
 		for item: Dictionary in layout.place_items(place):
 			if String(item["station"]) != "coach":

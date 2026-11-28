@@ -772,7 +772,7 @@ func coach_towns() -> Array:
 	var cfg: Dictionary = data["coaches"]
 	var me := player_local()
 	for place: Dictionary in terrain.places:
-		if not String(place["kind"]) in ["town", "town_palisade"]:
+		if not String(place["kind"]) in cfg.get("kinds", ["town", "town_palisade"]):
 			continue
 		var at := Vector2(float(place["pos"][0]), float(place["pos"][1]))
 		var km := at.distance_to(Vector2(me.x, me.z)) / 1000.0

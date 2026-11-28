@@ -1,4 +1,9 @@
-ARCHITECTURE.md: where the far land's material lives and why it is tinted
+Aurelind coaches: open towns get a coach house too (director 2026-11-28)
+
+- data/fantasy/coaches.json kinds = town, town_palisade, town_open; game/fantasy_world.gd coach_towns and game/fantasy_places.gd add_coachmen read it.
+- data/fantasy/layouts.json: the coach house rule (no_salt) added to town_open and to Amberhall's manor plan.
+- New rides: Amberhall (Amberfield), Ringwater Landing (Greenwald), Sweetwater (Brinemouth: now a ride to the port). Sunscar still has one town.
+- Tested on his PC: coachman found at all three, Sweetwater to Brinemouth ridden (40 gil).
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
