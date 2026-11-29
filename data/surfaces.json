@@ -294,12 +294,13 @@
   },
   {
    "id": "g_highland",
-   "set": "aerial_grass_rock",
-   "tile": 6.0,
+   "_about": "(polish1 F3, 2026-11-29) Stormcrown's moor: stony gravel. Was aerial_grass_rock, whose yellow-brown photo has almost no blue: its blue gain of 35.5 (far tint 7.0) washed the whole country pale blue-white near and white from afar.",
+   "set": "gravel_ground_01",
+   "tile": 4.0,
    "gain": [
-    5.857,
-    8.143,
-    35.544
+    3.354,
+    4.232,
+    6.617
    ]
   },
   {

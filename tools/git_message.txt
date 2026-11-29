@@ -1,9 +1,8 @@
-Polish1 F3: Stormcrown land - 5 km, highland looks, two glaciers, 18 places
+Polish1 F3: Stormcrown colour fix and glacier tongues
 
-- plates.json: stormcrown wears its own look on all land, warm_m 1050 (snowline 195 m); export SIZE_KM 5.0
-- places/stormcrown.json: 18 places (Skyrest, the Roc's Aerie, High Cairn and 15 new), 25 roads with router bends, Abbot Wen and Bellringer Ilse
-- the_glacier and north_glacier: ice_lake places with a new glacier layout (ice shards and boulders, no boats)
-- names for the new places in 7_stormcrown.txt
+- g_highland uses the gravel photo (aerial_grass_rock had a blue gain of 35.5 and washed the land blue-white)
+- Stormcrown ground in heath colours, thinner and warmer air, fewer boulders and spires
+- a place may carry tongue parts [x, z, flat, level]: both glaciers now step down their passes (RULES_VERSION 15)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

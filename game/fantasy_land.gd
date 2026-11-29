@@ -276,6 +276,9 @@ func _work(key: Vector2i) -> void:
 	for p: Dictionary in terrain.places:
 		if Vector2(mid_x - float(p["pos"][0]), mid_z - float(p["pos"][1])).length() < float(p["flat"]) + _chunk:
 			yard = String(p.get("yard", "g_dirt"))
+		for part: Array in p.get("tongue", []):  # (polish1 F3) a glacier's lower steps wear its ice
+			if Vector2(mid_x - float(part[0]), mid_z - float(part[1])).length() < float(part[2]) + _chunk:
+				yard = String(p.get("yard", "g_dirt"))
 	var job := [key, _arrays(float(key.x) * _chunk, float(key.y) * _chunk, _chunk / float(CELLS), CELLS, 0.0, true, first, second), null,
 		String(terrain.regions[first].get("surface", "g_grass")), String(terrain.regions[second].get("surface", "g_grass")), yard]
 	var verts: PackedVector3Array = job[1][Mesh.ARRAY_VERTEX]

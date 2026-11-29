@@ -8,7 +8,7 @@ extends RefCounted
 
 const CountryShape = preload("res://core/country_shape.gd")
 
-const RULES_VERSION := 14  # raise when these rules change the shape or colour of the land: saved charts are then painted afresh
+const RULES_VERSION := 15  # raise when these rules change the shape or colour of the land: saved charts are then painted afresh
 const RING_HEIGHT := 34.0  # the mountain ring around the last region
 const RING_WIDTH := 42.0
 const PASS_ANGLE := 0.5  # radians: how wide the gap in the ring is (it faces south, towards the start)
@@ -33,7 +33,7 @@ var _place_level := PackedFloat32Array()  # ground level of each place (same ord
 var _ready_places := false
 var _calm_at := PackedVector3Array()  # places and lakes: (x, z, radius inside which the land is calm)
 var _calm_out := PackedFloat32Array()  # ... and the radius from which it is fully wild again
-var _flat_at := PackedVector3Array()  # every place, same order as `places`: (x, z, flat radius)
+var _flat_at := PackedVector3Array()  # every place, same order as `places`: (x, z, flat radius); a place's "tongue" parts follow it
 var _reach := PackedFloat32Array()  # every place: the radius where its level ground has eased back into the land
 var _trod_in := PackedFloat32Array()  # every place: the radius of its fully trodden middle
 var _lake_at := PackedVector3Array()  # every lake, same order as `lakes`: (x, z, radius)
@@ -138,6 +138,11 @@ func _init(world_data: Dictionary) -> void:
 		_flat_at.append(Vector3(float(p["pos"][0]), float(p["pos"][1]), flat))
 		_reach.append(float(p.get("reach", flat * 1.5)))
 		_trod_in.append(flat * float(p.get("trod", 0.72 if String(p["kind"]).begins_with("town") or String(p["kind"]) == "arena" else 0.4)))  # "trod": share of the flat that wears the yard
+		for part: Array in p.get("tongue", []):  # (polish1 F3) more level ground of the same place: [x, z, flat, level] (Stormcrown's glaciers step down their passes)
+			_flat_at.append(Vector3(float(part[0]), float(part[1]), float(part[2])))
+			_reach.append(float(part[2]) * 1.5)
+			_trod_in.append(float(part[2]) * float(p.get("trod", 0.4)))
+			_place_level.append(float(part[3]))
 		if flat > 0.0:
 			_calm_at.append(Vector3(float(p["pos"][0]), float(p["pos"][1]), float(p["flat"]) * 1.1))
 			_calm_out.append(maxf(float(p["flat"]) * 3.0, _reach[_reach.size() - 1]))
@@ -681,6 +686,9 @@ func place_at(x: float, z: float) -> Dictionary:
 	for p: Dictionary in places:
 		if Vector2(x - float(p["pos"][0]), z - float(p["pos"][1])).length() < float(p.get("flat", 0.0)):
 			return p
+		for part: Array in p.get("tongue", []):
+			if Vector2(x - float(part[0]), z - float(part[1])).length() < float(part[2]):
+				return p
 	return {}
 
 
