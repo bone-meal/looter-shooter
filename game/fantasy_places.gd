@@ -41,6 +41,8 @@ var people: Array = []  # {"id", "name", "at": Vector3, "place", "greet", "look"
 var _built := {}  # place or site id -> Node3D
 var _sails: Array[Node3D] = []
 var _fires: Array = []  # lit by players: {"node", "until"}
+const STORM_DARK := Color(0.2, 0.21, 0.27, 0.5)  # (polish1 F4) a storm wall's cloud ...
+const STORM_FLASH := Color(0.78, 0.8, 0.95, 0.85)  # ... and its lightning
 var _story: Array = []  # (polish1 F4) props the story brings and takes away: {"node", "after", "until"} (places file "story_props")
 var _piles: Array = []  # (polish1 item 107) logs laid on the ground, not lit yet: {"node", "at", "log"}
 var _timer := 0.0
@@ -433,12 +435,12 @@ func take_pile(i: int) -> Dictionary:
 
 
 # (polish1 F4) Props a country's story brings and takes away (Frostmere: ice over the shore farms until the Rime Colossus
-# falls; Cinderreach: lava on the mountain road): [{"model" or "lava": radius, "pos": [x, z], "turn": degrees, "sink": metres,
+# falls; Cinderreach: lava on the mountain road; Stormcrown: storm walls on the passes): [{"model" or "lava": radius or "storm": radius, "pos": [x, z], "turn": degrees, "sink": metres,
 # "after": quest, "until": quest}]. Shown by
 # show_story_props. A few loose nodes, not part of any place's merged mesh, so they can come and go.
 func add_story_props(list: Array) -> void:
 	for entry: Dictionary in list:
-		var node: Node3D = _lava_pool(float(entry["lava"])) if entry.has("lava") else FantasyModels.scene(String(entry.get("model", "")))
+		var node: Node3D = _lava_pool(float(entry["lava"])) if entry.has("lava") else (_storm_wall(float(entry["storm"])) if entry.has("storm") else FantasyModels.scene(String(entry.get("model", ""))))
 		if node == null:
 			continue
 		var x := float(entry["pos"][0])
@@ -473,12 +475,68 @@ func _lava_pool(radius: float) -> Node3D:
 	return pool
 
 
+# (polish1 F4) A storm wall `radius` metres across (Stormcrown's sealed passes): a dark see-through drum of cloud with
+# puffs on top that flashes now and then, and a solid drum inside it that nobody walks through.
+func _storm_wall(radius: float) -> Node3D:
+	var wall := Node3D.new()
+	var cloud := StandardMaterial3D.new()
+	cloud.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	cloud.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cloud.cull_mode = BaseMaterial3D.CULL_DISABLED
+	cloud.albedo_color = STORM_DARK
+	var drum := MeshInstance3D.new()
+	var tube := CylinderMesh.new()
+	tube.top_radius = radius * 1.25
+	tube.bottom_radius = radius
+	tube.height = 44.0
+	tube.radial_segments = 20
+	tube.rings = 1
+	drum.mesh = tube
+	drum.position.y = 20.0
+	drum.material_override = cloud
+	drum.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	wall.add_child(drum)
+	for i in 9:
+		var puff := MeshInstance3D.new()
+		var ball := SphereMesh.new()
+		ball.radius = radius * (0.55 + 0.12 * float(i % 3))
+		ball.height = ball.radius * 1.2
+		ball.radial_segments = 12
+		ball.rings = 6
+		puff.mesh = ball
+		var a := TAU * float(i) / 9.0
+		puff.position = Vector3(cos(a) * radius * 0.85, 40.0 + 5.0 * float(i % 3), sin(a) * radius * 0.85)
+		puff.material_override = cloud
+		puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		wall.add_child(puff)
+	var solid := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var post := CylinderShape3D.new()
+	post.radius = radius * 0.92
+	post.height = 40.0
+	shape.shape = post
+	shape.position.y = 18.0
+	solid.add_child(shape)
+	wall.add_child(solid)
+	var flash := Timer.new()  # lightning in the cloud: a short pale flash every few seconds
+	flash.wait_time = 2.0 + randf() * 3.0
+	flash.autostart = true
+	flash.timeout.connect(func() -> void:
+		cloud.albedo_color = STORM_FLASH
+		get_tree().create_timer(0.09, false).timeout.connect(func() -> void: cloud.albedo_color = STORM_DARK)
+		flash.wait_time = 2.0 + randf() * 3.0)
+	wall.add_child(flash)
+	return wall
+
+
 # Shows each story prop whose `after` quest is done (or has none) and whose `until` quest is not; `done` = quest id -> bool.
 func show_story_props(done: Callable) -> void:
 	for prop: Dictionary in _story:
 		var after := String(prop["after"])
 		var until := String(prop["until"])
-		(prop["node"] as Node3D).visible = (after == "" or bool(done.call(after))) and (until == "" or not bool(done.call(until)))
+		var shown := (after == "" or bool(done.call(after))) and (until == "" or not bool(done.call(until)))
+		(prop["node"] as Node3D).visible = shown
+		(prop["node"] as Node3D).process_mode = Node.PROCESS_MODE_INHERIT if shown else Node.PROCESS_MODE_DISABLED  # a hidden prop's collider leaves the world too
 
 
 # A fire a player lit: burns for `seconds`, cooks food and warms (see game/fantasy_work.gd).

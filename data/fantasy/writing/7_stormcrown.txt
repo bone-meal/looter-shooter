@@ -105,16 +105,121 @@ says: The Roc's shadow crosses the yard at noon. We set clocks by it.
 says: Tie down what you love.
 
 [person abbot_wen]
-# WHO: quest giver at Skyrest. Gives: The Shouting Wind (m28), The Hurricane Sutra (m29), The Tempest Roc (m31).
+# WHO: Abbot Wen of the Abbey of Bells, who rules Stormcrown from Skyrest. Gives: The Turned-Out (tm3), Every Bell (tm7).
 name: Abbot Wen
-# Abbot Wen says this when a player walks up and talks:
-greeting: We came up here to listen to the wind. Lately it has been shouting.
+greeting: The bells keep the passes. The tithe keeps the bells. That is the whole of the rule.
 
 [person bellringer_ilse]
-# WHO: quest giver at Skyrest. Gives: Bells of Skyrest (m30), Skysteel (s07).
+# WHO: Bellringer Ilse, who rings the great bell at Skyrest. Gives: Wool for the Ropes (ts05).
 name: Bellringer Ilse
-# Bellringer Ilse says this when a player walks up and talks:
-greeting: When the big bell rings by itself, something is circling.
+greeting: I ring at dawn and at dusk. This month the bell has answered neither time.
+
+# ---------------- CHAPTER 8 PEOPLE (polish1 F4, diary/DESIGN_STORMCROWN.md) ----------------
+
+[person corin_eastgate]
+# WHO: Corin at Eastgate, off the road from Cinderreach (until tm1).
+name: Corin
+greeting: Every road I have walked ends in a gate, and every gate has a storm behind it. This one is honest about it.
+
+[person warden_hask]
+# WHO: the warden at Eastgate. Gives: Harpies on the Road (ts02).
+name: Warden Hask
+greeting: An army from Cinderreach on my road. Smiths with spears. I have seen everything now.
+
+[person bellkeeper_odo]
+# WHO: the monk who keeps the pass bell at Bellpass. Gives: The Bell Frame (ts03).
+name: Bellkeeper Odo
+greeting: I ring, and the storm stays. I have rung until my hands bled.
+
+[person herder_bram]
+# WHO: a herder of Herders' Fold, whose fold the Abbey has not yet turned out. Gives: Spirits on the Pass (ts06).
+name: Herder Bram
+greeting: My neighbours were turned out last spring. My turn is coming. The goats know it.
+
+[person herdmother_una]
+# WHO: Herdmother Una, who leads the goatherds the Abbey turned out, at the Shieling. Gives: The Old Bell-Ways (tm4), The Tempest Roc (tm5), Down to Skyrest (tm6), The Stormcall Staff (ts01).
+name: Herdmother Una
+greeting: Short a goat, short a fold, out you go. The Abbey counts like the storm counts.
+
+[person stonekeeper_tam]
+# WHO: the old keeper of the Standing Stones on the high moor. Gives: Fire on the Stones (ts08).
+name: Stonekeeper Tam
+greeting: The stones were here before the Abbey. The bells were cast to answer them.
+
+[person tally_skyrest]
+# WHO: the Seventh Tally, come to Skyrest for the Abbey's bells (tm6 to tm7).
+name: The Seventh Tally
+greeting: The bells of Skyrest, and the outsider. Then the passes may open.
+
+[person una_skyrest]
+# WHO: Herdmother Una inside the Abbey walls with the goatherds (tm6 to tm7).
+name: Herdmother Una
+greeting: The Abbey gate. I swore I would never stand here again. Well. Here I stand.
+
+[person corin_glacier]
+# WHO: Corin on the east glacier, at the open pass to the Hollow Crown (from tm6).
+name: Corin
+greeting: The storm has lifted. I can see the rim from here. I have never been this close to it with company.
+
+[person sister_aled]
+# WHO: Sister Aled, the Abbey's healer at Skyrest. Gives: Tonic for the Ringers (ts04).
+name: Sister Aled
+greeting: Ringers with torn hands, pilgrims with frostbite. The storm keeps me busy.
+
+[person goatboy_fenn]
+# WHO: a young goatherd at the Shieling. Gives: Meat for the Shieling (ts07).
+name: Fenn
+greeting: Mother Una says we eat what we keep. We keep very little.
+
+[person cairnwife_morwen]
+# WHO: the cairnwife of High Cairn. Gives: Stew for the Cairn (ts09).
+name: Cairnwife Morwen
+greeting: The wind takes the warmth out of everything. Even the stew.
+
+[person miner_dov]
+# WHO: the foreman at Skysteel Deep. Gives: Skysteel for the Bells (ts10).
+name: Miner Dov
+greeting: Skysteel rings like a bell when you strike it right. The Abbey buys every bar.
+
+[person warden_rhys]
+# WHO: the warden at Rimewall on the Frostmere road. Gives: The Warden's Round (ts11).
+name: Warden Rhys
+greeting: Frostmere folk came down this road last month. Half of them kept walking south.
+
+[person warden_esk]
+# WHO: the warden at Frostpass. Gives: Harpies on the Moor (ts12).
+name: Warden Esk
+greeting: The harpies dive at anything that moves on the moor. I have learned to stand still.
+
+[person reeve_maddoc]
+# WHO: the reeve of Westdale. Gives: Planks for Westdale (ts13).
+name: Reeve Maddoc
+greeting: Greenwald sends wheat up this road. The storm sends nothing back.
+
+[person warden_lowen]
+# WHO: the warden at Southpass. Gives: Spirits on the Peaks (ts14).
+name: Warden Lowen
+greeting: The Roc's shadow crosses the pass at noon. I set my bread by it.
+
+[person farmer_gwen]
+# WHO: the farmer at Stormoak. Gives: Lilies for the Shrine (ts15).
+name: Farmer Gwen
+greeting: Stormoaks only grow where lightning has struck. We have plenty.
+
+[person brother_cael]
+# WHO: Brother Cael, the hermit at Cloudcell. Gives: Fish for the Fast (ts16).
+name: Brother Cael
+greeting: I came up here to be alone. Then the storm came, and everyone with it.
+
+[person keeper_nia]
+# WHO: the keeper of the north bell at Northbell. Gives: Wood for the North Bell (ts17).
+name: Keeper Nia
+greeting: The north bell is older than the Abbey. It has never been this quiet.
+
+[person iceman_orri]
+# WHO: the ice guide on the east glacier. Gives: Both Glaciers (ts18).
+name: Orri the Iceman
+greeting: I have walked this ice for thirty years. Never has the storm sat on it this long.
 
 # ---------------- QUESTS GIVEN IN STORMCROWN HIGHLANDS ----------------
 
@@ -209,3 +314,247 @@ move feather_storm: Feather Storm
 [place course_stormcrown]
 # WHAT: an Agility course (sea step 3).
 name: Skyrest Cliff Run
+
+# ---------------- CHAPTER 8, STORMCROWN (polish1 F4): main steps tm1-tm7 (tm1 needs cm7) ----------------
+
+[quest tm1]
+# CHAPTER 8, main step 1 (THE SILENT BELL). GIVEN BY: Corin (Eastgate). NEEDS FIRST: cm7. ADVISED: Magic 39. REWARD: 3300 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Silent Bell
+hint: The road from Cinderreach climbs into Stormcrown at Eastgate, under a sky full of storm.
+offer: The forge guild is camped on the road behind us and the passes ahead are shut. Ask the warden what shut them, then go up to the pass bell. Someone up there will know why it does not ring.
+step 1: Ask Warden Hask about the passes
+says 1: Storm on both glaciers since the spring. The Abbey rings the bells, the storm stays. Ask Odo at Bellpass. He rings it.
+step 2: Go to Bellpass
+step 3: Speak to Bellkeeper Odo
+says 3: The bell rings the pass open. Every year, when the tithe is paid. This year I ring and ring and nothing answers. The Abbot will know. Skyrest.
+done: A bell that will not ring a pass. I have seen stranger things this year. Not many.
+
+[quest tm2]
+# CHAPTER 8, main step 2 (THE TITHE OF THE FOLD). GIVEN BY: Bellkeeper Odo (Bellpass). NEEDS FIRST: tm1. ADVISED: Magic 40. REWARD: 3400 Magic xp.
+title: The Tithe of the Fold
+hint: The Abbey of Bells rules Stormcrown from Skyrest.
+offer: Go down to Skyrest and see the Abbot. Tell him Odo's hands are bleeding and the pass is still shut. He may listen to an outsider.
+step 1: Go to Skyrest
+step 2: Speak to Abbot Wen
+says 2: The passes open when the tithe is paid. Every fold gives its share, every share is counted, the bells ring. Folds that fall short are turned out. This year six countries fell short, and no fold could make up the difference. So we ring for nothing.
+done: The Abbot turned out the herders who could not pay. Now the whole country cannot pay. I wonder if he sees it.
+
+[quest tm3]
+# CHAPTER 8, main step 3 (THE TURNED-OUT). GIVEN BY: Abbot Wen (Skyrest). NEEDS FIRST: tm2. ADVISED: Magic 41. REWARD: 3600 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Turned-Out
+hint: The Abbey turned the short folds out onto the moor.
+offer: Ilse has rung the great bell longer than anyone. Hear her. Then, if you must, find the folds we turned out. Harpies hunt the passes; mind them on the way.
+step 1: Hear Bellringer Ilse
+says 1: The bells were never only the Abbey's. The herders rang them first, before there were monks. The Abbot does not like to hear it.
+step 2: Drive off storm harpies over the Passes
+step 3: Go to Herders' Fold
+step 4: Ask Herder Bram where the turned-out went
+says 4: Up to the Shieling, the summer camp. They live there all year now. Herdmother Una leads them. Do not mention the Abbey first.
+step 5: Go to the Shieling
+step 6: Speak to Herdmother Una
+says 6: The Abbey sent you. No? Then you are the first stranger in a year who came up here for us and not for a goat.
+done: The turned-out are still here, and still counting. That is how you know they were herders.
+
+[quest tm4]
+# CHAPTER 8, main step 4 (THE OLD BELL-WAYS). GIVEN BY: Herdmother Una (the Shieling). NEEDS FIRST: tm3. ADVISED: Magic 42. REWARD: 3800 Magic xp.
+title: The Old Bell-Ways
+hint: The goatherds remember how the bells were rung before the Abbey.
+offer: Gale spirits sit on the high moor. Clear them, and go to the Standing Stones. Tam keeps them. He will tell you what the bells were for before anyone counted.
+step 1: Scatter gale spirits on the High Moor
+step 2: Go to the Standing Stones
+step 3: Speak to Stonekeeper Tam
+says 3: The bells answered the stones, and the stones answered the storm. Herders rang for the weather, not for a tithe. The storm rides with the Roc, up on the Aerie. Break the Roc and the bells will have something to answer.
+step 4: Go back to the Shieling
+step 5: Speak to Herdmother Una
+says 5: So the old man still talks. Good. Then we know where the storm sleeps.
+done: The herders rang for the weather. The Abbey rings for a count. No wonder the storm stopped listening.
+
+[quest tm5]
+# CHAPTER 8, main step 5 (THE TEMPEST ROC). GIVEN BY: Herdmother Una (the Shieling). NEEDS FIRST: tm4. ADVISED: Magic 44. REWARD: 4800 Magic xp, Storm Pigment (a new element slot).
+title: The Tempest Roc
+hint: The Tempest Roc nests on the Aerie, on the highest of the south peaks.
+offer: Harpies guard the south peaks for the Roc. Break them, climb to the Aerie and bring the Roc down. My goatherds know the goat paths up; one of them will show you.
+step 1: Drive off storm harpies on the South Peaks
+step 2: Climb to the Roc's Aerie
+step 3: Defeat the Tempest Roc
+done: The sky over the Aerie is clear for the first time this year. The storm on the glaciers is still there. It waits for the bells.
+
+[quest tm6]
+# CHAPTER 8, main step 6 (DOWN TO SKYREST). GIVEN BY: Herdmother Una (the Shieling). NEEDS FIRST: tm5. ADVISED: Magic 44. REWARD: 3800 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: Down to Skyrest
+hint: The Roc is fallen, and the Seventh Tally has come to Skyrest.
+offer: The Roc is down and the storm still sits on the passes. Word came this morning: the Seventh Tally is at the Abbey, asking for the bells. We are going down to Skyrest. All of us.
+step 1: Go to Skyrest
+step 2: Speak to Abbot Wen
+says 2: The Seventh Tally is in my cloister asking for every bell in Stormcrown, and for you. And the herders I turned out are at my gate. I have rung bells all my life. I do not know which one to ring now.
+done: Every goatherd on the mountain came down with us. Even the goats.
+
+[quest tm7]
+# CHAPTER 8, main step 7 (EVERY BELL), the end of Stormcrown's chapter. GIVEN BY: Abbot Wen (Skyrest). NEEDS FIRST: tm6. ADVISED: Magic 45. REWARD: 4400 Magic xp, 4 x Health Draught, 4 x Mana Tonic. After this the storm walls on the glaciers lift.
+title: Every Bell
+hint: The Seventh Tally waits in the cloister for the bells of Skyrest.
+offer: Stand with me in the cloister. Hear the Tally, hear Ilse, hear Una. Then I will ring.
+step 1: Hear the Seventh Tally
+says 1: Every bell of Stormcrown, and the outsider. Seven countries short. The passes stay shut until the tally is whole.
+step 2: Hear Bellringer Ilse
+says 2: Ring them all at once, Abbot. Not for a count. For the weather, the way the herders rang them.
+step 3: Hear Herdmother Una
+says 3: Let the folds back in, and we will ring with you. Every goatherd knows a bell rope. We were born under them.
+step 4: Hear Abbot Wen's answer
+says 4: Then the folds come home. No tithe, no count. Every bell in Stormcrown, at once, by every hand we have. Seventh Tally, go home with nothing. Let the passes hear it.
+step 5: Go to the Glacier
+step 6: Speak to Corin
+says 6: Smiths, holders, riders, captains, and now goatherds. The storm broke for all of them. The Hollow Crown is down there. I am not alone for this one.
+done: Every bell rang at once. The storm on the glaciers broke like a wave. The way into the Hollow Crown is open.
+
+# ---------------- CHAPTER 8, STORMCROWN: side quests ts01-ts18 ----------------
+
+[quest ts01]
+# SIDE. GIVEN BY: Herdmother Una (the Shieling). NEEDS FIRST: tm3. REWARD: the Stormcall Staff (staff ladder step 7): made by the turned-out goatherds.
+title: The Stormcall Staff
+hint: The goatherds will make something for the stranger who came up for them.
+offer: Bring six stormoak planks and five skysteel bars. My people will make you a staff of stormoak bound with skysteel, the way herders once carried them to call the weather. The Abbey forgot how. We did not.
+step 1: Bring Una six stormoak planks
+step 2: Bring Una five skysteel bars
+done: Stormoak from the lightning trees, skysteel from the deep. The weather will know it. Carry it into the Crown.
+
+[quest ts02]
+# SIDE. GIVEN BY: Warden Hask (Eastgate). NEEDS FIRST: tm1. REWARD: 1800 Magic xp, 700 Hunting xp.
+title: Harpies on the Road
+hint: Storm harpies dive at the Cinderreach road.
+offer: Five harpies have been diving at the smiths' camp. Five fewer and I will sleep tonight.
+step 1: Drive off storm harpies
+done: The smiths cheered. Smiths cheering. I will remember that.
+
+[quest ts03]
+# SIDE. GIVEN BY: Bellkeeper Odo (Bellpass). NEEDS FIRST: tm1. REWARD: 1300 Magic xp, 700 Woodcutting xp.
+title: The Bell Frame
+hint: The frame of the pass bell has cracked from ringing.
+offer: The frame is cracking. Six stormoak logs and I can brace it before it drops the bell.
+step 1: Bring Odo six stormoak logs
+done: Braced. Now when it rings, at least it will ring from where it hangs.
+
+[quest ts04]
+# SIDE. GIVEN BY: Sister Aled (Skyrest). NEEDS FIRST: tm2. REWARD: 1300 Magic xp, 800 Alchemy xp.
+title: Tonic for the Ringers
+hint: The Abbey's ringers have torn hands.
+offer: Brew three storm tonics and bring them. The ringers have rung their hands raw.
+step 1: Brew three storm tonics
+step 2: Bring Aled three storm tonics
+done: They will ring again tomorrow. I wish they would not have to.
+
+[quest ts05]
+# SIDE. GIVEN BY: Bellringer Ilse (Skyrest). NEEDS FIRST: tm2. REWARD: 1200 Magic xp, 600 Hunting xp.
+title: Wool for the Ropes
+hint: The bell ropes need padding.
+offer: Six bundles of goat wool to wrap the ropes. It is a small thing. Hands remember small things.
+step 1: Bring Ilse six goat wool
+done: Soft ropes. The ringers will notice. They notice everything.
+
+[quest ts06]
+# SIDE. GIVEN BY: Herder Bram (Herders' Fold). NEEDS FIRST: tm3. REWARD: 1700 Magic xp.
+title: Spirits on the Pass
+hint: Gale spirits blow down from the passes onto the fold.
+offer: Four gale spirits took three goats last week. Clear them off the passes.
+step 1: Scatter gale spirits over the Passes
+done: Four fewer winds on the fold. The goats are calmer. So am I.
+
+[quest ts07]
+# SIDE. GIVEN BY: Fenn (the Shieling). NEEDS FIRST: tm3. REWARD: 1200 Magic xp, 700 Hunting xp.
+title: Meat for the Shieling
+hint: The turned-out goatherds are hungry.
+offer: Bring four cuts of raw goat. Wild ones, not ours. We cannot spare ours.
+step 1: Bring Fenn four raw goat
+done: Supper. Mother Una will pretend she did not see where it came from.
+
+[quest ts08]
+# SIDE. GIVEN BY: Stonekeeper Tam (the Standing Stones). NEEDS FIRST: tm4. REWARD: 1200 Magic xp, 700 Magic skill xp.
+title: Fire on the Stones
+hint: The Standing Stones were once lit for the weather.
+offer: Light the stones the old way. Fire, three times. The bells will hear it, even if the Abbey does not.
+step 1: Cast fire three times
+done: Smoke on the stones. The first in a long time. Listen: the wind changed.
+
+[quest ts09]
+# SIDE. GIVEN BY: Cairnwife Morwen (High Cairn). NEEDS FIRST: tm2. REWARD: 1200 Magic xp, 800 Cooking xp.
+title: Stew for the Cairn
+hint: High Cairn's folk work all day in the wind.
+offer: Cook three goat stews and bring them. Hot, if you can manage it up here.
+step 1: Cook three goat stews
+step 2: Bring Morwen three goat stews
+done: Still warm. You must have run.
+
+[quest ts10]
+# SIDE. GIVEN BY: Miner Dov (Skysteel Deep). NEEDS FIRST: tm2. REWARD: 1300 Magic xp, 800 Mining xp.
+title: Skysteel for the Bells
+hint: The Abbey wants skysteel to recast a cracked bell.
+offer: The Abbey wants eight skysteel ore for a new bell. My diggers are tired. Lend a hand.
+step 1: Bring Dov eight skysteel ore
+done: Eight. The Abbey will pay late, as always.
+
+[quest ts11]
+# SIDE. GIVEN BY: Warden Rhys (Rimewall). NEEDS FIRST: tm2. REWARD: 1300 Magic xp.
+title: The Warden's Round
+hint: Rhys wants the north road walked.
+offer: Walk the round for me: Skysteel Deep, Northbell, Herders' Fold. Tell me if the storm has come down off the glacier.
+step 1: Walk to Skysteel Deep
+step 2: Walk to Northbell
+step 3: Walk to Herders' Fold
+done: It sits on the glacier and nowhere else. It is waiting. Storms do not wait.
+
+[quest ts12]
+# SIDE. GIVEN BY: Warden Esk (Frostpass). NEEDS FIRST: tm2. REWARD: 1600 Magic xp.
+title: Harpies on the Moor
+hint: Storm harpies hunt the high moor.
+offer: Four harpies on the moor between here and High Cairn. I am tired of standing still.
+step 1: Drive off storm harpies on the High Moor
+done: I walked to the cairn and back today. Upright.
+
+[quest ts13]
+# SIDE. GIVEN BY: Reeve Maddoc (Westdale). NEEDS FIRST: tm2. REWARD: 1300 Magic xp, 800 Carpentry xp.
+title: Planks for Westdale
+hint: Westdale's barns lost their roofs in the storm.
+offer: Eight stormoak planks and I can roof the barns before the wheat from Greenwald rots in them.
+step 1: Bring Maddoc eight stormoak planks
+done: Roofs. Greenwald's wheat stays dry. Greenwald will never know.
+
+[quest ts14]
+# SIDE. GIVEN BY: Warden Lowen (Southpass). NEEDS FIRST: tm4. REWARD: 1800 Magic xp.
+title: Spirits on the Peaks
+hint: Gale spirits blow down off the south peaks.
+offer: Five gale spirits off the peaks and the Greenwald road is safe again.
+step 1: Scatter gale spirits on the South Peaks
+done: Quiet on the pass. I can hear the bells from Skyrest. Faintly.
+
+[quest ts15]
+# SIDE. GIVEN BY: Farmer Gwen (Stormoak). NEEDS FIRST: tm1. REWARD: 1200 Magic xp, 700 Farming xp.
+title: Lilies for the Shrine
+hint: Stormlilies are laid at Cloudcell's shrine.
+offer: Eight stormlilies for the hermit's shrine. He will not come down for them himself.
+step 1: Bring Gwen eight stormlilies
+done: For the shrine. The hermit will say he did not need them. He does.
+
+[quest ts16]
+# SIDE. GIVEN BY: Brother Cael (Cloudcell). NEEDS FIRST: tm2. REWARD: 1200 Magic xp, 800 Fishing xp.
+title: Fish for the Fast
+hint: Cloudcell keeps a fast that ends on fish.
+offer: My fast ends on stormfin, from the deep sea off the east cape. Four, if you would.
+step 1: Bring Cael four stormfin
+done: The fast is over. I am glad. Do not tell the Abbot.
+
+[quest ts17]
+# SIDE. GIVEN BY: Keeper Nia (Northbell). NEEDS FIRST: tm3. REWARD: 1200 Magic xp, 700 Woodcutting xp.
+title: Wood for the North Bell
+hint: The north bell's fire keeps its keeper alive through the night.
+offer: Eight frostpine logs for the bell fire. The north bell is cold enough without me freezing beside it.
+step 1: Bring Nia eight frostpine logs
+done: Fire under the north bell. It almost sounds warmer.
+
+[quest ts18]
+# SIDE. GIVEN BY: Orri the Iceman (the Glacier). NEEDS FIRST: tm3. REWARD: 1500 Magic xp.
+title: Both Glaciers
+hint: Orri wants to know whether the north glacier is as bad as his own.
+offer: Walk to the north glacier and tell me if the storm sits there too. Clear a few gale spirits off the passes on the way.
+step 1: Walk to the North Glacier
+step 2: Scatter gale spirits over the Passes
+done: Both glaciers, both storms. Whatever holds them holds them together.
