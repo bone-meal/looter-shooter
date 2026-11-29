@@ -1,10 +1,9 @@
-Cinderreach F3: grown to 4 km, a volcano with the Caldera in its crater, ash everywhere, 14 places
+Polish1 F4: Cinderreach people, 7 main and 14 side quests, lava pools; volcano fixes
 
-- Director 2026-11-29: grow the square 3.2 -> 4 km, raise a cone in the north, ash and ember with snow only high up, about 14 places.
-- tools/worldgen: SIZE_KM cinderreach 4.0; plates.json cinderreach looks = all kinds cinderreach, and volcanoes (the_mountain: crater 75 m in a 115 m cone 3.6 crater radii wide, lava in the crater and three pools down its flanks); export_countries.py copies a country's volcanoes into its craters. Own land 3.97 km2 (was 2.57).
-- core/country_shape.gd COMPILER 6: a crater may carry cone and cone_r (a volcano) and lava / pools (lakes of water lava on its floor and flanks, _crater_lakes).
-- data/fantasy/places/cinderreach.json (new): Anvilgate, the Caldera (crater floor, cinderwyrm), Slagside, Bladewalk (the Tallymen's post on the mountain road), Ember Deep, Cinderquay, Westgate, Southstrand, Greyfield, Steamwell, Blackbeach, Cinder Cape, Kilnstead, Ashwatch; 18 roads (router bends; the road up into the crater cuts 24 m through the rim); 3 areas; Brann at Anvilgate, Coral at Slagside (both outdoors now).
-- Played on his PC: the crater with the arena and its lava, the cone and flank pools from the air, Anvilgate 12.2 ms (952 draws, 514 MB video), 0 floating props, country_check 0 problems.
+- 19 people, quests cm1-cm7 (chapter 7, after fm7) and cs01-cs14, words in 6_cinderreach.txt
+- the Obsidian Staff forged at Slagside (cs01)
+- story props may be lava pools (flat orange discs tilted to the slope); pools on the mountain road and by Anvilgate until cm5
+- rivers stop at the volcano's foot; crater lava pools fit inside the crater floor (COMPILER 7)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

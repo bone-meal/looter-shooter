@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_about": "Polish1 F3: Cinderreach's own places, roads, people and named areas, placed by hand on its land (same keys as data/fantasy/places/amberfield.json: see its note; data/fantasy/countries/cinderreach.json is rewritten by tools/worldgen/export_countries.py, this file is not). Read by core/country_world.gd. Names in data/fantasy/writing/6_cinderreach.txt. Story: diary/DESIGN_CINDERREACH.md. Director 2026-11-29: the square grown to 4 km, a volcano raised in the north (plates.json volcanoes: the_mountain, crater 75 m in a 115 m cone, lava in the crater and three pools down its flanks), ash and ember everywhere with snow only high up, about 14 places. anvilgate, slagside and caldera keep the old world's ids; so do forgemaster_brann and ashwife_coral.",
+ "_about": "Polish1 F3: Cinderreach's own places, roads, people and named areas, placed by hand on its land (same keys as data/fantasy/places/amberfield.json: see its note; data/fantasy/countries/cinderreach.json is rewritten by tools/worldgen/export_countries.py, this file is not). Read by core/country_world.gd. Names in data/fantasy/writing/6_cinderreach.txt. Story: diary/DESIGN_CINDERREACH.md. Director 2026-11-29: the square grown to 4 km, a volcano raised in the north (plates.json volcanoes: the_mountain, crater 75 m in a 115 m cone, lava in the crater and three pools down its flanks), ash and ember everywhere with snow only high up, about 14 places. anvilgate, slagside and caldera keep the old world's ids; so do forgemaster_brann and ashwife_coral. F4 (director 2026-11-29): people for 7 main quests (cm1-cm7) and 14 side quests; story_props = lava pools on the mountain road and by Anvilgate's walls until cm5 (the Cinderwyrm falls).",
  "places": [
   {"id": "anvilgate", "pos": [600, -550], "kind": "town", "flat": 52, "yard": "g_cobble"},
   {"id": "caldera", "pos": [75, -950], "kind": "arena", "flat": 30, "boss": "cinderwyrm", "yard": "g_cobble"},
@@ -39,7 +39,33 @@
  ],
  "npcs": [
   {"id": "forgemaster_brann", "place": "anvilgate", "offset": [1, -5], "color": [0.5, 0.2, 0.15], "look": {"gender": "male", "outfit": "dwarf_smith", "hair": "buzz", "hair_color": "#4a2a1a", "skin": 5}},
-  {"id": "ashwife_coral", "place": "slagside", "offset": [-5, 4], "color": [0.35, 0.3, 0.32], "look": {"gender": "female", "outfit": "fire_mage", "hair": "ponytail", "hair_color": "#c0392b", "skin": 0}}
+  {"id": "ashwife_coral", "place": "slagside", "offset": [-5, 4], "color": [0.35, 0.3, 0.32], "look": {"gender": "female", "outfit": "fire_mage", "hair": "ponytail", "hair_color": "#c0392b", "skin": 0}},
+  {"id": "corin_cinderquay", "place": "cinderquay", "offset": [1, -5], "until": "cm1", "color": [0.35, 0.33, 0.3], "look": {"gender": "male", "outfit": "monk", "hair": "curly", "hair_color": "#8a8478", "skin": 0}},
+  {"id": "quaywarden_dagny", "place": "cinderquay", "offset": [6, 2], "color": [0.3, 0.35, 0.4], "look": {"gender": "female", "outfit": "sailor", "hair": "bun", "hair_color": "#3a2a1a", "skin": 2}},
+  {"id": "lookout_tamsin", "place": "ashwatch", "offset": [3, 4], "color": [0.4, 0.3, 0.25], "look": {"gender": "female", "outfit": "ranger", "hair": "ponytail", "hair_color": "#2a2018", "skin": 4}},
+  {"id": "hauler_osk", "place": "slagside", "offset": [6, -3], "color": [0.35, 0.3, 0.25], "look": {"gender": "male", "outfit": "farmer", "hair": "crop", "hair_color": "#1e1e24", "skin": 5}},
+  {"id": "bladewalk_tallyman", "place": "bladewalk", "offset": [3, 4], "until": "cm7", "color": [0.5, 0.5, 0.52], "look": {"gender": "male", "outfit": "steward", "hair": "sidepart", "hair_color": "#9a9a9a", "skin": 1}},
+  {"id": "guildmaster_veyra", "place": "anvilgate", "offset": [5, -1], "color": [0.55, 0.25, 0.2], "look": {"gender": "female", "outfit": "noble", "hair": "braids", "hair_color": "#1e1e24", "skin": 3}},
+  {"id": "tally_anvil", "place": "anvilgate", "offset": [3, 4], "after": "cm6", "until": "cm7", "color": [0.55, 0.55, 0.58], "look": {"gender": "female", "outfit": "steward", "hair": "long_straight", "hair_color": "#c8c8cc", "skin": 1}},
+  {"id": "coral_anvil", "place": "anvilgate", "offset": [-4, 3], "after": "cm6", "until": "cm7", "color": [0.35, 0.3, 0.32], "look": {"gender": "female", "outfit": "fire_mage", "hair": "ponytail", "hair_color": "#c0392b", "skin": 0}},
+  {"id": "corin_westgate", "place": "westgate", "offset": [1, -5], "after": "cm6", "color": [0.35, 0.33, 0.3], "look": {"gender": "male", "outfit": "monk", "hair": "curly", "hair_color": "#8a8478", "skin": 0}},
+  {"id": "bathkeeper_ilse", "place": "steamwell", "offset": [3, 4], "color": [0.35, 0.4, 0.45], "look": {"gender": "female", "outfit": "farmer", "hair": "long_straight", "hair_color": "#c9c2b6", "skin": 0}},
+  {"id": "miner_garth", "place": "ember_mine", "offset": [3, 4], "color": [0.4, 0.35, 0.3], "look": {"gender": "male", "outfit": "dwarf_smith", "hair": "mullet", "hair_color": "#6b4a2a", "skin": 2}},
+  {"id": "farmer_alda", "place": "greyfield", "offset": [-5, 4], "color": [0.4, 0.38, 0.3], "look": {"gender": "female", "outfit": "farmer", "hair": "bun", "hair_color": "#7a4a2a", "skin": 1}},
+  {"id": "potter_wren", "place": "kilnstead", "offset": [1, -5], "color": [0.45, 0.35, 0.3], "look": {"gender": "male", "outfit": "farmer", "hair": "curly", "hair_color": "#3b2a1e", "skin": 3}},
+  {"id": "fisher_noll", "place": "southstrand", "offset": [-5, 4], "color": [0.3, 0.4, 0.5], "look": {"gender": "male", "outfit": "fisher", "hair": "sidepart", "hair_color": "#4a3c2c", "skin": 4}},
+  {"id": "netter_saga", "place": "blackbeach", "offset": [-5, 4], "color": [0.3, 0.38, 0.48], "look": {"gender": "female", "outfit": "fisher", "hair": "ponytail", "hair_color": "#2a2018", "skin": 5}},
+  {"id": "keeper_bryn", "place": "cinder_cape", "offset": [3, 4], "color": [0.35, 0.35, 0.4], "look": {"gender": "male", "outfit": "winter_explorer", "hair": "crop", "hair_color": "#9a9a9a", "skin": 0}},
+  {"id": "warden_kell", "place": "westgate", "offset": [6, 2], "color": [0.35, 0.3, 0.25], "look": {"gender": "female", "outfit": "ranger", "hair": "crop", "hair_color": "#5a3a1a", "skin": 2}}
+ ],
+ "story_props": [
+  {"lava": 3.0, "pos": [150, -600], "sink": -0.04, "until": "cm5"},
+  {"lava": 2.5, "pos": [110, -545], "sink": -0.04, "until": "cm5"},
+  {"lava": 3.2, "pos": [70, -505], "sink": -0.04, "until": "cm5"},
+  {"lava": 2.2, "pos": [175, -628], "sink": -0.04, "until": "cm5"},
+  {"lava": 3.4, "pos": [548, -588], "sink": -0.04, "until": "cm5"},
+  {"lava": 2.6, "pos": [566, -610], "sink": -0.04, "until": "cm5"},
+  {"lava": 2.8, "pos": [525, -565], "sink": -0.04, "until": "cm5"}
  ],
  "areas": [
   {"id": "mountain_slopes", "pos": [100, -800], "radius": 280},

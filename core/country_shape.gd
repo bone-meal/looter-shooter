@@ -21,7 +21,7 @@ const TOP_SLOPE := 0.03  # above the highest line the land keeps rising this muc
 const TOP_MOST := 18.0  # ... at most this much
 const BLEND := 3  # cells: how far one look blends into the next
 const RIVER_CELL := 60.0  # rivers are looked up through a grid of squares this wide
-const COMPILER := 6  # raise when the compiling below changes: kept grids are then made afresh
+const COMPILER := 7  # raise when the compiling below changes: kept grids are then made afresh
 
 var cell: float
 var n: int
@@ -313,7 +313,7 @@ func _crater_lakes(list: Array) -> Array:
 		for s: Array in spots:
 			var x := cx + float(s[0])
 			var z := cz + float(s[1])
-			var r := float(s[2])
+			var r := float(s[2]) / sqrt(2.0)  # a lake's water disc is drawn to the corner of its ring's box (radius x 1.41): this keeps the drawn pool at the radius asked for
 			var i := clampi(roundi((x + half) / cell), 0, n - 1)
 			var j := clampi(roundi((z + half) / cell), 0, n - 1)
 			var ring: Array = []

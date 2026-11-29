@@ -105,16 +105,101 @@ says: The Wyrm keeps the forges hot. Nobody thanks it.
 says: Slag today, ploughshare tomorrow.
 
 [person forgemaster_brann]
-# WHO: quest giver at Anvilgate. Gives: The Stoked Mountain (m24), Hammer and Glass (m25), The Cinderwyrm (m27).
+# WHO: Forgemaster Brann, head of the Forge Guild, at Anvilgate. Gives: The Hammer Hall (cm4), The Forge Strikes (cm7), Quench the Last (cs14).
 name: Forgemaster Brann
-# Forgemaster Brann says this when a player walks up and talks:
 greeting: The mountain's been stoking itself. I don't like a forge I can't bank.
 
 [person ashwife_coral]
-# WHO: quest giver at Anvilgate. Gives: Ash on the Wind (m26).
+# WHO: Ashwife Coral, who speaks for the slag-workers, at Slagside. Gives: The Ninth Blade (cm3), The Caldera (cm5), Every Blade at Once (cm6), The First Blade Kept (cs01).
 name: Ashwife Coral
-# Ashwife Coral says this when a player walks up and talks:
-greeting: Cinderroot only grows where the ground is still warm. Mind your boots.
+greeting: We make every blade in Cinderreach and own none of them. Mind your boots: the ground is warm.
+
+# ---------------- CHAPTER 7 PEOPLE (polish1 F4, diary/DESIGN_CINDERREACH.md) ----------------
+
+[person corin_cinderquay]
+# WHO: Corin, off the ships from Frostmere at Cinderquay (until cm1).
+name: Corin
+greeting: Ash on the water. I can taste it. Half of Frostmere is on those ships behind us and I am still the one who is lost.
+
+[person quaywarden_dagny]
+# WHO: the quaywarden of Cinderquay. Gives: Planks for the Quay (cs02).
+name: Quaywarden Dagny
+greeting: Ships from the north, full of people. Nobody told me there was a war.
+
+[person lookout_tamsin]
+# WHO: the lookout at Ashwatch. Gives: The Slag Road (cm2), Drakes on the Wind (cs03).
+name: Lookout Tamsin
+greeting: Drakes in the smoke, lava on the old channels. I have never had so much to look at.
+
+[person hauler_osk]
+# WHO: a hauler of Slagside. Gives: The Haulers' Round (cs04).
+name: Hauler Osk
+greeting: I carry the ninth blade up the mountain road every month. It never comes down.
+
+[person bladewalk_tallyman]
+# WHO: the Tallyman at Bladewalk, who counts the ninth blades (until cm7).
+name: Tallyman of Bladewalk
+greeting: One in nine. Every blade is counted.
+
+[person guildmaster_veyra]
+# WHO: Guildmistress Veyra of the Hammer Hall, who wants more blades forged to quiet the mountain. Gives: Iron for the Hall (cs13).
+name: Guildmistress Veyra
+greeting: Forge more, and the mountain quiets. That has always been the way.
+
+[person tally_anvil]
+# WHO: the Seventh Tally, come to Anvilgate for every blade of the year (cm6 to cm7).
+name: The Seventh Tally
+greeting: Every blade of the year, at once. And the outsider.
+
+[person coral_anvil]
+# WHO: Ashwife Coral in Anvilgate with the slag-workers (cm6 to cm7).
+name: Ashwife Coral
+greeting: First time the guild has let us past the gate without a load on our backs.
+
+[person corin_westgate]
+# WHO: Corin at Westgate, on the road to Stormcrown (from cm6).
+name: Corin
+greeting: The road climbs from here. Stormcrown. I have not walked it with an army before.
+
+[person bathkeeper_ilse]
+# WHO: the keeper of the hot springs at Steamwell. Gives: Root for the Baths (cs05).
+name: Bathkeeper Ilse
+greeting: The water's never been hotter. That is not a good sign, whatever the guild says.
+
+[person miner_garth]
+# WHO: the foreman at Ember Deep. Gives: Imps in the Deep (cs06).
+name: Miner Garth
+greeting: The imps come up the shafts when the mountain grumbles.
+
+[person farmer_alda]
+# WHO: the farmer at Greyfield. Gives: Draughts for the Field (cs07).
+name: Farmer Alda
+greeting: Ash makes good soil. Too much ash makes no soil at all.
+
+[person potter_wren]
+# WHO: the potter of Kilnstead. Gives: Wood for the Kilns (cs08).
+name: Potter Wren
+greeting: Every crucible in the Hammer Hall came out of my kilns.
+
+[person fisher_noll]
+# WHO: a fisher of Southstrand. Gives: Eels from the Pools (cs09).
+name: Fisher Noll
+greeting: The ferry to Brinemouth has never been so busy.
+
+[person netter_saga]
+# WHO: a fisher of Blackbeach. Gives: Supper for the Strike (cs10).
+name: Saga the Netter
+greeting: The north coast feeds Anvilgate. Anvilgate forgets that.
+
+[person keeper_bryn]
+# WHO: the beacon keeper at Cinder Cape. Gives: Fire for the Cape (cs11).
+name: Keeper Bryn
+greeting: Ships come round the cape in the smoke. They need the light.
+
+[person warden_kell]
+# WHO: the warden at Westgate. Gives: The Westgate Road (cs12).
+name: Warden Kell
+greeting: Two roads, two countries, one tired warden.
 
 # ---------------- QUESTS GIVEN IN CINDERREACH ----------------
 
@@ -193,3 +278,216 @@ name: The Cinderwyrm
 move fire_breath: Fire Breath
 # One of its own attacks (a rain); the name flashes on screen as a warning:
 move eruption: Eruption
+
+# ---------------- CHAPTER 7, CINDERREACH (polish1 F4): main steps cm1-cm7 (cm1 needs fm7) ----------------
+
+[quest cm1]
+# CHAPTER 7, main step 1 (ASH ON THE QUAY). GIVEN BY: Corin (Cinderquay). NEEDS FIRST: fm7. ADVISED: Magic 32. REWARD: 2400 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: Ash on the Quay
+hint: The ships from Frostmere have put in at Cinderquay, under a sky full of ash.
+offer: The ships are in and the holds are coming ashore behind us. Find out what this country is afraid of. Ask the quaywarden first, then the lookout at Ashwatch: lookouts see everything and are paid to say it.
+step 1: Ask Quaywarden Dagny for news
+says 1: The mountain answers the hammers now. Every strike at Anvilgate, it rumbles back, and the old lava channels run again.
+step 2: Go to Ashwatch
+step 3: Speak to Lookout Tamsin
+says 3: Lava on the channel to Slagside, drakes riding the smoke. If you want to know why, ask the slag-workers. They carry everything up that road.
+done: A mountain that answers. I knew this country once. I do not know it now.
+
+[quest cm2]
+# CHAPTER 7, main step 2 (THE SLAG ROAD). GIVEN BY: Lookout Tamsin (Ashwatch). NEEDS FIRST: cm1. ADVISED: Magic 33. REWARD: 2500 Magic xp.
+title: The Slag Road
+hint: Ash drakes hunt over the ash flats between Ashwatch and Slagside.
+offer: The drakes are thick over the ash flats. Clear three of them off the road and go to Slagside. Ashwife Coral speaks for the slag-workers, and she will not talk to anyone who has not walked that road.
+step 1: Drive off ash drakes over the Ash Flats
+step 2: Go to Slagside
+step 3: Speak to Ashwife Coral
+says 3: You walked the slag road. Good. We make the guild's blades and carry the ninth one up the mountain, and this year the mountain has started coming down to meet us.
+done: The road is clear for the haulers. They will thank you in their own way, which is not saying anything.
+
+[quest cm3]
+# CHAPTER 7, main step 3 (THE NINTH BLADE). GIVEN BY: Ashwife Coral (Slagside). NEEDS FIRST: cm2. ADVISED: Magic 34. REWARD: 2600 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Ninth Blade
+hint: Every ninth blade from the great forge is carried up the mountain road to Bladewalk.
+offer: Ask Osk about the road; he carries the blades. Then go up to Bladewalk and see where they go, and down to Anvilgate and tell the Forgemaster what you saw. He is guild, but he is not a fool.
+step 1: Ask Hauler Osk about the road
+says 1: Lava on the road now, in pools, warm enough to cook on. We carry the ninth blade past it anyway. The Tallymen wait at the top.
+step 2: Go to Bladewalk
+step 3: Ask the Tallyman of Bladewalk about the blades
+says 3: One in nine, red from the forge, unquenched, to the caldera's edge. The mountain is owed. The more the hammers strike, the more it is owed.
+step 4: Go to Anvilgate
+step 5: Speak to Forgemaster Brann
+says 5: The mountain answers my hammer, and Veyra wants to answer back with more blades. More blades means more ninth blades. I have done the sums. She has not.
+done: So the Forgemaster can count. That is something.
+
+[quest cm4]
+# CHAPTER 7, main step 4 (THE HAMMER HALL). GIVEN BY: Forgemaster Brann (Anvilgate). NEEDS FIRST: cm3. ADVISED: Magic 35. REWARD: 2800 Magic xp.
+title: The Hammer Hall
+hint: The guild is divided, and magma imps are coming down the mountain's slopes.
+offer: Hear Veyra out, so you know what the Hall believes. Then clear the imps off the mountain slopes before they reach the town, and go back to Coral. If anyone will go up to the Caldera, it is her people.
+step 1: Hear Guildmistress Veyra
+says 1: Forge more and the mountain quiets. My mother forged, her mother forged, and the mountain was quiet. Brann wants to stop the hammers. Stop the hammers and Cinderreach is nothing.
+step 2: Clear magma imps from the Mountain's Slopes
+step 3: Go back to Slagside
+step 4: Speak to Ashwife Coral
+says 4: The guild argues and the mountain eats the road. My haulers know the way to the Caldera. They have walked it every month with a red blade on their backs.
+done: Veyra believes it. That is the worst part. She believes every word.
+
+[quest cm5]
+# CHAPTER 7, main step 5 (THE CALDERA). GIVEN BY: Ashwife Coral (Slagside). NEEDS FIRST: cm4. ADVISED: Magic 37. REWARD: 3600 Magic xp, Crimson Pigment (a new element slot). After this the lava leaves the mountain road.
+title: The Caldera
+hint: The Cinderwyrm lives in the Caldera, in the crater at the top of the mountain.
+offer: Drakes ride the mountain's slopes. Break them, climb the haulers' road into the crater, and face what lives in it. My haulers will carry you down, whatever happens.
+step 1: Drive off ash drakes on the Mountain's Slopes
+step 2: Climb into the Caldera
+step 3: Defeat the Cinderwyrm
+done: The road is cooling. The haulers walked it barefoot this morning, for the first time in a year, just to feel it.
+
+[quest cm6]
+# CHAPTER 7, main step 6 (EVERY BLADE AT ONCE). GIVEN BY: Ashwife Coral (Slagside). NEEDS FIRST: cm5. ADVISED: Magic 38. REWARD: 2800 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: Every Blade at Once
+hint: The mountain is quiet, and the Tallyman at Bladewalk has counted it.
+offer: The mountain is quiet and the Tallymen are not. Go up to Bladewalk and hear what they count now, then down to Anvilgate. My people are coming with you this time.
+step 1: Go to Bladewalk
+step 2: Hear the Tallyman's count
+says 2: The mountain quiet, the blades unpaid. Short. The Seventh Tally has come to Anvilgate for all of it.
+step 3: Go to Anvilgate
+step 4: Speak to Forgemaster Brann
+says 4: The Seventh Tally is in my Hall asking for every blade we made this year, and for you. Veyra wants to hand them over. The slag-workers are at my gate. I have to decide what the guild is.
+done: My people are inside the Hammer Hall. We have never been inside the Hammer Hall.
+
+[quest cm7]
+# CHAPTER 7, main step 7 (THE FORGE STRIKES), the end of Cinderreach's chapter. GIVEN BY: Forgemaster Brann (Anvilgate). NEEDS FIRST: cm6. ADVISED: Magic 39. REWARD: 3200 Magic xp, 4 x Health Draught, 4 x Mana Tonic.
+title: The Forge Strikes
+hint: The Seventh Tally waits in the Hammer Hall for every blade of the year.
+offer: Stand with me in the Hall. Hear the Tally, hear Veyra, hear Coral. Then hear the guild.
+step 1: Hear the Seventh Tally
+says 1: Every blade of the year, at once, and the outsider. Six countries short. The mountain was quiet only while it was paid.
+step 2: Hear Guildmistress Veyra
+says 2: I have forged all my life believing the hammer kept us safe. Brann, if you bank the forge, I will bank mine beside it. I would rather be wrong with you than right with her.
+step 3: Hear Ashwife Coral
+says 3: The slag-workers will not carry one more blade up that road. Not one. If the guild strikes, we strike with it, and we march where it marches.
+step 4: Hear Forgemaster Brann's answer
+says 4: Then the great forge is banked. The guild strikes. Every blade we made this year goes to the people who made them. Seventh Tally, go home empty-handed. Westgate: the road to Stormcrown.
+step 5: Go to Westgate
+step 6: Speak to Corin
+says 6: Smiths, haulers, holders, riders, captains. And a road up into the storms. I could not have guessed any of this. I am glad I could not.
+done: The forge is banked for the first time since there was a forge. Take the road. The guild walks behind you, armed for once.
+
+# ---------------- CHAPTER 7, CINDERREACH: side quests cs01-cs14 ----------------
+
+[quest cs01]
+# SIDE. GIVEN BY: Ashwife Coral (Slagside). NEEDS FIRST: cm3. REWARD: the Obsidian Staff (staff ladder step 6, 2 element slots): forged by the slag-workers.
+title: The First Blade Kept
+hint: Coral's smiths will forge something for themselves for the first time.
+offer: We forge for the guild and keep nothing. Bring six obsidian and four iron bars, and my smiths will forge a staff that stays in Slagside's hands, or yours. The first thing we ever kept.
+step 1: Bring Coral six obsidian
+step 2: Bring Coral four iron bars
+done: They argued over the grip, then over the glass, then over who would hand it to you. Take it. It is ours, and now it is yours.
+
+[quest cs02]
+# SIDE. GIVEN BY: Quaywarden Dagny (Cinderquay). NEEDS FIRST: cm1. REWARD: 1100 Magic xp, 500 Carpentry xp.
+title: Planks for the Quay
+hint: Cinderquay's quay is not built for so many ships.
+offer: The north brought more ships than my quay can hold. Eight ash planks and I can lay a second landing.
+step 1: Bring Dagny eight ash planks
+done: A second landing. Tell the north to send their ships one at a time anyway.
+
+[quest cs03]
+# SIDE. GIVEN BY: Lookout Tamsin (Ashwatch). NEEDS FIRST: cm2. REWARD: 1600 Magic xp, 600 Hunting xp.
+title: Drakes on the Wind
+hint: Ash drakes still hunt round Ashwatch.
+offer: Five more drakes and I can look at something else for a change.
+step 1: Drive off ash drakes
+done: Clear sky. Well, ash sky. Clear of drakes.
+
+[quest cs04]
+# SIDE. GIVEN BY: Hauler Osk (Slagside). NEEDS FIRST: cm2. REWARD: 1100 Magic xp.
+title: The Haulers' Round
+hint: Osk wants to know whether the haulers' other roads are still open.
+offer: We carry to the mine, the springs and the farm as well as up the mountain. Walk the round and tell me if the lava has reached any of it.
+step 1: Walk to Ember Deep
+step 2: Walk to Steamwell
+step 3: Walk to Greyfield
+done: All three open. The mountain only wanted the one road. That tells you something.
+
+[quest cs05]
+# SIDE. GIVEN BY: Bathkeeper Ilse (Steamwell). NEEDS FIRST: cm1. REWARD: 1000 Magic xp, 600 Farming xp.
+title: Root for the Baths
+hint: Steamwell's baths use cinderroot to soothe burns.
+offer: Every hauler who comes off the mountain road has burnt feet. Eight cinderroot and I can treat them all.
+step 1: Bring Ilse eight cinderroot
+done: Burnt feet in hot water with a root in it. It works. Nobody knows why.
+
+[quest cs06]
+# SIDE. GIVEN BY: Miner Garth (Ember Deep). NEEDS FIRST: cm1. REWARD: 1500 Magic xp, 600 Mining xp.
+title: Imps in the Deep
+hint: Magma imps have come up the shafts at Ember Deep.
+offer: Six imps in my shafts. Clear them and we can dig again.
+step 1: Destroy magma imps
+done: Shafts clear. The ore's still warm, but that's never stopped us.
+
+[quest cs07]
+# SIDE. GIVEN BY: Farmer Alda (Greyfield). NEEDS FIRST: cm2. REWARD: 1000 Magic xp, 700 Alchemy xp.
+title: Draughts for the Field
+hint: Greyfield's workers breathe ash all day.
+offer: Brew three cinder draughts and bring them. My workers breathe ash from dawn to dark.
+step 1: Brew three cinder draughts
+step 2: Bring Alda three cinder draughts
+done: They taste of eel and smoke. The workers will complain and drink them anyway.
+
+[quest cs08]
+# SIDE. GIVEN BY: Potter Wren (Kilnstead). NEEDS FIRST: cm2. REWARD: 1000 Magic xp, 600 Woodcutting xp.
+title: Wood for the Kilns
+hint: Kilnstead's kilns burn emberwood.
+offer: Six emberwood logs and the kilns run another week. The Hall needs crucibles, whoever is in charge of it.
+step 1: Bring Wren six emberwood logs
+done: Kilns lit. Crucibles for whoever needs them, guild or not.
+
+[quest cs09]
+# SIDE. GIVEN BY: Fisher Noll (Southstrand). NEEDS FIRST: cm1. REWARD: 1000 Magic xp, 700 Fishing xp.
+title: Eels from the Pools
+hint: Lava eels live in the warm pools.
+offer: Four lava eels, if you have the hands for it. The ferry crews pay well for them.
+step 1: Bring Noll four lava eels
+done: Still warm. Mind your fingers next time.
+
+[quest cs10]
+# SIDE. GIVEN BY: Saga the Netter (Blackbeach). NEEDS FIRST: cm1. REWARD: 900 Magic xp, 700 Cooking xp.
+title: Supper for the Strike
+hint: The slag-workers at Anvilgate's gate need feeding.
+offer: If the slag-workers are going to stand at the guild's gate, they will need feeding. Cook three charred eels and bring them.
+step 1: Cook three charred eels
+step 2: Bring Saga three charred eels
+done: Supper for the strike. Blackbeach remembers who feeds whom.
+
+[quest cs11]
+# SIDE. GIVEN BY: Keeper Bryn (Cinder Cape). NEEDS FIRST: cm2. REWARD: 1000 Magic xp, 600 Woodcutting xp.
+title: Fire for the Cape
+hint: The beacon at Cinder Cape is running low.
+offer: Eight emberwood logs and the beacon burns all month. The ships from Frostmere come round this cape.
+step 1: Bring Bryn eight emberwood logs
+done: Light on the cape. The north will see it.
+
+[quest cs12]
+# SIDE. GIVEN BY: Warden Kell (Westgate). NEEDS FIRST: cm1. REWARD: 1300 Magic xp.
+title: The Westgate Road
+hint: Magma imps wander the ash flats toward Westgate.
+offer: Four imps between here and the flats and I can stop watching that way.
+step 1: Destroy magma imps on the Ash Flats
+done: One road quiet. Now I only have to watch the other.
+
+[quest cs13]
+# SIDE. GIVEN BY: Guildmistress Veyra (Anvilgate). NEEDS FIRST: cm4. REWARD: 1200 Magic xp, 800 Smithing xp.
+title: Iron for the Hall
+hint: The Hammer Hall is short of iron.
+offer: Whatever the guild decides, the Hall needs iron. Eight bars, and I will not ask what they are for.
+step 1: Bring Veyra eight iron bars
+done: Iron in the racks. Whatever we forge next, we will forge it properly.
+
+[quest cs14]
+# SIDE. GIVEN BY: Forgemaster Brann (Anvilgate). NEEDS FIRST: cm6. REWARD: 1000 Magic xp, 600 Magic skill xp.
+title: Quench the Last
+hint: The last ninth blade still glows in the Hammer Hall.
+offer: The last ninth blade is still red on the anvil. Quench it for me with water, three times, and it will never go up the mountain.
+step 1: Cast water three times
+done: Black and cold. The first ninth blade in Cinderreach that stays here.

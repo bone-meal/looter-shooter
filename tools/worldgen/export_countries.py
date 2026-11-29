@@ -142,6 +142,18 @@ def export(i):
         if len(pts) >= 10 or (len(pts) >= 4 and widths[-1] >= 9.0):
             keep = [0] + list(range(2, len(pts) - 1, 2)) + [len(pts) - 1]
             rivers.append({"points": [pts[q] for q in keep], "width": [widths[q] for q in keep]})
+    for v in next(c for c in SPEC["countries"] if c["id"] == cid).get("volcanoes", []):  # (polish1 F3) no river runs down a volcano raised by hand: each keeps its stretch below the cone's foot
+        foot = float(v["radius"]) * float(v.get("cone_r", 3.0)) + 40.0
+        kept = []
+        for rv in rivers:
+            out = [(-1 if ((p[0] - v["pos"][0]) ** 2 + (p[1] - v["pos"][1]) ** 2) ** 0.5 < foot else i) for i, p in enumerate(rv["points"])]
+            last = len(out)
+            while last > 0 and out[last - 1] >= 0:
+                last -= 1
+            run = list(range(last, len(out)))
+            if len(run) >= 4:
+                kept.append({"points": [rv["points"][i] for i in run], "width": [rv["width"][i] for i in run]})
+        rivers = kept
     shape["rivers"] = rivers
     # lakes: outlines with their water level
     lgrid, _, _ = crop(fr, lake.astype(float), 0.0)

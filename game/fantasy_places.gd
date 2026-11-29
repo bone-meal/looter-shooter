@@ -433,20 +433,44 @@ func take_pile(i: int) -> Dictionary:
 
 
 # (polish1 F4) Props a country's story brings and takes away (Frostmere: ice over the shore farms until the Rime Colossus
-# falls): [{"model", "pos": [x, z], "turn": degrees, "sink": metres, "after": quest, "until": quest}]. Shown by
+# falls; Cinderreach: lava on the mountain road): [{"model" or "lava": radius, "pos": [x, z], "turn": degrees, "sink": metres,
+# "after": quest, "until": quest}]. Shown by
 # show_story_props. A few loose nodes, not part of any place's merged mesh, so they can come and go.
 func add_story_props(list: Array) -> void:
 	for entry: Dictionary in list:
-		var node := FantasyModels.scene(String(entry["model"]))
+		var node: Node3D = _lava_pool(float(entry["lava"])) if entry.has("lava") else FantasyModels.scene(String(entry.get("model", "")))
 		if node == null:
 			continue
 		var x := float(entry["pos"][0])
 		var z := float(entry["pos"][1])
 		node.position = Vector3(x, terrain.height(x, z) - float(entry.get("sink", 0.0)), z)
 		node.rotation.y = deg_to_rad(float(entry.get("turn", 0.0)))
+		if entry.has("lava"):  # a pool lies along the slope it sits on
+			var r := float(entry["lava"])
+			var n := Vector3(terrain.height(x - r, z) - terrain.height(x + r, z), 2.0 * r, terrain.height(x, z - r) - terrain.height(x, z + r)).normalized()
+			node.quaternion = Quaternion(Vector3.UP, n)
 		node.scale = Vector3.ONE * float(entry.get("scale", 1.0))
 		add_child(node)
 		_story.append({"node": node, "after": String(entry.get("after", "")), "until": String(entry.get("until", ""))})
+
+
+# (polish1 F4) A pool of lava `radius` metres across the ground (Cinderreach's lava on the mountain road): drawn like a
+# lava lake (game/fantasy_land.gd), a flat unshaded orange disc. It harms nobody.
+func _lava_pool(radius: float) -> Node3D:
+	var pool := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = radius
+	disc.bottom_radius = radius
+	disc.height = 0.06
+	disc.radial_segments = 18
+	disc.rings = 1
+	pool.mesh = disc
+	var lava := StandardMaterial3D.new()
+	lava.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lava.albedo_color = Color(1.0, 0.42, 0.08)
+	pool.material_override = lava
+	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return pool
 
 
 # Shows each story prop whose `after` quest is done (or has none) and whose `until` quest is not; `done` = quest id -> bool.
