@@ -31,7 +31,7 @@ land = height > 0
 river = river & (acc > np.percentile(acc[land], 98.8))  # only the bigger rivers become rivers in a country
 
 # country world size in km (approved by the director 2026-11-23; Sunscar 4.5 -> 8.0 on 2026-11-28: its long thin horn came out 2.3 km2 and steep)
-SIZE_KM = {"amberfield": 3.0, "greenwald": 4.1, "brinemouth": 3.7, "sunscar": 8.0, "frostmere": 4.0, "cinderreach": 3.2, "stormcrown": 4.4, "hollow_crown": 2.8}
+SIZE_KM = {"amberfield": 3.0, "greenwald": 4.1, "brinemouth": 3.7, "sunscar": 8.0, "frostmere": 4.0, "cinderreach": 4.0, "stormcrown": 4.4, "hollow_crown": 2.8}
 # which look (a region of data/fantasy/world.json: ground colours, mood, trees, gatherables) each kind of land wears
 LOOK = {"farmland": "amberfield", "grassland": "amberfield", "forest": "greenwald", "taiga": "greenwald", "tundra": "frostmere", "ice": "frostmere",
     "alpine": "stormcrown", "shrubland": "sunscar", "desert": "sunscar", "salt": "sunscar", "savanna": "brinemouth", "jungle": "brinemouth",
@@ -162,6 +162,8 @@ def export(i):
         if inside(c["cy"], c["cx"]):
             craters.append({"id": c["id"], "pos": to_world(fr, c["cx"], c["cy"]), "radius": round(c["r"] * mpc, 1),
                 "rim": round(float(game_h(c["rim_m"])) * 0.6, 1), "floor": round(float(game_h(-c["floor_m"])) * -0.25, 1)})
+    for v in next(c for c in SPEC["countries"] if c["id"] == cid).get("volcanoes", []):  # (polish1 F3) a volcano placed by hand, in game metres: a crater with a cone (core/country_shape.gd _craters)
+        craters.append(dict(v))
     shape["craters"] = craters
     # zones: outlines of each look over this country's land (and the neighbours' land seen past the walls)
     bgrid, _, _ = crop(fr, biome.astype(float), -1.0)

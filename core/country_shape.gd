@@ -21,7 +21,7 @@ const TOP_SLOPE := 0.03  # above the highest line the land keeps rising this muc
 const TOP_MOST := 18.0  # ... at most this much
 const BLEND := 3  # cells: how far one look blends into the next
 const RIVER_CELL := 60.0  # rivers are looked up through a grid of squares this wide
-const COMPILER := 5  # raise when the compiling below changes: kept grids are then made afresh
+const COMPILER := 6  # raise when the compiling below changes: kept grids are then made afresh
 
 var cell: float
 var n: int
@@ -55,7 +55,7 @@ func _init(country: Dictionary, grid: float = 16.0) -> void:
 		_craters(shape.get("craters", []))
 		_walls(shape.get("walls", []), country.get("spawn", [0.0, 0.0]))
 		_zones(shape.get("zones", []), String(country.get("country", country.get("id", ""))))
-		_lakes(shape.get("lakes", []))
+		_lakes((shape.get("lakes", []) as Array) + _crater_lakes(shape.get("craters", [])))
 		_save(kept)
 	_rivers(shape.get("rivers", []))
 
@@ -286,13 +286,41 @@ func _craters(list: Array) -> void:
 		var r := float(c["radius"])
 		var rim := float(c.get("rim", 20.0))
 		var floor_drop := float(c.get("floor", -8.0))
+		var cone := float(c.get("cone", 0.0))  # (polish1 F3) a volcano: the crater sits in the top of a cone this high ...
+		var cone_r := maxf(float(c.get("cone_r", 3.0)), 1.01)  # ... whose foot lies this many crater radii out
 		for j in n:
 			for i in n:
 				var d := Vector2(-half + i * cell - cx, -half + j * cell - cz).length() / r
-				if d > 2.2:
+				if d > maxf(2.2, cone_r if cone > 0.0 else 0.0):
 					continue
 				var k := j * n + i
 				macro[k] += rim * exp(-pow((d - 1.0) / 0.14, 2.0)) + floor_drop * pow(clampf(1.0 - d, 0.0, 1.0), 0.6)
+				if cone > 0.0:
+					macro[k] += cone * pow(clampf((cone_r - maxf(d, 1.0)) / (cone_r - 1.0), 0.0, 1.0), 1.6)
+
+
+# (polish1 F3) A volcano's lava: a pool on its crater floor (crater "lava": true) and the pools down its flanks
+# ("pools": [[dx, dz, radius], ...] from its middle), each a lake of water "lava" just above the land there.
+func _crater_lakes(list: Array) -> Array:
+	var out: Array = []
+	for c: Dictionary in list:
+		var cx := float(c["pos"][0])
+		var cz := float(c["pos"][1])
+		var spots: Array = []
+		if bool(c.get("lava", false)):
+			spots.append([float(c["radius"]) * 0.45, 0.0, float(c["radius"]) * 0.3])  # to one side: the crater floor keeps room for its arena
+		spots.append_array(c.get("pools", []))
+		for s: Array in spots:
+			var x := cx + float(s[0])
+			var z := cz + float(s[1])
+			var r := float(s[2])
+			var i := clampi(roundi((x + half) / cell), 0, n - 1)
+			var j := clampi(roundi((z + half) / cell), 0, n - 1)
+			var ring: Array = []
+			for a in 16:
+				ring.append([x + cos(TAU * a / 16.0) * r, z + sin(TAU * a / 16.0) * r])
+			out.append({"id": "%s_lava_%d" % [String(c.get("id", "volcano")), out.size() + 1], "level": macro[j * n + i] + 0.6, "ring": ring, "depth": 1.5, "water": "lava"})
+	return out
 
 
 # Rough high ground along the borders with the neighbours, open round each crossing.

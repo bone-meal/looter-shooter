@@ -29,6 +29,62 @@ name: The Caldera
 # WHAT: a farming village.
 name: Slagside
 
+[place bladewalk]
+# WHAT: the Tallymen's post on the mountain road, where the ninth blades are carried up.
+name: Bladewalk
+
+[place ember_mine]
+# WHAT: an ore mine in the ash.
+name: Ember Deep
+
+[place cinderquay]
+# WHAT: a hamlet above the west harbour (ships from Frostmere).
+name: Cinderquay
+
+[place westgate]
+# WHAT: the watch on the roads to Stormcrown and the Hollow Crown.
+name: Westgate
+
+[place southstrand]
+# WHAT: a fishing village at the Brinemouth ferry.
+name: Southstrand
+
+[place greyfield]
+# WHAT: an ash farm.
+name: Greyfield
+
+[place steamwell]
+# WHAT: hot springs in the ash flats.
+name: Steamwell
+
+[place blackbeach]
+# WHAT: a fishing village on the north coast.
+name: Blackbeach
+
+[place cinder_cape]
+# WHAT: a beacon on the east cape.
+name: Cinder Cape
+
+[place kilnstead]
+# WHAT: a village of kilns on the south arm.
+name: Kilnstead
+
+[place ashwatch]
+# WHAT: a lookout for ash drakes.
+name: Ashwatch
+
+[area mountain_slopes]
+# WHAT: the volcano's slopes below the Caldera.
+name: The Mountain's Slopes
+
+[area ash_flats]
+# WHAT: the ash flats west of Slagside.
+name: The Ash Flats
+
+[area south_arm]
+# WHAT: the long southern arm of the land.
+name: The South Arm
+
 [lake ember_pool]
 # WHAT: a lake (lava water: only the lava eel lives here).
 name: The Ember Pool
