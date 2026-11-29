@@ -311,6 +311,17 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 			if near_a != null:
 				player.call("look_at_point", near_a.global_position + Vector3(0, float(near_a.call("head_height")) * 0.6 if near_a.has_method("head_height") else 1.1, 0))  # a low crab too
 			_lines.append("AIMNEAR %s" % (str(near_a.global_position.snapped(Vector3.ONE * 0.1)) if near_a != null else "nothing"))
+			if words.size() > 1:  # "!aimnear <enemy id>": only that kind (two-copy tests: a new creature among the locals); lists how many there are
+				var kind_a: Array = []
+				near_a = null
+				for e: Node3D in src_a.call("enemy_list"):
+					if is_instance_valid(e) and not e.health.is_dead() and String(e.get("enemy_id")) == words[1]:
+						kind_a.append(e)
+						if near_a == null or e.global_position.distance_to(player.global_position) < near_a.global_position.distance_to(player.global_position):
+							near_a = e
+				if near_a != null:
+					player.call("look_at_point", near_a.global_position + Vector3(0, 1.1, 0))
+				_lines.append("AIMNEAR %s: %d here, nearest %s" % [words[1], kind_a.size(), "%.1f m" % near_a.global_position.distance_to(player.global_position) if near_a != null else "none"])
 		"tofriend":  # "!tofriend": stand 3 m from the first other player (two-copy tests)
 			var spots: Dictionary = session.get("net").call("positions")
 			var my: int = int(session.get("net").call("my_id"))

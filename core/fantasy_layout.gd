@@ -191,7 +191,7 @@ func _lay(list: Array, cx: float, cz: float, flat: float, scheme: String, seed_x
 			if models.is_empty():
 				continue
 			for i in count:
-				for attempt in (60 if rule.has("station") else 5):  # (polish1 E5) a station (the coach house) tries hard to find room
+				for attempt in (400 if rule.has("station") else 5):  # (polish1 E5) a station (the coach house) tries hard to find room (400: inside the wall too, polish1 F2)
 					var h1 := FantasyTerrain.hash01(seed_x, seed_z, salt + i * 13 + attempt * 5)
 					var h2 := FantasyTerrain.hash01(seed_x, seed_z, salt + i * 13 + attempt * 5 + 1)
 					var h3 := FantasyTerrain.hash01(seed_x, seed_z, salt + i * 13 + attempt * 5 + 2)
@@ -309,10 +309,44 @@ func _put(out: Array, taken: Array, model: String, x: float, z: float, turn: flo
 			var reach := float(other[2]) + radius + 0.35 if solid else float(other[2]) * 0.8
 			if absf(x - float(other[0])) < reach and absf(z - float(other[1])) < reach and Vector2(x - float(other[0]), z - float(other[1])).length() < reach:
 				return false
+		if station == "coach":  # (polish1 F2) walls are not in `taken`: a coach house stood across the town wall
+			var side := _wall_side(out, x, z, radius + 1.0)
+			if side < 0:
+				return false
+			if side == 2:  # outside the wall: it faces away from it, onto the road
+				turn += PI
 	if solid or radius > 1.2:
 		taken.append([x, z, radius])
+	if station == "coach":  # (polish1 F2) the coach house comes last and could stand over small props (nets at Sweetwater): those go
+		for i in range(out.size() - 1, -1, -1):
+			var item: Dictionary = out[i]
+			if not bool(item["solid"]) and String(item["station"]) == "" and Vector2(x - float(item["x"]), z - float(item["z"])).length() < radius:
+				out.remove_at(i)
 	out.append({"model": model, "x": x, "z": z, "turn": turn, "solid": solid, "station": station})
 	return true
+
+
+# (polish1 F2) Where a circle of `radius` round (x, z) lies against a place's wall ring (the stretches already in `out`,
+# marked "run"): 0 no wall, 1 wholly inside, 2 wholly outside, -1 across it.
+func _wall_side(out: Array, x: float, z: float, radius: float) -> int:
+	var middle := Vector2.ZERO
+	var runs := 0
+	for item: Dictionary in out:
+		if bool(item.get("run", false)):
+			middle += Vector2(float(item["x"]), float(item["z"]))
+			runs += 1
+	if runs == 0:
+		return 0
+	middle /= runs
+	var ring := 0.0
+	for item: Dictionary in out:
+		if bool(item.get("run", false)):
+			ring += Vector2(float(item["x"]), float(item["z"])).distance_to(middle)
+	ring /= runs
+	var d := Vector2(x, z).distance_to(middle)
+	if d + radius < ring - 1.5:
+		return 1
+	return 2 if d - radius > ring + 1.5 else -1
 
 
 # A wall around a place in stretches as long as the wall model, closed right up to its gates: the stretches of a run
