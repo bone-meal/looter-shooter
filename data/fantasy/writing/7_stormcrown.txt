@@ -29,6 +29,66 @@ name: The Roc's Aerie
 # WHAT: a farming village.
 name: High Cairn
 
+[place the_glacier]
+# WHAT: the ice tongue in the east pass to the Hollow Crown, where the storms sit.
+name: The Glacier
+
+[place north_glacier]
+# WHAT: the ice tongue in the north pass to the Hollow Crown.
+name: The North Glacier
+
+[place eastgate]
+# WHAT: the watch on the road from Cinderreach.
+name: Eastgate
+
+[place bellpass]
+# WHAT: the Abbey bell that rings the east pass open.
+name: Bellpass
+
+[place northbell]
+# WHAT: the Abbey bell that rings the north pass open.
+name: Northbell
+
+[place rimewall]
+# WHAT: the watch on the road to Frostmere.
+name: Rimewall
+
+[place frostpass]
+# WHAT: the watch on the pass to Frostmere.
+name: Frostpass
+
+[place westdale]
+# WHAT: a village on the road to Greenwald.
+name: Westdale
+
+[place southpass]
+# WHAT: the watch on the pass to Greenwald.
+name: Southpass
+
+[place shieling]
+# WHAT: the turned-out goatherds' summer camp.
+name: The Shieling
+
+[place herders_fold]
+# WHAT: a herders' hamlet under the north pass.
+name: Herders' Fold
+
+[place skysteel_mine]
+# WHAT: a skysteel mine in the western hills.
+name: Skysteel Deep
+
+[place stormoak_farm]
+# WHAT: a farm among the stormoaks.
+name: Stormoak
+
+[place cloudcell]
+# WHAT: the Abbey hermitage.
+name: Cloudcell
+
+[place standing_stones]
+# WHAT: a ring of standing stones on the high moor.
+name: The Standing Stones
+
 [lake sky_mirror]
 # WHAT: a lake (fresh water: its own fish).
 name: The Sky Mirror

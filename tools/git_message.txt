@@ -1,9 +1,9 @@
-Polish1 F4: Cinderreach people, 7 main and 14 side quests, lava pools; volcano fixes
+Polish1 F3: Stormcrown land - 5 km, highland looks, two glaciers, 18 places
 
-- 19 people, quests cm1-cm7 (chapter 7, after fm7) and cs01-cs14, words in 6_cinderreach.txt
-- the Obsidian Staff forged at Slagside (cs01)
-- story props may be lava pools (flat orange discs tilted to the slope); pools on the mountain road and by Anvilgate until cm5
-- rivers stop at the volcano's foot; crater lava pools fit inside the crater floor (COMPILER 7)
+- plates.json: stormcrown wears its own look on all land, warm_m 1050 (snowline 195 m); export SIZE_KM 5.0
+- places/stormcrown.json: 18 places (Skyrest, the Roc's Aerie, High Cairn and 15 new), 25 roads with router bends, Abbot Wen and Bellringer Ilse
+- the_glacier and north_glacier: ice_lake places with a new glacier layout (ice shards and boulders, no boats)
+- names for the new places in 7_stormcrown.txt
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

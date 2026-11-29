@@ -441,6 +441,10 @@
    {"models": ["ice_shards"], "count": 14, "ring": [0.1, 0.72]},
    {"models": ["boulder_ice"], "count": 10, "ring": [0.62, 0.78]}
   ],
+  "glacier": [
+   {"models": ["ice_shards"], "count": 18, "ring": [0.1, 0.75]},
+   {"models": ["boulder_ice"], "count": 14, "ring": [0.55, 0.82]}
+  ],
   "town_open": [
    {
     "model": "fountain",
