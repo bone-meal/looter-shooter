@@ -272,6 +272,17 @@
    ]
   },
   {
+   "id": "g_ice",
+   "set": "lake_ice",
+   "tile": 7.0,
+   "gain": [
+    1.78,
+    1.78,
+    1.78
+   ],
+   "_about": "(polish1 F3) the Unthawed Lake: cracked lake ice made by script (assets/cc0/textures/lake_ice, own work). One gain for all three channels (1 / its mean brightness) so its blue stays on top of the land colour."
+  },
+  {
    "id": "g_burnt",
    "set": "burned_ground_01",
    "tile": 3.4,

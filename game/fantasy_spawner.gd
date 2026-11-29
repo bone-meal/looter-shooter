@@ -229,7 +229,7 @@ func _calm_tick(all: Array) -> void:
 		if not calm:
 			var local: Vector3 = _world.local_of(e.global_position)
 			for place: Dictionary in _world.terrain.places:
-				if String(place["kind"]) != "arena" and Vector2(local.x - float(place["pos"][0]), local.z - float(place["pos"][1])).length() < float(place["flat"]) + calm_m:
+				if not String(place["kind"]) in ["arena", "ice_lake"] and Vector2(local.x - float(place["pos"][0]), local.z - float(place["pos"][1])).length() < float(place["flat"]) + calm_m:  # (polish1 F3) the ice plain is open ground
 					calm = true
 					break
 		e.set("aloof", calm)
@@ -282,6 +282,8 @@ func _spawn_group(near: Node3D) -> void:
 	var x := local.x + cos(a) * d
 	var z := local.z + sin(a) * d
 	for place: Dictionary in _world.terrain.places:  # towns, farms and camps are safe; arenas belong to their boss
+		if String(place["kind"]) == "ice_lake":  # (polish1 F3) the ice plain is open ground: creatures roam it
+			continue
 		if Vector2(x - float(place["pos"][0]), z - float(place["pos"][1])).length() < float(place["flat"]) + float(_cfg["safe_radius"]) * (1.0 if String(place["kind"]) != "arena" else 0.2):
 			return
 	if zone_quiet(x, z):  # (polish1 item 111) a cleared stretch stays quiet a while

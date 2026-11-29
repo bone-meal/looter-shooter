@@ -436,6 +436,11 @@
     "no_salt": true
    }
   ],
+  "ice_lake": [
+   {"models": ["boat"], "count": 3, "ring": [0.15, 0.6]},
+   {"models": ["ice_shards"], "count": 14, "ring": [0.1, 0.72]},
+   {"models": ["boulder_ice"], "count": 10, "ring": [0.62, 0.78]}
+  ],
   "town_open": [
    {
     "model": "fountain",

@@ -29,6 +29,78 @@ name: The Colossus Steps
 # WHAT: a farming village.
 name: Hollin
 
+[place unthawed_lake]
+# WHAT: the ice plain where the lake was (polish1 F3): the Crown's water, frozen three summers.
+name: The Unthawed Lake
+
+[place moot_stones]
+# WHAT: the ring of stones where the holds meet at the winter moot.
+name: The Moot Stones
+
+[place ness_hold]
+# WHAT: a farm hold on the lake shore.
+name: Ness Hold
+
+[place brekka]
+# WHAT: a farm hold on the lake shore.
+name: Brekka
+
+[place rimefield]
+# WHAT: a farm hold below Rimegate.
+name: Rimefield
+
+[place iceward]
+# WHAT: the Tallymen's post above the lake.
+name: Iceward
+
+[place fordwick]
+# WHAT: a hamlet at the Greenwald ford.
+name: Fordwick
+
+[place southgate]
+# WHAT: the watch on the southern passes.
+name: Southgate
+
+[place skerholm]
+# WHAT: a hamlet above the north harbour (ships to Cinderreach, the ferry to the Hollow Crown).
+name: Skerholm
+
+[place stormroad]
+# WHAT: a village on the road to Stormcrown.
+name: Stormroad
+
+[place hakons_hollow]
+# WHAT: the pass folk's lodge in the high passes.
+name: Hakon's Hollow
+
+[place wolfstair]
+# WHAT: a hunters' camp on the eastern slopes.
+name: Wolfstair
+
+[place frostfall_mine]
+# WHAT: crystal diggings.
+name: Frostfall
+
+[place westwatch]
+# WHAT: a beacon on the west coast.
+name: Westwatch
+
+[place skaldhaven]
+# WHAT: a fishing village on the west bay.
+name: Skaldhaven
+
+[area lakeshore]
+# WHAT: the shore round the Unthawed Lake (a named area: quests can ask for kills here).
+name: The Lakeshore
+
+[area high_passes]
+# WHAT: the high passes north-west of Rimegate, the pass folk's country.
+name: The High Passes
+
+[area wolfstair_slopes]
+# WHAT: the eastern slopes round Wolfstair.
+name: Wolfstair Slopes
+
 [lake mirror_tarn]
 # WHAT: a lake (fresh water: its own fish).
 name: Mirror Tarn

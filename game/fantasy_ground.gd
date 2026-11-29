@@ -75,7 +75,10 @@ void fragment() {
 	vec3 grain = mix(a, b, mix_w.r);
 	if (mix_w.g > 0.01) {
 		vec3 rock = texture(tex_rock, world_pos.zy / tiles.z).rgb * side.x + texture(tex_rock, p / tiles.z).rgb * side.y + texture(tex_rock, world_pos.xy / tiles.z).rgb * side.z;
-		grain = mix(grain, rock * gain_rock, mix_w.g);
+		// (polish1 F3) the rock adds only its light and dark: its own gains reach 30 on blue, and on white snow ground the
+		// blue grain clipped into blue stripes down every slope. Its brightness, brought to an average of one.
+		float rock_l = dot(rock, vec3(0.2126, 0.7152, 0.0722)) / max(dot(1.0 / gain_rock, vec3(0.2126, 0.7152, 0.0722)), 0.001);
+		grain = mix(grain, vec3(rock_l), mix_w.g);
 	}
 	grain = mix(grain, texture(tex_yard, p / tiles.w).rgb * gain_yard, mix_w.b);
 	ALBEDO = grain * toned(COLOR.rgb);

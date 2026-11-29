@@ -8,7 +8,7 @@ extends RefCounted
 
 const CountryShape = preload("res://core/country_shape.gd")
 
-const RULES_VERSION := 13  # raise when these rules change the shape or colour of the land: saved charts are then painted afresh
+const RULES_VERSION := 14  # raise when these rules change the shape or colour of the land: saved charts are then painted afresh
 const RING_HEIGHT := 34.0  # the mountain ring around the last region
 const RING_WIDTH := 42.0
 const PASS_ANGLE := 0.5  # radians: how wide the gap in the ring is (it faces south, towards the start)
@@ -79,6 +79,7 @@ const BRIDGE_CLEAR := 1.1  # metres a bridge deck clears the water by
 const CALM_FAR := 40.0  # ... and from here on all of them: a path through mountains runs in a pass
 const DIRT := Color(0.46, 0.38, 0.27)
 const PAVED := Color(0.5, 0.48, 0.45)
+const ICE := Color(0.74, 0.86, 0.95)  # (polish1 F3) the yard of the ice plain (yard g_ice)
 
 
 func _init(world_data: Dictionary) -> void:
@@ -132,11 +133,11 @@ func _init(world_data: Dictionary) -> void:
 		_ring_center = Vector2(float(last["center"][0]), float(last["center"][1]))
 		_ring_radius = float(last["radius"]) + 30.0
 	for p: Dictionary in places:
-		_place_level.append(maxf(_raw_height(float(p["pos"][0]), float(p["pos"][1])), sea + 1.2))
+		_place_level.append(maxf(float(p.get("level", _raw_height(float(p["pos"][0]), float(p["pos"][1])))), sea + 1.2))  # (polish1 F3) "level": a place may set its own (the ice plain)
 		var flat := float(p.get("flat", 0.0))
 		_flat_at.append(Vector3(float(p["pos"][0]), float(p["pos"][1]), flat))
 		_reach.append(float(p.get("reach", flat * 1.5)))
-		_trod_in.append(flat * (0.72 if String(p["kind"]).begins_with("town") or String(p["kind"]) == "arena" else 0.4))
+		_trod_in.append(flat * float(p.get("trod", 0.72 if String(p["kind"]).begins_with("town") or String(p["kind"]) == "arena" else 0.4)))  # "trod": share of the flat that wears the yard
 		if flat > 0.0:
 			_calm_at.append(Vector3(float(p["pos"][0]), float(p["pos"][1]), float(p["flat"]) * 1.1))
 			_calm_out.append(maxf(float(p["flat"]) * 3.0, _reach[_reach.size() - 1]))
@@ -710,7 +711,8 @@ func color(x: float, z: float, h: float, slope: float) -> Color:
 	var worn := trodden(x, z)
 	if worn > 0.0:
 		var here := place_at(x, z)
-		c = c.lerp(PAVED if String(here.get("yard", "")) == "g_cobble" else DIRT, worn * 0.85)
+		var yard := String(here.get("yard", ""))
+		c = c.lerp(PAVED if yard == "g_cobble" else (ICE if yard == "g_ice" else DIRT), worn * 0.85)
 	c.a = 1.0
 	return c
 
