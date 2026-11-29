@@ -190,6 +190,7 @@ func setup(player: Node3D, director: Node3D, style: Node, hud_layer: CanvasLayer
 	folk["traveller"] = data["world"].get("traveller_folk", {})  # (polish1 F3) the people walking the roads
 	places.setup(terrain, layout, folk)
 	places.add_coachmen(data.get("coaches", {}))  # (polish1 E5) a coachman at every walled town's coach house
+	places.add_story_props(data["world"].get("story_props", []))  # (polish1 F4) Frostmere's ice on the shore farms
 	add_child(livestock)  # (polish1 F3) farm animals and ox carts
 	livestock.setup(terrain, layout, places, data.get("livestock", {}))
 	LoadClock.mark("fantasy: every place laid out")
@@ -1232,6 +1233,7 @@ func refresh_marks() -> void:  # (polish1 item 101) grey "?" in progress, gold "
 			gone[String(person["id"])] = true
 	places.set_gone(gone)
 	places.set_marks(over_heads)
+	places.show_story_props(func(id: String) -> bool: return quests.is_done(id))
 
 
 # --- travel and commands ---

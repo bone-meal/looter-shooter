@@ -1,11 +1,10 @@
-Frostmere F3: 18 places, the Unthawed Lake as a walkable ice plain, all snow and pine
+Frostmere F4: people, 7 main quests, 18 side quests, the Frostpine Staff carved by the pass folk, ice on the shore farms
 
-- Director 2026-11-29: walkable ice in the south basin, all snow and pine, about 18 places.
-- data/fantasy/places/frostmere.json (new): Rimegate (the jarl's hall), the Unthawed Lake, Hollin, the Colossus Steps, the Moot Stones, Ness Hold, Brekka, Rimefield, Iceward, Fordwick, Southgate, Skerholm, Stormroad, Hakon's Hollow, Wolfstair, Frostfall, Westwatch, Skaldhaven; 25 roads (router bends; the two harbour roads still cut 43-50 m through the coast cliffs); areas lakeshore, high_passes, wolfstair_slopes; archivist_solenne and trapper_hakon kept.
-- The ice plain: a place of kind ice_lake (flat 260, own level 52, yard g_ice over 0.75 of the flat): core/fantasy_terrain.gd places may carry level and trod; yard g_ice wears ICE colour; game/fantasy_spawner.gd lets creatures roam it; layouts.json ice_lake plan (boats in the ice, ice shards, ice boulders). New surface g_ice with a cracked-ice texture made by script (assets/cc0/textures/lake_ice).
-- Looks: tools/worldgen/plates.json frostmere looks = all frostmere; country re-exported (also fixes its shore strips).
-- game/fantasy_ground.gd: rock on slopes adds only its brightness (its blue gain of 30 clipped into blue stripes on white snow). RULES_VERSION 14.
-- Played on his PC: 9.0-9.5 ms on the ice with frost wolves and ice golems roaming it, 678 draws, 495 MB video; 0 floating props; country_check 0 problems.
+- data/fantasy/quests/frostmere.json (new): fm1-fm7 (chapter 6, fm1 needs gm14): Over the Ford, The Ice Comes Ashore, The Jarl's Hall, The Pass Folk, The Colossus Steps (the Rime Colossus, white pigment), The Count at the Shore, The Moot Splits (the Seventh Tally refused by half the holds; ships north from Skerholm). Each giver stands where the step before ends. 18 side quests fs01-fs18; fs01 = the Frostpine Staff carved by the pass folk (6 frostpine logs, 4 frost crystals).
+- People in data/fantasy/places/frostmere.json (28): Jarl Astrid (hall, moot, hall again), Hakon now at Hakon's Hollow, Solenne outdoors at Rimegate, holders, the Tallyman of Iceward, the Seventh Tally at the moot, Corin at Fordwick and Skerholm, givers at every place. Words in writing/5_frostmere.txt.
+- Story props (new, small): places file story_props with after / until quests (core/country_world.gd passes them, game/fantasy_places.gd add_story_props / show_story_props, game/fantasy_world.gd refresh). Ice boulders, shards and scree in the yards of Ness Hold, Brekka and Hollin until fm5.
+- tools/road_router.gd measures each road with its own grade (it always used the default).
+- Played on his PC: all 44 people present from the start answer; the whole main line fm1-fm7 by script, each quest finished and offered the next; ice at the farms shown, gone after fm5; no script errors.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

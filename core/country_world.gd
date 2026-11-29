@@ -85,6 +85,7 @@ static func build(country: Dictionary, old_world: Dictionary) -> Dictionary:
 		"blend": float(old_world.get("blend", 60.0)), "spawn": spawn, "low_at": low_at, "exit_painting": exit,
 		"levels": String(country.get("levels", "1-50")), "haze": float(country.get("haze", HAZE)), "grid": float(country.get("grid", 16.0)), "shape": country["shape"], "crossings": country.get("crossings", []),
 		"regions": regions, "places": places, "npcs": (own.get("npcs", []) as Array).duplicate(true), "lakes": [], "roads": own.get("roads", []), "areas": areas, "patches": [], "lake_names": own.get("lakes", {}),
+		"story_props": own.get("story_props", []),  # (polish1 F4) props the story brings and takes away (game/fantasy_places.gd add_story_props)
 		"name": old_world.get("name", "Aurelind"), "first_hint": old_world.get("first_hint", ""), "guard_folk": old_world.get("guard_folk", {}), "traveller_folk": old_world.get("traveller_folk", {}),
 	}
 	return world

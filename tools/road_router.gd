@@ -24,7 +24,8 @@ func _init() -> void:
 	t.set("_graded", false)  # measure the land itself
 	for r in t.roads.size():
 		var road: PackedVector2Array = t.roads[r]
-		var now := _score(t, road[0], road[1], road[2])
+		var most: float = t.get("_road_most")[r]  # (polish1 F3) the road's own grade (data), not always the default
+		var now := _score(t, road[0], road[1], road[2], most)
 		var best := now
 		var best_at := road[1]
 		var line := road[2] - road[0]
@@ -32,7 +33,7 @@ func _init() -> void:
 		for along: float in [0.3, 0.4, 0.5, 0.6, 0.7]:
 			for off: float in [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5]:
 				var mid := road[0] + line * along + side * off * line.length()
-				var s := _score(t, road[0], mid, road[2])
+				var s := _score(t, road[0], mid, road[2], most)
 				if s[0] < best[0]:
 					best = s
 					best_at = mid
@@ -43,7 +44,7 @@ func _init() -> void:
 
 
 # [score (low is good), deepest cutting m, metres of water no bridge can cross, bridges, length]
-func _score(t: FantasyTerrain, a: Vector2, mid: Vector2, b: Vector2) -> Array:
+func _score(t: FantasyTerrain, a: Vector2, mid: Vector2, b: Vector2, most: float = MOST) -> Array:
 	var first := a.distance_to(mid)
 	var length := first + mid.distance_to(b)
 	var count := maxi(ceili(length / STEP) + 1, 2)
@@ -56,9 +57,9 @@ func _score(t: FantasyTerrain, a: Vector2, mid: Vector2, b: Vector2) -> Array:
 		wet.append(1 if t.water_at(p.x, p.y) != "" else 0)
 	var bed := raw.duplicate()
 	for i in range(1, count):
-		bed[i] = minf(bed[i], bed[i - 1] + MOST * STEP)
+		bed[i] = minf(bed[i], bed[i - 1] + most * STEP)
 	for i in range(count - 2, -1, -1):
-		bed[i] = minf(bed[i], bed[i + 1] + MOST * STEP)
+		bed[i] = minf(bed[i], bed[i + 1] + most * STEP)
 	var deepest := 0.0
 	var total := 0.0
 	for i in count:

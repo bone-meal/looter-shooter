@@ -41,6 +41,7 @@ var people: Array = []  # {"id", "name", "at": Vector3, "place", "greet", "look"
 var _built := {}  # place or site id -> Node3D
 var _sails: Array[Node3D] = []
 var _fires: Array = []  # lit by players: {"node", "until"}
+var _story: Array = []  # (polish1 F4) props the story brings and takes away: {"node", "after", "until"} (places file "story_props")
 var _piles: Array = []  # (polish1 item 107) logs laid on the ground, not lit yet: {"node", "at", "log"}
 var _timer := 0.0
 var _clock := 0.0
@@ -429,6 +430,31 @@ func take_pile(i: int) -> Dictionary:
 	(pile["node"] as Node3D).queue_free()
 	_piles.remove_at(i)
 	return pile
+
+
+# (polish1 F4) Props a country's story brings and takes away (Frostmere: ice over the shore farms until the Rime Colossus
+# falls): [{"model", "pos": [x, z], "turn": degrees, "sink": metres, "after": quest, "until": quest}]. Shown by
+# show_story_props. A few loose nodes, not part of any place's merged mesh, so they can come and go.
+func add_story_props(list: Array) -> void:
+	for entry: Dictionary in list:
+		var node := FantasyModels.scene(String(entry["model"]))
+		if node == null:
+			continue
+		var x := float(entry["pos"][0])
+		var z := float(entry["pos"][1])
+		node.position = Vector3(x, terrain.height(x, z) - float(entry.get("sink", 0.0)), z)
+		node.rotation.y = deg_to_rad(float(entry.get("turn", 0.0)))
+		node.scale = Vector3.ONE * float(entry.get("scale", 1.0))
+		add_child(node)
+		_story.append({"node": node, "after": String(entry.get("after", "")), "until": String(entry.get("until", ""))})
+
+
+# Shows each story prop whose `after` quest is done (or has none) and whose `until` quest is not; `done` = quest id -> bool.
+func show_story_props(done: Callable) -> void:
+	for prop: Dictionary in _story:
+		var after := String(prop["after"])
+		var until := String(prop["until"])
+		(prop["node"] as Node3D).visible = (after == "" or bool(done.call(after))) and (until == "" or not bool(done.call(until)))
 
 
 # A fire a player lit: burns for `seconds`, cooks food and warms (see game/fantasy_work.gd).

@@ -125,16 +125,147 @@ says: Frostpine burns slow. That's the point of it.
 says: The Colossus walks when the cold is angry.
 
 [person archivist_solenne]
-# WHO: quest giver at Rimegate. Gives: The Archive (m21), The Rime Colossus (m23).
+# WHO: the keeper of the jarl's records at Rimegate (outdoors). Gives: The Pass Folk (fm4), Old Markers (fs17).
 name: Archivist Solenne
 # Archivist Solenne says this when a player walks up and talks:
-greeting: The long spells are all still in the archive. Nobody alive can say them from memory. You might.
+greeting: Every moot since the first is written down here. None of them ever met this early.
 
 [person trapper_hakon]
-# WHO: quest giver at Rimegate. Gives: The Frozen Road (m20), Cracks in the Ice (m22), Cold Catch (s06).
+# WHO: Hakon, who speaks for the pass folk, at Hakon's Hollow. Owes the ragged stranger a favour. Gives: The Colossus Steps (fm5), The Count at the Shore (fm6), The Pass Folk's Carving (fs01).
 name: Trapper Hakon
-# Trapper Hakon says this when a player walks up and talks:
-greeting: Wolves I understand. The thing on the steps is not a wolf.
+greeting: Wolves I understand. Whatever walks down from the Steps at night is not a wolf.
+
+# ---------------- CHAPTER 6 PEOPLE (polish1 F4, diary/DESIGN_FROSTMERE.md) ----------------
+
+[person corin_fordwick]
+# WHO: Corin, the ragged stranger, at the Greenwald ford (until fm1 is done).
+name: Corin
+greeting: Cold. I had forgotten how cold. Or I never knew. It is hard to tell any more.
+
+[person signy_ferrier]
+# WHO: the ferry-keeper at Fordwick. Gives: Thaw the Ford (fs18).
+name: Signy the Ferrier
+greeting: The ford froze in the summer. In the summer. Mind your feet.
+
+[person ragna_holder]
+# WHO: the holder of Brekka, whose fields the ice is taking. Gives: The Ice Comes Ashore (fm2).
+name: Holder Ragna
+greeting: Three generations on this shore. The ice has had a field a week since the thaw that never came.
+
+[person herdsman_ulf]
+# WHO: Brekka's herdsman. Gives: Golems in the Byre (fs15).
+name: Herdsman Ulf
+greeting: The cows will not go near the shore. Cows are not fools.
+
+[person iceward_tallyman]
+# WHO: the Tallyman at Iceward, who counts the shore for the Crown Beyond.
+name: Tallyman of Iceward
+greeting: Shore, field, house. Every count is kept.
+
+[person reeve_torvald]
+# WHO: the reeve of Hollin. Gives: The Jarl's Hall (fm3), Fields Under Ice (fs04).
+name: Reeve Torvald
+greeting: Hollin was a lake village. Now it is an ice village. Next year it may be neither.
+
+[person fisher_maja]
+# WHO: a fisher of Hollin who has nothing to fish. Gives: Sea Fish for Lake Folk (fs05).
+name: Maja the Fisher
+greeting: My nets are for the lake. Nobody has fished the lake since my grandmother's time.
+
+[person jarl_astrid]
+# WHO: Jarl Astrid Hellvard in her hall at Rimegate (until fm5 is done).
+name: Jarl Astrid
+greeting: I was elected to lead the holds, not to tell them to pay. Speak quickly.
+
+[person jarl_hall]
+# WHO: Jarl Astrid back in her hall after the moot (from fm7).
+name: Jarl Astrid
+greeting: Half my holds are mine. That is half more than a jarl usually has.
+
+[person smith_bjorn]
+# WHO: the smith of Rimegate. Gives: Cold Steel (fs07).
+name: Smith Bjorn
+greeting: Iron goes brittle in this cold. Crystal does not.
+
+[person innkeep_hilde]
+# WHO: the innkeeper of Rimegate. Gives: Warming Tea (fs08).
+name: Innkeep Hilde
+greeting: Every hold in Frostmere is sleeping on my floor waiting for the moot.
+
+[person pass_scout_eyvind]
+# WHO: a scout of the pass folk at Hakon's Hollow. Gives: Looking at the Steps (fs16).
+name: Eyvind the Scout
+greeting: The holds call us thieves until they need a path.
+
+[person jarl_moot]
+# WHO: Jarl Astrid at the Moot Stones (from fm5 until fm7).
+name: Jarl Astrid
+greeting: Every hold has come. I have never seen the stones so crowded, or so quiet.
+
+[person tally_moot]
+# WHO: the Seventh Tally, come to the moot for the lake's due (fm6 to fm7).
+name: The Seventh Tally
+greeting: The lake's due. All of it, this year. And the outsider.
+
+[person ragna_moot]
+# WHO: Holder Ragna at the moot (fm6 to fm7).
+name: Holder Ragna
+greeting: I came to vote with my feet. They are cold, but they are mine.
+
+[person holder_eirik]
+# WHO: the holder of the eastern holds, who speaks for paying (fm6 to fm7).
+name: Holder Eirik
+greeting: We have always paid. We are still here because we have always paid.
+
+[person corin_skerholm]
+# WHO: Corin at the harbour of Skerholm (from fm6).
+name: Corin
+greeting: Ships north. I have never sailed with this many people behind me.
+
+[person shipwright_gunn]
+# WHO: the shipwright of Skerholm. Gives: Hulls for the North (fs12).
+name: Shipwright Gunn
+greeting: Every hull I have is promised. Half to the people who stay, half to the people who go.
+
+[person holder_inga]
+# WHO: the holder of Ness Hold. Gives: A Wall Against the Ice (fs03).
+name: Holder Inga
+greeting: The ice is in my barn. It does not melt by the stove.
+
+[person holder_arne]
+# WHO: the holder of Rimefield. Gives: Wards for the Herders (fs14).
+name: Holder Arne
+greeting: Rimefield is high enough. For now.
+
+[person carter_lif]
+# WHO: a carter of Stormroad. Gives: The Long Way Round (fs11).
+name: Carter Lif
+greeting: Snow on the pass, snow on the road, snow in my boots.
+
+[person huntress_sigrid]
+# WHO: a huntress at Wolfstair. Gives: Wolves on the Stair (fs02).
+name: Huntress Sigrid
+greeting: The wolves have come down early. Something above is pushing them.
+
+[person miner_olaf]
+# WHO: the crystal miner at Frostfall. Gives: Golems in the Cut (fs09).
+name: Miner Olaf
+greeting: Frost crystal grows in the dark. So do the things that eat it.
+
+[person beacon_keeper_aud]
+# WHO: the beacon keeper at Westwatch. Gives: Wood for the Beacon (fs10).
+name: Aud of Westwatch
+greeting: If the beacon goes out, the boats come in blind.
+
+[person netter_kari]
+# WHO: a fisher of Skaldhaven. Gives: Stew for the Moot (fs06).
+name: Kari the Netter
+greeting: The bay still gives fish. The bay is not the Crown's.
+
+[person warden_halvard]
+# WHO: the warden of Southgate. Gives: The Southern Passes (fs13).
+name: Warden Halvard
+greeting: Passes south, wolves north. I watch both.
 
 # ---------------- QUESTS GIVEN IN FROSTMERE ----------------
 
@@ -229,3 +360,252 @@ move shatter: Shatter
 [place course_frostmere]
 # WHAT: an Agility course (sea step 3).
 name: Rimegate Ice Course
+
+# ---------------- CHAPTER 6, FROSTMERE (polish1 F4): main steps fm1-fm7 (fm1 needs gm14) ----------------
+
+[quest fm1]
+# CHAPTER 6, main step 1 (OVER THE FORD). GIVEN BY: Corin (Fordwick). NEEDS FIRST: gm14. ADVISED: Magic 25. REWARD: 1500 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: Over the Ford
+hint: The Greenwald ford has brought you into Frostmere, and the ford itself is frozen.
+offer: Frostmere. I have no favours owed on this side of the ford, except one, high in the passes. Ask the ferrier what is happening here, then go up to the shore farms. People who are losing something will tell you more than people who are keeping it.
+step 1: Ask Signy the Ferrier what is happening
+says 1: The lake has not thawed in three summers, and this year it started coming ashore. A field at a time. Brekka has lost the most.
+step 2: Go to Brekka
+step 3: Speak to Holder Ragna
+says 3: You see that white? That was my barley. The ice came up over it in one night, and it was warm that night.
+done: The ice comes ashore and takes the fields, and nobody knows why. I do not know why either. That is new for me, and I am learning to say it.
+
+[quest fm2]
+# CHAPTER 6, main step 2 (THE ICE COMES ASHORE). GIVEN BY: Holder Ragna (Brekka). NEEDS FIRST: fm1. ADVISED: Magic 26. REWARD: 1600 Magic xp.
+title: The Ice Comes Ashore
+hint: Ice golems walk the lakeshore at night, and the Tallyman counts what the ice takes.
+offer: Golems walk out of the ice at night and stand in my fields like scarecrows. Break three of them. Then ask the Tallyman at Iceward what he is counting, because he counts my fields every morning and will not say why.
+step 1: Break ice golems on the Lakeshore
+step 2: Ask the Tallyman of Iceward what he counts
+says 2: The lake is the Crown's. Where the ice lies, the Crown's water lies. I count where it lies. The count goes up.
+step 3: Go to Hollin
+step 4: Speak to Reeve Torvald
+says 4: Brekka sent you? Then you know. The holds have asked for the moot early. The jarl will want to hear it from someone who is not a holder.
+done: The Crown's water, he said. So the lake takes the shore because the shore is now the lake. That is a Tallyman's answer.
+
+[quest fm3]
+# CHAPTER 6, main step 3 (THE JARL'S HALL). GIVEN BY: Reeve Torvald (Hollin). NEEDS FIRST: fm2. ADVISED: Magic 27. REWARD: 1600 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Jarl's Hall
+hint: Jarl Astrid holds her hall at Rimegate, north of the lake.
+offer: Go to Rimegate and tell the jarl what the ice is doing at the shore. She was elected to lead us. She was not elected to make us pay a lake, and she knows it.
+step 1: Go to Rimegate
+step 2: Speak to Jarl Astrid
+says 2: The holds on the shore want to pay the lake whatever it asks, to stop the ice. The high holds will not pay for the shore's fields. If I choose, I lose half the moot. Talk to the archivist: if there is anything in the records, she will find it.
+step 3: Speak to Archivist Solenne
+says 3: The lake's due has been paid every year since the first moot, the same every year. It has never been asked twice. It has never come ashore. The only people who go where the ice comes from are the pass folk.
+done: The jarl and the archive, both honest and both stuck. Go and find out where the ice comes from.
+
+[quest fm4]
+# CHAPTER 6, main step 4 (THE PASS FOLK). GIVEN BY: Archivist Solenne (Rimegate). NEEDS FIRST: fm3. ADVISED: Magic 28. REWARD: 1800 Magic xp.
+title: The Pass Folk
+hint: The pass folk live in the high passes, outside every hold, at Hakon's Hollow.
+offer: Hakon's people live in the passes and answer to no hold. The holds call them thieves; they call the holds lazy. If anyone has seen where the ice comes from, they have. Go up to the Hollow.
+step 1: Go to Hakon's Hollow
+step 2: Speak to Trapper Hakon
+says 2: You came with the ragged man's name in your mouth. Years ago he turned me back from a pass the morning before it fell. I owe him, so I owe you. Every night the cold comes down from the Colossus Steps, and the ice moves with it. Clear the wolves off the passes and Eyvind will show you.
+step 3: Clear frost wolves from the High Passes
+step 4: Speak to Eyvind the Scout
+says 4: Every night at the same hour. Something big walks down to the shore and walks back up. Where it walks, the ice follows.
+done: So it walks. A thing that walks can be stopped. That is more than the archive could tell us.
+
+[quest fm5]
+# CHAPTER 6, main step 5 (THE COLOSSUS STEPS). GIVEN BY: Trapper Hakon (Hakon's Hollow). NEEDS FIRST: fm4. ADVISED: Magic 30. REWARD: 2400 Magic xp, White Pigment (a new element slot). After this the ice leaves the shore farms.
+title: The Colossus Steps
+hint: Whatever walks down to the lake lives on the Colossus Steps, north of the Hollow.
+offer: The Rime Colossus. My grandfather named it; nobody has ever climbed close enough to see it twice. Break the golems guarding the passes, then go up the Steps. My people will carry you down, whatever happens.
+step 1: Break ice golems in the High Passes
+step 2: Climb to the Colossus Steps
+step 3: Defeat the Rime Colossus
+done: It fell. The cold has stopped coming down. Ragna will have her barley back by spring, if the lake lets her.
+
+[quest fm6]
+# CHAPTER 6, main step 6 (THE COUNT AT THE SHORE). GIVEN BY: Trapper Hakon (Hakon's Hollow). NEEDS FIRST: fm5. ADVISED: Magic 31. REWARD: 1800 Magic xp, 3 x Health Draught, 3 x Mana Tonic.
+title: The Count at the Shore
+hint: The ice has gone back, and the Tallyman at Iceward has counted it.
+offer: The ice went back in the night. The farms are white with frost and nothing worse. The Tallyman will have counted that too. Go and hear his count, then go to the Moot Stones: the jarl has called every hold.
+step 1: Go to Iceward
+step 2: Hear the Tallyman's count
+says 2: Short. The shore given back, the lake's due unpaid. The Seventh Tally has been sent for. She is at the Moot Stones already.
+step 3: Go to the Moot Stones
+step 4: Speak to Jarl Astrid
+says 4: The Seventh Tally is here and every hold has come. She will ask the moot for the lake's due in full, and for you. I cannot answer for the holds. They will answer for themselves.
+done: The pass folk will stand at the stones with you. We are not a hold, but we have feet.
+
+[quest fm7]
+# CHAPTER 6, main step 7 (THE MOOT SPLITS), the end of Frostmere's chapter. GIVEN BY: Jarl Astrid (the Moot Stones). NEEDS FIRST: fm6. ADVISED: Magic 32. REWARD: 2200 Magic xp, 4 x Health Draught, 4 x Mana Tonic.
+title: The Moot Splits
+hint: The holds of Frostmere meet at the Moot Stones to answer the Seventh Tally.
+offer: The moot is open. Hear the Tally, hear the holds. Then you will hear mine.
+step 1: Hear the Seventh Tally
+says 1: The lake's due, all of it, for three short years. And the outsider, who made four countries short. Pay, and the ice stays where it lies. Refuse, and the Crown Beyond will count it.
+step 2: Hear Holder Eirik
+says 2: The eastern holds pay. We have always paid and we are still here. I am sorry. I am not brave enough to be sorry for long.
+step 3: Hear Holder Ragna
+says 3: Brekka does not pay. The shore holds have nothing left to pay with, and we have learned that paying more only makes the next count bigger.
+step 4: Hear Jarl Astrid's answer
+says 4: Then the moot is split, and a jarl goes with the holds that stand. Rimegate does not pay. Those who stand, go to Skerholm: the ships are waiting.
+step 5: Go to Skerholm
+step 6: Speak to Corin
+says 6: Half a country behind us, and ships. I could not have told you a moot would split like that. North, then. Cinderreach.
+done: Half my holds stand with you. Take the ships and go north. Rimegate will keep its own fires lit.
+
+# ---------------- CHAPTER 6, FROSTMERE: side quests fs01-fs18 ----------------
+
+[quest fs01]
+# SIDE. GIVEN BY: Trapper Hakon (Hakon's Hollow). NEEDS FIRST: fm4. REWARD: the Frostpine Staff (staff ladder step 5, 2 element slots): carved by the pass folk.
+title: The Pass Folk's Carving
+hint: The pass folk carve staffs from frostpine, set with frost crystal.
+offer: We carve our own staffs up here, from frostpine that grew on bad ground, with a crystal set where the hand rests. Bring six frostpine logs and four frost crystals, and the carvers will make you one.
+step 1: Bring Hakon six frostpine logs
+step 2: Bring Hakon four frost crystals
+done: The carvers argued all night about the crystal. Take it. It will not crack in the cold.
+
+[quest fs02]
+# SIDE. GIVEN BY: Huntress Sigrid (Wolfstair). NEEDS FIRST: fm1. REWARD: 900 Magic xp, 500 Hunting xp.
+title: Wolves on the Stair
+hint: Frost wolves have come down onto the slopes round Wolfstair.
+offer: The packs came down early this year and they are hungry. Six of them, on the slopes, before they find the herds.
+step 1: Hunt frost wolves on Wolfstair Slopes
+done: Good. Something pushed them down. I would like to meet whatever it was. Briefly.
+
+[quest fs03]
+# SIDE. GIVEN BY: Holder Inga (Ness Hold). NEEDS FIRST: fm1. REWARD: 700 Magic xp, 400 Carpentry xp.
+title: A Wall Against the Ice
+hint: Ness Hold's barn is losing to the ice.
+offer: The ice comes under the barn door. Six frostpine planks and I can wall the shore side and save the hay.
+step 1: Bring Inga six frostpine planks
+done: The wall will not stop the ice. It will slow it. Slow is something.
+
+[quest fs04]
+# SIDE. GIVEN BY: Reeve Torvald (Hollin). NEEDS FIRST: fm2. REWARD: 700 Magic xp.
+title: Fields Under Ice
+hint: Hollin's reeve wants to see what the ice has taken from the other holds.
+offer: The moot will ask what the shore has lost. Walk to Ness Hold, Brekka and Rimefield and tell me what you saw. I will put it in front of the jarl.
+step 1: Walk to Ness Hold
+step 2: Walk to Brekka
+step 3: Walk to Rimefield
+done: Rimefield is high enough to be safe and still frightened. That is the moot's trouble in one hold.
+
+[quest fs05]
+# SIDE. GIVEN BY: Maja the Fisher (Hollin). NEEDS FIRST: fm1. REWARD: 600 Magic xp, 400 Fishing xp.
+title: Sea Fish for Lake Folk
+hint: Hollin cannot fish its own lake.
+offer: The lake is the Crown's and nobody nets it. The bay is not. Bring me five icefin from the sea and Hollin eats this week.
+step 1: Bring Maja five icefin
+done: Sea fish. My grandmother would be horrified. My grandmother is not hungry.
+
+[quest fs06]
+# SIDE. GIVEN BY: Kari the Netter (Skaldhaven). NEEDS FIRST: fm1. REWARD: 500 Magic xp, 500 Cooking xp.
+title: Stew for the Moot
+hint: Rimegate is full of holders waiting for the moot, and they are hungry.
+offer: Every hold is camped at Rimegate and Rimegate is running out of food. Cook four icefin stews and I will send them up with the carts.
+step 1: Cook four icefin stews
+step 2: Bring Kari four icefin stews
+done: The moot will argue better on full stomachs. Or worse. At least it will be warm.
+
+[quest fs07]
+# SIDE. GIVEN BY: Smith Bjorn (Rimegate). NEEDS FIRST: fm3. REWARD: 600 Magic xp, 600 Smithing xp.
+title: Cold Steel
+hint: Rimegate's smith wants crystal for blades that will not break in the cold.
+offer: Iron snaps out here. Set frost crystal in the edge and it holds. Three crystals and I will arm the jarl's guard properly for once.
+step 1: Bring Bjorn three frost crystals
+done: Crystal in the edge. Do not lick it.
+
+[quest fs08]
+# SIDE. GIVEN BY: Innkeep Hilde (Rimegate). NEEDS FIRST: fm3. REWARD: 600 Magic xp, 400 Farming xp.
+title: Warming Tea
+hint: The inn at Rimegate is out of frostbloom for tea.
+offer: Frostbloom tea keeps the holders from freezing on my floor. I am out. Six blooms, please, before someone loses a toe.
+step 1: Bring Hilde six frostbloom
+done: Tea for the whole hall. They will still argue, but now they will argue warm.
+
+[quest fs09]
+# SIDE. GIVEN BY: Miner Olaf (Frostfall). NEEDS FIRST: fm1. REWARD: 1000 Magic xp, 400 Mining xp.
+title: Golems in the Cut
+hint: Ice golems have walked into the crystal diggings at Frostfall.
+offer: Four golems in my cut, and they will not leave. Break them and we can dig again.
+step 1: Break ice golems
+done: The cut is ours again. Take a crystal for your trouble. Do not tell the jarl.
+
+[quest fs10]
+# SIDE. GIVEN BY: Aud of Westwatch (Westwatch). NEEDS FIRST: fm2. REWARD: 600 Magic xp, 500 Woodcutting xp.
+title: Wood for the Beacon
+hint: The beacon at Westwatch is running low on wood.
+offer: The beacon burns frostpine, slow and steady, and I have three nights of it left. Eight logs and the boats will see the coast all month.
+step 1: Bring Aud eight frostpine logs
+done: Eight logs. A month of light. You have done more for the boats than the moot ever will.
+
+[quest fs11]
+# SIDE. GIVEN BY: Carter Lif (Stormroad). NEEDS FIRST: fm1. REWARD: 700 Magic xp.
+title: The Long Way Round
+hint: A carter of Stormroad wants to know if the eastern road is open.
+offer: The pass is snowed in and I have a load for Skerholm. Walk the long way, by Wolfstair and down to the harbour, and tell me if a cart can do it.
+step 1: Walk to Wolfstair
+step 2: Walk to Skerholm
+done: A cart can do it if the carter does not mind praying. I do not mind.
+
+[quest fs12]
+# SIDE. GIVEN BY: Shipwright Gunn (Skerholm). NEEDS FIRST: fm6. REWARD: 900 Magic xp, 700 Carpentry xp.
+title: Hulls for the North
+hint: Skerholm's shipwright needs planks for the ships that will sail north.
+offer: Half the moot will want ships, and I have hulls without decks. Ten frostpine planks and they will float with people on them.
+step 1: Bring Gunn ten frostpine planks
+done: Decks on. Whoever sails in these, they will not get their feet wet. Much.
+
+[quest fs13]
+# SIDE. GIVEN BY: Warden Halvard (Southgate). NEEDS FIRST: fm1. REWARD: 800 Magic xp.
+title: The Southern Passes
+hint: Frost wolves prowl the southern passes.
+offer: Travellers from Greenwald come up the passes, and the wolves wait for them. Five wolves and the road is safe for a week.
+step 1: Hunt frost wolves
+done: A week of safe road. In Frostmere that is a long time.
+
+[quest fs14]
+# SIDE. GIVEN BY: Holder Arne (Rimefield). NEEDS FIRST: fm2. REWARD: 600 Magic xp, 500 Alchemy xp.
+title: Wards for the Herders
+hint: Rimefield's herders stay out in the cold all night.
+offer: My herders sleep with the herds, and the nights are worse every week. Brew three frost wards and bring them. Nobody else up here can.
+step 1: Brew three frost wards
+step 2: Bring Arne three frost wards
+done: Three herders who will wake up in the morning. That is the whole of what I wanted.
+
+[quest fs15]
+# SIDE. GIVEN BY: Herdsman Ulf (Brekka). NEEDS FIRST: fm2. REWARD: 800 Magic xp.
+title: Golems in the Byre
+hint: Ice golems keep walking up from the lakeshore to Brekka.
+offer: Two of those golems keep walking up to the byre. Break them on the shore and come back so I know you are alive.
+step 1: Break ice golems on the Lakeshore
+step 2: Come back to Brekka
+done: Alive. Good. The cows say thank you, in their way.
+
+[quest fs16]
+# SIDE. GIVEN BY: Eyvind the Scout (Hakon's Hollow). NEEDS FIRST: fm4. REWARD: 800 Magic xp.
+title: Looking at the Steps
+hint: Eyvind wants a second pair of eyes on the Colossus Steps.
+offer: Go up to the Steps, look, and come back. Do not fight anything. That is the hardest part of scouting.
+step 1: Walk to the Colossus Steps
+step 2: Come back to Hakon's Hollow
+done: You came back. Most people who look at the Steps do not come back with anything useful. Did you?
+
+[quest fs17]
+# SIDE. GIVEN BY: Archivist Solenne (Rimegate). NEEDS FIRST: fm3. REWARD: 800 Magic xp.
+title: Old Markers
+hint: The archive's old maps mark the lake's shore with stones.
+offer: The first archivists marked the shore with stones. If the stones are still there, we will know how far the ice has come. Walk the Moot Stones, Iceward and the lake itself.
+step 1: Walk to the Moot Stones
+step 2: Walk to Iceward
+step 3: Walk out onto the Unthawed Lake
+done: The marker by Iceward is under the ice now. The archive will say so, in ink, for whoever reads it next.
+
+[quest fs18]
+# SIDE. GIVEN BY: Signy the Ferrier (Fordwick). NEEDS FIRST: fm1. REWARD: 600 Magic xp, 400 Magic skill xp.
+title: Thaw the Ford
+hint: The ford at Fordwick has frozen solid.
+offer: My ford froze in the summer. You carry fire in your hands, I hear. Cast it three times on the ice and I can float the ferry again.
+step 1: Cast fire three times
+done: Water again. Not much. Enough for the ferry, and enough for me to believe it can happen.
