@@ -2965,6 +2965,14 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				_lines.append("UNSTUCK buried %s m at y %.2f: now y %.2f, on floor %s, freed %d (%s)" % [words[2], y0, (player as Node3D).global_position.y, str((player as CharacterBody3D).is_on_floor()), int(player.get("unstuck").get("freed")), String(player.get("unstuck").get("last_reason"))])
 			else:
 				_lines.append("UNSTUCK %s: freed %d (%s), y %.2f" % [" ".join(words.slice(1)), int(player.get("unstuck").get("freed")), String(player.get("unstuck").get("last_reason")), (player as Node3D).global_position.y])
+		"drawsplit":  # "!drawsplit <note>": (low-end pass) mesh surfaces shown under each child of the fantasy world (an upper bound of its draw calls: nothing culled)
+			var fws: Node = session.get("_fantasy")
+			var parts := PackedStringArray()
+			for kid: Node in fws.get_children():
+				var n_s := _surfaces(kid)
+				if n_s > 0:
+					parts.append("%s %d" % [(kid.get_script() as Script).resource_path.get_file().get_basename() if kid.get_script() != null else String(kid.name), n_s])
+			_lines.append("DRAWSPLIT %s: %s" % [" ".join(words.slice(1)), ", ".join(parts)])
 		"fdone":  # "!fdone": (polish1 play-through) the party's finished quests, how many and the last few, and the country here
 			var fwd: Node = session.get("_fantasy")
 			var done_d: Array = fwd.get("quests").get("done")
@@ -5582,3 +5590,16 @@ func _touching(body: Node3D) -> String:
 		found.append("%s (%s) at %.1f %.1f" % [c.name, str(c.get_parent().name) if c.get_parent() != null else "", at.x - 500.0, at.z])
 	return ", ".join(found) if not found.is_empty() else "nothing"
 
+
+# (low-end pass) Mesh surfaces drawn under a node that are visible in the tree (MultiMesh = one per surface).
+func _surfaces(node: Node) -> int:
+	if node is Node3D and not (node as Node3D).visible:
+		return 0
+	var n := 0
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+		n += (node as MeshInstance3D).mesh.get_surface_count()
+	elif node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null and (node as MultiMeshInstance3D).multimesh.mesh != null and (node as MultiMeshInstance3D).multimesh.visible_instance_count != 0:
+		n += (node as MultiMeshInstance3D).multimesh.mesh.get_surface_count()
+	for kid: Node in node.get_children():
+		n += _surfaces(kid)
+	return n
