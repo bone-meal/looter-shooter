@@ -1,8 +1,1 @@
-Polish1 looks: molten lava, churning storm walls, a canvas ground for the Hollow Crown
-
-- game/lava_look.gd: one unshaded noise shader (no textures) for Cinderreach's lava lakes and road pools: dark crust plates drifting over molten rock with glowing seams
-- game/storm_look.gd: see-through churning cloud for the storm walls, thinning at both ends, lightning flash by shader parameter
-- g_canvas surface (hessian weave, tile 2.5) for the unpainted Hollow Crown; warmer, darker linen ground; thinner, warmer fog
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
+Release v1.19
