@@ -265,7 +265,7 @@ func _country(id: String) -> void:
 # The most one hit can do with the best staff and level the party's chapter allows, a strong potion and a soaked
 # target: anything above that is not something this game can produce.
 func _hit_cap() -> float:
-	var chapter := clampi(int(world.quests.chapter()), 1, 8)
+	var chapter := clampi(int(world.quests.chapter()), 1, int(world.quests.last_chapter()))
 	var best := 1.0
 	var staffs: Array = []
 	for item: String in world.bag.all_ids():

@@ -232,7 +232,16 @@ func rumours(limit: int) -> Array[String]:
 	return out.slice(0, limit)
 
 
-# The main-line chapter the party is in (1-8; 9 = finished).
+# The last main-line chapter in the data (8 in the old world; one per country step in the countries, the Greenwald
+# return included).
+func last_chapter() -> int:
+	var last := 1
+	for id in _order:
+		last = maxi(last, int(_quests[id]["chapter"]))
+	return last
+
+
+# The main-line chapter the party is in (1 to last_chapter(); last_chapter() + 1 = finished).
 func chapter() -> int:
 	var at := 1
 	for id in _order:

@@ -89,6 +89,18 @@ name: Cloudcell
 # WHAT: a ring of standing stones on the high moor.
 name: The Standing Stones
 
+[area high_moor]
+# WHAT: the high moor round High Cairn and the Standing Stones.
+name: The High Moor
+
+[area the_passes]
+# WHAT: the high ground under the north pass.
+name: The Passes
+
+[area south_peaks]
+# WHAT: the south peaks round the Aerie.
+name: The South Peaks
+
 [lake sky_mirror]
 # WHAT: a lake (fresh water: its own fish).
 name: The Sky Mirror

@@ -34,6 +34,8 @@ var _center := Vector2i(9999, 9999)
 var _far_mat: ShaderMaterial = FantasyGround.far_material()  # one colour sum and one light with the near ground
 var _far_tints: Array[Color] = []  # per region: FantasyGround.far_tint of its surface (read by the far mesh's worker)
 var _rock_tint := Color.WHITE
+var _gen := 0  # (polish1 F3) raised by repaint(): chunks and far meshes worked out before it are thrown away
+var _far: MeshInstance3D = null
 
 
 func setup(land: FantasyTerrain) -> void:
@@ -175,7 +177,7 @@ func follow(local: Vector3) -> void:
 	wanted.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return (a - at).length_squared() < (b - at).length_squared())
 	for key in wanted:
 		_chunks[key] = null
-		WorkerThreadPool.add_task(_work.bind(key), true)  # high priority: every pool thread may take them (low priority gets very few)
+		WorkerThreadPool.add_task(_work.bind(key, _gen), true)  # high priority: every pool thread may take them (low priority gets very few)
 	_cut_far()
 
 
@@ -231,7 +233,7 @@ func _apply(limit: int) -> void:
 		if job == null:
 			return
 		var key: Vector2i = job[0]
-		if not _chunks.has(key) or _chunks[key] != null:
+		if int(job[6]) != _gen or not _chunks.has(key) or _chunks[key] != null:
 			continue  # dropped again while it was being worked out
 		var holder := Node3D.new()
 		holder.position = Vector3(float(key.x) * _chunk, 0.0, float(key.y) * _chunk)
@@ -257,7 +259,7 @@ func _apply(limit: int) -> void:
 
 
 # Runs on a worker thread: heights, normals and colours of one chunk.
-func _work(key: Vector2i) -> void:
+func _work(key: Vector2i, gen: int) -> void:
 	# the two regions that matter most here, and the trodden ground of the nearest place
 	var mid_x := (float(key.x) + 0.5) * _chunk
 	var mid_z := (float(key.y) + 0.5) * _chunk
@@ -280,7 +282,7 @@ func _work(key: Vector2i) -> void:
 			if Vector2(mid_x - float(part[0]), mid_z - float(part[1])).length() < float(part[2]) + _chunk:
 				yard = String(p.get("yard", "g_dirt"))
 	var job := [key, _arrays(float(key.x) * _chunk, float(key.y) * _chunk, _chunk / float(CELLS), CELLS, 0.0, true, first, second), null,
-		String(terrain.regions[first].get("surface", "g_grass")), String(terrain.regions[second].get("surface", "g_grass")), yard]
+		String(terrain.regions[first].get("surface", "g_grass")), String(terrain.regions[second].get("surface", "g_grass")), yard, gen]
 	var verts: PackedVector3Array = job[1][Mesh.ARRAY_VERTEX]
 	var index: PackedInt32Array = job[1][Mesh.ARRAY_INDEX]
 	var faces := PackedVector3Array()
@@ -363,17 +365,41 @@ func _add_far_mesh() -> void:
 	for region: Dictionary in terrain.regions:
 		_far_tints.append(FantasyGround.far_tint(String(region.get("surface", "g_grass"))))
 	_rock_tint = FantasyGround.far_tint(FantasyGround.ROCK)
-	WorkerThreadPool.add_task(_far_work, true)
+	WorkerThreadPool.add_task(_far_work.bind(_gen), true)
 
 
-func _far_work() -> void:
+# (polish1 F3) The land's looks changed (the Hollow Crown repaints when its king falls): every chunk and the whole-land
+# mesh are worked out afresh from the terrain's regions as they are now; the ground right round `local` at once.
+func repaint(local: Vector3) -> void:
+	_gen += 1
+	for key: Vector2i in _chunks.keys():
+		if _chunks[key] != null:
+			(_chunks[key] as Node3D).queue_free()
+			chunk_unloaded.emit(key)
+	_chunks.clear()
+	_grids.clear()
+	_lock.lock()
+	_ready_list.clear()
+	_lock.unlock()
+	_center = Vector2i(9999, 9999)
+	if _far != null:
+		_far.queue_free()
+		_far = null
+	_far_tints.clear()
+	_add_far_mesh()
+	load_now(local)
+
+
+func _far_work(gen: int) -> void:
 	var cells := FAR_CELLS
 	if terrain.country_shape != null:  # (polish1 F1a) a country's mountains are seen from afar: a finer whole-land mesh (~16 m squares)
 		cells = clampi(int(terrain.size / COUNTRY_FAR_M), FAR_CELLS, 288)
-	_show_far.call_deferred(_arrays(-terrain.size / 2.0, -terrain.size / 2.0, terrain.size / float(cells), cells, FAR_DROP, false))
+	_show_far.call_deferred(_arrays(-terrain.size / 2.0, -terrain.size / 2.0, terrain.size / float(cells), cells, FAR_DROP, false), gen)
 
 
-func _show_far(arrays: Array) -> void:
+func _show_far(arrays: Array, gen: int) -> void:
+	if gen != _gen:
+		return
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	mesh.surface_set_material(0, _far_mat)
@@ -381,3 +407,4 @@ func _show_far(arrays: Array) -> void:
 	far.mesh = mesh
 	far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(far)
+	_far = far

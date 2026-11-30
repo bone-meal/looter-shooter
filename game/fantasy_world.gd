@@ -143,6 +143,7 @@ var _in_safe := false  # inside a town / village / farm border (core/safe_places
 var _mood := {}  # the sky, fog and light the current spot asks for (looked up twice a second, eased every frame)
 var _busy := false  # true while rewards are being handed out (stops quest checks from nesting)
 var _claimed := {}  # not the host: "quest:step" already reported as passed
+var _repainted := false  # (polish1 F3) this country's repaint look is laid on (see _check_repaint)
 
 
 func setup(player: Node3D, director: Node3D, style: Node, hud_layer: CanvasLayer, numbers: Node, settings: RefCounted, country_id: String = "amberfield") -> void:
@@ -1234,9 +1235,23 @@ func refresh_marks() -> void:  # (polish1 item 101) grey "?" in progress, gold "
 	places.set_gone(gone)
 	places.set_marks(over_heads)
 	places.show_story_props(func(id: String) -> bool: return quests.is_done(id))
+	_check_repaint()
 
 
-# --- travel and commands ---
+# (polish1 F3) The Hollow Crown's colours come back when its king falls: once the country's "repaint" quest is done,
+# its own look takes the repainted keys and the land is drawn afresh round the player (every machine does this from
+# the party's shared quest log).
+func _check_repaint() -> void:
+	var paint: Dictionary = data["world"].get("repaint", {})
+	if _repainted or paint.is_empty() or not quests.is_done(String(paint["after"])):
+		return
+	_repainted = true
+	for region: Dictionary in terrain.regions:
+		if String(region["id"]) == country:
+			region.merge(paint["look"], true)
+	layout.forget_nature()
+	land.repaint(player_local())
+	scatter.refresh()
 
 # Moves the player to a named place or region. Returns what to say, or "" when the name is unknown.
 func travel(target: String) -> String:

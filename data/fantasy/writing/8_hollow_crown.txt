@@ -29,6 +29,39 @@ name: The Pale Throne
 # WHAT: a ruined village.
 name: The Unpainted Village
 
+[place smiths_camp]
+# WHAT: the Cinderreach smiths' camp before the Pale Gate.
+name: The Smiths' Camp
+[place holders_camp]
+# WHAT: the camp of the holders and riders before the Pale Gate.
+name: The Holders' Camp
+[place frost_landing]
+# WHAT: the landing on the shore toward Frostmere.
+name: Frost Landing
+[place westrim]
+# WHAT: the camp under the west rim, on the road to Stormcrown.
+name: Westrim
+[place eastrim]
+# WHAT: the camp under the east rim, on the road to Cinderreach.
+name: Eastrim
+[place the_faded]
+# WHAT: the ruins of a town that lost its colours first.
+name: The Faded Town
+[place ivory_court]
+# WHAT: the ruined court beside the Pale Throne.
+name: The Ivory Court
+[area pale_court]
+# WHAT: the ground round the Pale Throne.
+name: The Pale Court
+
+[area crater_floor]
+# WHAT: the floor of the great crater.
+name: The Crater Floor
+
+[area the_rim]
+# WHAT: the west and north rim.
+name: The Rim
+
 [lake pale_basin]
 # WHAT: a pond (fresh water: its own fish).
 name: The Pale Basin

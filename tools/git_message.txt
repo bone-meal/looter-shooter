@@ -1,10 +1,11 @@
-Polish1 F4: Stormcrown people, 7 main and 18 side quests, storm walls
+Polish1 F3: Hollow Crown land - 4.5 km, canvas look that repaints, 10 places; chapter count from data
 
-- 23 people, quests tm1-tm7 (chapter 8, after cm7) and ts01-ts18, words in 7_stormcrown.txt
-- the Stormcall Staff made by the turned-out goatherds at the Shieling (ts01)
-- story props may be storm walls: a see-through drum of dark cloud with flashing puffs and a solid core; one on each glacier until tm7
-- a hidden story prop leaves the physics world too
-- the passes area moved onto Stormcrown's own land
+- plates.json: hollow_crown wears its own look everywhere, warm_m 1300 (snowline 156 m); export SIZE_KM 4.5
+- places/hollow_crown.json: 10 places (Pale Throne, Pale Gate, two army camps, the Unpainted Village, ruins, rim camps), 16 roads, the Last Painter, 3 areas
+- repaint: once the country's after quest is done its own look takes new keys and the land, trees and clutter are drawn afresh (fantasy_land repaint, layout forget_nature, fantasy_world _check_repaint)
+- canvas look warmed toward raw linen
+- quest log reads the last chapter from the data (Stormcrown is chapter 8, the Hollow Crown can be 9)
+- area names for Stormcrown and the Hollow Crown
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

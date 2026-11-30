@@ -402,6 +402,12 @@ func _free_ground(x: float, z: float) -> bool:
 
 
 # The trees of one piece of land: [model, x, z, grow, turn].
+# (polish1 F3) The land's looks changed (the Hollow Crown repaints): trees and clutter are chosen afresh per chunk.
+func forget_nature() -> void:
+	_trees.clear()
+	_clutter.clear()
+
+
 func trees(key: Vector2i) -> Array:
 	if _trees.has(key):
 		return _trees[key]

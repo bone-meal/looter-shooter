@@ -38,7 +38,7 @@ static func draw(p: Variant, body: Rect2, side: Rect2, talking: bool) -> void:
 		if not any and bool(p.shows(body, top, 30.0)):
 			Style.text(p, Vector2(body.position.x + 4.0, top + 20.0), "Nothing more to ask of you for now.", 14, Style.FADED)
 	else:
-		top = p.heading(body, top, "scroll", "Chapter %d of 8" % mini(int(quests.chapter()), 8))
+		top = p.heading(body, top, "scroll", "Chapter %d of %d" % [mini(int(quests.chapter()), int(quests.last_chapter())), int(quests.last_chapter())])
 		for id: String in quests.active:
 			top = _row(p, body, top, id, "")
 		if (quests.done as Array).is_empty() and (quests.active as Dictionary).is_empty() and bool(p.shows(body, top, 60.0)):
