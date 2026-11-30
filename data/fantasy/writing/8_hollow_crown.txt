@@ -78,10 +78,91 @@ says: He is not cruel. He is only finished.
 says: Do you remember what red was for?
 
 [person last_painter]
-# WHO: quest giver at The Pale Gate. Gives: Seven Colours (m32), Knights of Nothing (m33), The Pallid King (m34).
+# WHO: the Last Painter at the Pale Gate, who once painted this land. Gives: The Last Colours (hm6), Brush and Mask (hs01).
 name: The Last Painter
-# The Last Painter says this when a player walks up and talks:
-greeting: I mixed every colour this land has. He took them back to white. Bring me seven and I will open the gate.
+greeting: I mixed every colour this land has. He took them back to white. You have carried some of them home.
+
+# ---------------- CHAPTER 9 PEOPLE (polish1 F4, diary/DESIGN_HOLLOW_CROWN.md) ----------------
+
+[person corin_gate]
+# WHO: Corin at the Pale Gate, the first time he walks into the Hollow Crown with anyone (until hm1).
+name: Corin
+greeting: White to the horizon. I have stood at the edge of this a great many times. I have never had an army at my back.
+
+[person brann_camp]
+# WHO: Forgemaster Brann, at the head of the Cinderreach smiths in their camp before the Gate. Gives: Skysteel for the Line (hs02).
+name: Forgemaster Brann
+greeting: The guild came to strike. This is the strangest strike we ever held.
+
+[person captain_rhosyn]
+# WHO: Captain Rhosyn, who leads the holders, riders and goatherds in their camp before the Gate. Gives: The Gate Field (hm2), Hold the Line (hs03).
+name: Captain Rhosyn
+greeting: Riders from Greenwald, holders from Frostmere, goatherds from Stormcrown. Nobody here agrees on anything, except the Gate.
+
+[person elder_wynn]
+# WHO: the elder of the Unpainted Village, faded almost to nothing. Gives: Fish from the Tarn (hs06).
+name: Elder Wynn
+greeting: We were green once. I think. The colour went first, then the names.
+
+[person corin_unpainted]
+# WHO: Corin in the Unpainted Village (hm2 to hm4).
+name: Corin
+greeting: They are not dead, only unfinished. Every land would look like this in the end, if he had his way.
+
+[person corin_court]
+# WHO: Corin at the Ivory Court beside the throne (hm3 to hm7).
+name: Corin
+greeting: He is close. I can feel how quiet it is. Quiet like the moment before a page turns.
+
+[person knight_oren]
+# WHO: a pale knight of the court who has stopped fighting. Gives: The Court Knights (hs09).
+name: Oren, Once a Knight
+greeting: I served the throne so long I forgot what I looked like. Then I saw your coat. It was blue.
+
+[person corin_throne]
+# WHO: Corin at the Pale Throne (from hm6), where he stays when the King falls. Gives: The Colours Back (hs14).
+name: Corin
+greeting: Look at the grass. Just look at it.
+
+[person smith_tova]
+# WHO: a smith in the smiths' camp. Gives: Fire for the Camp (hs04).
+name: Smith Tova
+greeting: You cannot forge in white. The coals look wrong. Everything looks wrong.
+
+[person rider_cass]
+# WHO: a rider of the Queen's riders in the holders' camp. Gives: Pale Hides (hs05).
+name: Rider Cass
+greeting: The horses will not graze here. The grass tastes of nothing, they say. Well. They look like they say it.
+
+[person faded_lisbet]
+# WHO: a faded woman of the Unpainted Village. Gives: Supper for the Faded (hs07).
+name: Lisbet
+greeting: I cook, and it tastes of nothing. I keep cooking. My hands remember.
+
+[person scavenger_ord]
+# WHO: a scavenger in the ruins of the Faded Town. Gives: Shades in the Ruins (hs08).
+name: Ord the Scavenger
+greeting: There was a town here. I find a spoon, a door, a shoe. All white.
+
+[person ferryman_haak]
+# WHO: the ferryman at Frost Landing. Gives: The Rim Road (hs10).
+name: Ferryman Haak
+greeting: I bring folk in from Frostmere. Nobody has ever asked me to take them back.
+
+[person warden_jory]
+# WHO: the warden at Westrim. Gives: Shades on the Rim (hs11).
+name: Warden Jory
+greeting: The Stormcrown road runs down the rim here. The shades run up it.
+
+[person warden_mael]
+# WHO: the warden at Eastrim. Gives: Crystals for the Lamps (hs12).
+name: Warden Mael
+greeting: The Cinderreach road. Smiths came down it singing. They stopped singing at the rim.
+
+[person sentry_brisk]
+# WHO: a sentry at the Pale Gate. Gives: Signal Fires (hs13).
+name: Sentry Brisk
+greeting: If the court comes for the Gate, we light the fires. If we can find anything that burns.
 
 # ---------------- QUESTS GIVEN IN THE HOLLOW CROWN ----------------
 
@@ -152,3 +233,219 @@ move erase: Erase
 move court: Summon the Court
 # One of its own attacks (a rain); the name flashes on screen as a warning:
 move white_out: White-Out
+
+# ---------------- CHAPTER 9, THE HOLLOW CROWN (polish1 F4): main steps hm1-hm7 (hm1 needs tm7) ----------------
+
+[quest hm1]
+# CHAPTER 9, main step 1 (THE PALE GATE). GIVEN BY: Corin (the Pale Gate). NEEDS FIRST: tm7. ADVISED: Magic 45. REWARD: 4800 Magic xp, the long spell Prism Lance, 4 x Health Draught, 4 x Mana Tonic.
+title: The Pale Gate
+hint: The pass from Stormcrown comes down to the Pale Gate, where the armies are making camp.
+offer: The armies are setting their camps before the Gate. Speak to the woman at the Gate first; she has been waiting here longer than any of us. Then walk the camps. They should see who they followed in.
+step 1: Speak to the Last Painter
+says 1: You carried my colours home, one country at a time. Here: put them together and you get what he cannot bear. Prism Lance. Water, Fire, Earth, Air, Water, Fire, Earth, Air.
+step 2: Go to the Smiths' Camp
+step 3: Speak to Forgemaster Brann
+says 3: The guild is camped and armed. We will hold the Gate as long as you need it held. Longer, if the coals stay lit.
+step 4: Go to the Holders' Camp
+step 5: Speak to Captain Rhosyn
+says 5: Every camp on this side of the Gate came because of you. That makes you our commander, whether you like it or not.
+done: They are all here. Every one of them. I keep counting and the number does not change.
+
+[quest hm2]
+# CHAPTER 9, main step 2 (THE GATE FIELD). GIVEN BY: Captain Rhosyn (the Holders' Camp). NEEDS FIRST: hm1. ADVISED: Magic 46. REWARD: 5000 Magic xp.
+title: The Gate Field
+hint: Pale knights of the court test the field before the Gate.
+offer: The court's knights are probing the field. Break six of them so the camps know they can be broken, then go back to the Painter. She will know what comes next.
+step 1: Break pale knights on the Gate Field
+step 2: Go back to the Pale Gate
+step 3: Speak to the Last Painter
+says 3: The camps cheered. I have not heard cheering in a hundred years. Go into the crater now. Start with the village; they were the first he faded.
+done: The field is held. The court knows we are here. So does he.
+
+[quest hm3]
+# CHAPTER 9, main step 3 (THE UNPAINTED VILLAGE). GIVEN BY: the Last Painter (the Pale Gate). NEEDS FIRST: hm2. ADVISED: Magic 47. REWARD: 5200 Magic xp, 4 x Health Draught, 4 x Mana Tonic.
+title: The Unpainted Village
+hint: The Unpainted Village lies on the crater floor, faded almost to nothing.
+offer: The village was the first thing I ever painted here and the first thing he took. Go to it. Speak to Wynn. Clear the shades off the floor, and your friend will be waiting.
+step 1: Go to the Unpainted Village
+step 2: Speak to Elder Wynn
+says 2: A tally came here once, the old ones said. We paid in colour. Then there was no colour left to pay, so he took the rest.
+step 3: Unmake hollow shades on the Crater Floor
+step 4: Speak to Corin
+says 4: Every land paid him in something. Grain, timber, pearls, blades, bells. This land paid in itself. This is what the tally is for, in the end.
+done: Wynn smiled. I think it was a smile. It is hard to tell, in white.
+
+[quest hm4]
+# CHAPTER 9, main step 4 (THE FADED TOWN). GIVEN BY: Corin (the Unpainted Village). NEEDS FIRST: hm3. ADVISED: Magic 48. REWARD: 5400 Magic xp.
+title: The Faded Town
+hint: The ruins of the Faded Town lie between the village and the throne.
+offer: Through the Faded Town, then the Ivory Court beside the throne. The court's knights walk the floor between. I will go ahead and meet you at the Court.
+step 1: Go to the Faded Town
+step 2: Break pale knights on the Crater Floor
+step 3: Go to the Ivory Court
+step 4: Speak to Corin
+says 4: The throne is there, past the Court. I have seen it many times, and never been afraid of it until now. Now I have something to lose.
+done: The Court is quiet. Too quiet. He is listening.
+
+[quest hm5]
+# CHAPTER 9, main step 5 (THE IVORY COURT). GIVEN BY: Corin (the Ivory Court). NEEDS FIRST: hm4. ADVISED: Magic 48. REWARD: 5600 Magic xp, 4 x Health Draught, 4 x Mana Tonic.
+title: The Ivory Court
+hint: Hollow shades guard the Pale Court round the throne.
+offer: Clear the shades from the Pale Court. There is a knight in the ruins who has stopped fighting; hear him. Then go back to the Painter. She has one last thing for you.
+step 1: Unmake hollow shades on the Pale Court
+step 2: Speak to Oren, Once a Knight
+says 2: The King does not hate you. He does not hate anything. He finishes things. Every land, every tally, every colour. He thinks a finished world is a kindness.
+step 3: Go back to the Pale Gate
+step 4: Speak to the Last Painter
+says 4: Oren was a page boy of mine, once. In blue. Come here. Show me every colour you carried.
+done: The court is broken. Only the throne is left.
+
+[quest hm6]
+# CHAPTER 9, main step 6 (THE LAST COLOURS). GIVEN BY: the Last Painter (the Pale Gate). NEEDS FIRST: hm5. ADVISED: Magic 49. REWARD: 5800 Magic xp, the long spell Genesis Rain.
+title: The Last Colours
+hint: The Last Painter wants to see all seven colours together before the throne.
+offer: Show me the seven colours, all at once. Amber, verdant, azure, ochre, white, crimson, storm. Then go to your friend at the Court. You will need to stay standing in there.
+step 1: Carry the Amber Pigment
+step 2: ... the Verdant Pigment
+step 3: ... the Azure Pigment
+step 4: ... the Ochre Pigment
+step 5: ... the White Pigment
+step 6: ... the Crimson Pigment
+step 7: ... the Storm Pigment
+step 8: Go to the Ivory Court
+step 9: Speak to Corin
+says 9: Ready. Whatever happens on that throne, I am glad I walked this with you.
+done: All seven, together. That is Genesis Rain: Water, Earth, Air, Water, Earth, Air, Water, Earth. Rain that makes things grow. Use it when you fall.
+
+[quest hm7]
+# CHAPTER 9, main step 7 (THE PALLID KING), the end of the story. GIVEN BY: Corin (the Ivory Court). NEEDS FIRST: hm6. ADVISED: Magic 50. REWARD: 20000 Magic xp, the long spell Eclipse, guns work in this world, the Prism Staff (the end-game staff). After this the Hollow Crown repaints.
+title: The Pallid King
+hint: The Pallid King waits on the Pale Throne at the heart of the crater.
+offer: He has always ruled. Every tally in every country was his. Go up to the throne. I will be right behind you this time.
+step 1: Defeat the Pallid King on the Pale Throne
+step 2: Speak to Corin
+says 2: He is gone. The world did not end. It did not end. Take this: my staff. I carried it a long way, longer than you would believe. I will not need it again.
+done: Look. The Crown has a sky again, and grass, and colour. I am staying. For the first time, I get to see what comes next.
+
+# ---------------- CHAPTER 9, THE HOLLOW CROWN: side quests hs01-hs14 ----------------
+
+[quest hs01]
+# SIDE. GIVEN BY: the Last Painter (the Pale Gate). NEEDS FIRST: hm1. REWARD: 2000 Magic xp, 1000 Archaeology xp.
+title: Brush and Mask
+hint: Old painters' things lie buried in the crater.
+offer: My old brush and my mask are buried somewhere on the crater floor, white as everything else. Dig them up and bring them to me.
+step 1: Bring the Painter a pale mask
+step 2: Bring the Painter a colourless brush
+done: My brush. It has forgotten its colours too. So had I, until you came.
+
+[quest hs02]
+# SIDE. GIVEN BY: Forgemaster Brann (the Smiths' Camp). NEEDS FIRST: hm1. REWARD: 1800 Magic xp, 900 Smithing xp.
+title: Skysteel for the Line
+hint: The smiths need skysteel to arm the Gate.
+offer: Six skysteel bars and my smiths can put a proper edge on the line.
+step 1: Bring Brann six skysteel bars
+done: Skysteel edges. The court will notice.
+
+[quest hs03]
+# SIDE. GIVEN BY: Captain Rhosyn (the Holders' Camp). NEEDS FIRST: hm2. REWARD: 2400 Magic xp.
+title: Hold the Line
+hint: Pale knights keep coming at the Gate field.
+offer: They keep coming. Six more, so the camps can sleep.
+step 1: Break pale knights on the Gate Field
+done: The camps sleep. Well, the goatherds sleep. The riders never do.
+
+[quest hs04]
+# SIDE. GIVEN BY: Smith Tova (the Smiths' Camp). NEEDS FIRST: hm1. REWARD: 1500 Magic xp, 800 Woodcutting xp.
+title: Fire for the Camp
+hint: Nothing in the crater burns properly.
+offer: Bring eight emberwood logs from home, or anywhere that still has colour. These white trees will not burn.
+step 1: Bring Tova eight emberwood logs
+done: Real fire. Orange. Everybody came to stare at it.
+
+[quest hs05]
+# SIDE. GIVEN BY: Rider Cass (the Holders' Camp). NEEDS FIRST: hm1. REWARD: 1800 Magic xp, 900 Hunting xp.
+title: Pale Hides
+hint: The riders need hides for the horses' blankets.
+offer: Four pale hides from the stags on the floor. The horses are cold in this white.
+step 1: Bring Cass four pale hides
+done: White blankets on brown horses. They look like snow on a hill. It is the nicest thing here.
+
+[quest hs06]
+# SIDE. GIVEN BY: Elder Wynn (the Unpainted Village). NEEDS FIRST: hm3. REWARD: 1600 Magic xp, 900 Fishing xp.
+title: Fish from the Tarn
+hint: Icefin still swim in the Pale Basin.
+offer: The tarn still has fish in it. They are white too. Four, if you would. We have not eaten fish in a long time.
+step 1: Bring Wynn four icefin
+done: Fish. We will share them. There are more of us than you would think.
+
+[quest hs07]
+# SIDE. GIVEN BY: Lisbet (the Unpainted Village). NEEDS FIRST: hm3. REWARD: 1600 Magic xp, 900 Cooking xp.
+title: Supper for the Faded
+hint: Lisbet cooks for the whole village.
+offer: Cook three venison steaks and bring them. Maybe yours will taste of something.
+step 1: Cook three venison steaks
+step 2: Bring Lisbet three venison steaks
+done: Salt. I tasted salt. I had forgotten salt.
+
+[quest hs08]
+# SIDE. GIVEN BY: Ord the Scavenger (the Faded Town). NEEDS FIRST: hm3. REWARD: 2200 Magic xp.
+title: Shades in the Ruins
+hint: Hollow shades drift through the Faded Town.
+offer: Five shades between me and the good ruins. Clear them and I will find you something white.
+step 1: Unmake hollow shades on the Crater Floor
+done: A spoon, a door, a shoe. White, all of it. Still. I like having them.
+
+[quest hs09]
+# SIDE. GIVEN BY: Oren, Once a Knight (the Ivory Court). NEEDS FIRST: hm4. REWARD: 2400 Magic xp.
+title: The Court Knights
+hint: Oren's old brothers-in-arms still guard the court.
+offer: Five of my old brothers still walk the court. Free them. They would thank you, if they remembered how.
+step 1: Break pale knights on the Pale Court
+done: Five fewer. I hope they were blue once, too.
+
+[quest hs10]
+# SIDE. GIVEN BY: Ferryman Haak (Frost Landing). NEEDS FIRST: hm1. REWARD: 1600 Magic xp.
+title: The Rim Road
+hint: Haak wants news from round the crater.
+offer: Walk to Westrim, the village and Eastrim and tell me what you see. I only ever see the water.
+step 1: Walk to Westrim
+step 2: Walk to the Unpainted Village
+step 3: Walk to Eastrim
+done: White, white, and white. Well. Now I know.
+
+[quest hs11]
+# SIDE. GIVEN BY: Warden Jory (Westrim). NEEDS FIRST: hm1. REWARD: 2000 Magic xp.
+title: Shades on the Rim
+hint: Hollow shades climb the rim road.
+offer: Four shades on the rim between me and the Stormcrown road. Clear them.
+step 1: Unmake hollow shades on the Rim
+done: The road is clear. Goatherds keep coming down it with their goats. I have stopped asking why.
+
+[quest hs12]
+# SIDE. GIVEN BY: Warden Mael (Eastrim). NEEDS FIRST: hm1. REWARD: 1600 Magic xp, 800 Mining xp.
+title: Crystals for the Lamps
+hint: Frost crystals hold light longer than oil.
+offer: Four frost crystals and the lamps on the Cinderreach road will burn all night.
+step 1: Bring Mael four frost crystals
+done: Light on the road. The smiths will find their way home.
+
+[quest hs13]
+# SIDE. GIVEN BY: Sentry Brisk (the Pale Gate). NEEDS FIRST: hm2. REWARD: 1500 Magic xp, 800 Magic skill xp.
+title: Signal Fires
+hint: The Gate's signal fires will not light with flint.
+offer: Flint will not light anything here. Fire, three times, from your hands. Then we can signal the camps.
+step 1: Cast fire three times
+done: Fire on the Gate. Every camp saw it. Every camp cheered.
+
+[quest hs14]
+# SIDE. GIVEN BY: Corin (the Pale Throne). NEEDS FIRST: hm7. REWARD: 3000 Magic xp.
+title: The Colours Back
+hint: The Hollow Crown has its colours back. Corin wants to see all of it.
+offer: Walk it with me. The village, the town, the landing, the Gate. I want to see every bit of it in colour, and I want the Painter to see it with us.
+step 1: Walk to the Unpainted Village
+step 2: Walk to the Faded Town
+step 3: Walk to Frost Landing
+step 4: Go to the Pale Gate
+step 5: Speak to the Last Painter
+says 5: Green. Blue. Gold. I did not paint those. They came back by themselves. That is better than anything I ever made.
+done: Every colour, everywhere. I could walk this all day. I think I will.

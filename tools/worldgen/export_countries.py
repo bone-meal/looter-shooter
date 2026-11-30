@@ -177,6 +177,7 @@ def export(i):
     for v in next(c for c in SPEC["countries"] if c["id"] == cid).get("volcanoes", []):  # (polish1 F3) a volcano placed by hand, in game metres: a crater with a cone (core/country_shape.gd _craters)
         craters.append(dict(v))
     shape["craters"] = craters
+    shape["tarns"] = next(c for c in SPEC["countries"] if c["id"] == cid).get("tarns", [])  # (polish1 F3) ponds placed by hand, [x, z, radius] in game metres (core/country_shape.gd _tarns)
     # zones: outlines of each look over this country's land (and the neighbours' land seen past the walls)
     bgrid, _, _ = crop(fr, biome.astype(float), -1.0)
     zones = []

@@ -21,7 +21,7 @@ const TOP_SLOPE := 0.03  # above the highest line the land keeps rising this muc
 const TOP_MOST := 18.0  # ... at most this much
 const BLEND := 3  # cells: how far one look blends into the next
 const RIVER_CELL := 60.0  # rivers are looked up through a grid of squares this wide
-const COMPILER := 7  # raise when the compiling below changes: kept grids are then made afresh
+const COMPILER := 8  # raise when the compiling below changes: kept grids are then made afresh
 
 var cell: float
 var n: int
@@ -55,7 +55,7 @@ func _init(country: Dictionary, grid: float = 16.0) -> void:
 		_craters(shape.get("craters", []))
 		_walls(shape.get("walls", []), country.get("spawn", [0.0, 0.0]))
 		_zones(shape.get("zones", []), String(country.get("country", country.get("id", ""))))
-		_lakes((shape.get("lakes", []) as Array) + _crater_lakes(shape.get("craters", [])))
+		_lakes((shape.get("lakes", []) as Array) + _crater_lakes(shape.get("craters", [])) + _tarns(shape.get("tarns", [])))
 		_save(kept)
 	_rivers(shape.get("rivers", []))
 
@@ -301,6 +301,23 @@ func _craters(list: Array) -> void:
 
 # (polish1 F3) A volcano's lava: a pool on its crater floor (crater "lava": true) and the pools down its flanks
 # ("pools": [[dx, dz, radius], ...] from its middle), each a lake of water "lava" just above the land there.
+# (polish1 F3) Ponds placed by hand, [x, z, radius] in game metres (the tarn at the Hollow Crown's heart): fresh water
+# a little above the ground at the middle.
+func _tarns(list: Array) -> Array:
+	var out: Array = []
+	for s: Array in list:
+		var x := float(s[0])
+		var z := float(s[1])
+		var r := float(s[2]) / sqrt(2.0)  # drawn to its ring box's corner, as crater pools
+		var i := clampi(roundi((x + half) / cell), 0, n - 1)
+		var j := clampi(roundi((z + half) / cell), 0, n - 1)
+		var ring: Array = []
+		for a in 20:
+			ring.append([x + cos(TAU * a / 20.0) * r, z + sin(TAU * a / 20.0) * r])
+		out.append({"id": "tarn_%d" % (out.size() + 1), "level": macro[j * n + i] + 0.6, "ring": ring, "depth": 2.5, "water": "fresh"})
+	return out
+
+
 func _crater_lakes(list: Array) -> Array:
 	var out: Array = []
 	for c: Dictionary in list:

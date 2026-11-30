@@ -121,6 +121,7 @@
     "floor": -7.3
    }
   ],
+  "tarns": [[150,-150,75]],
   "zones": [
    {
     "look": "frostmere",
