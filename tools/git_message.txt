@@ -1,9 +1,7 @@
-Polish1: full story play-through fix - finished quests kept whatever their order
+Polish1 low-end pass: a measuring tour of every country (tools/lowend_tour.txt)
 
-- quest_log from_dict kept a finished quest only if its requirements came earlier in country order, so every load or border crossing threw away Greenwald's return (gm8-gm14 need Sunscar's sm7); now repeated until nothing more is kept
-- dev command !fdone (finished quests and the country)
-- fewer trees in the repainted Hollow Crown (draws 1110 to 881); gate field area named
-- played on his PC: all 62 main quests from Amberfield to the Pallid King in one save
+- low tier, Compatibility: arrive in each of the 8 countries and stand in its two biggest towns, !measure at each; potato at Anvilgate
+- copy it over tools/boot_cmd.txt and run tools/game_boot_check.tscn (about 10 minutes) on the HD 620 laptop and the MacBook
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
