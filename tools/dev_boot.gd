@@ -3238,6 +3238,9 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 					var outf := (Vector2(float(cf["pos"][0]), float(cf["pos"][1])) - Vector2(float(spf[0]), float(spf[1]))).normalized()
 					player.call("teleport", fwf.call("ground_world", float(cf["pos"][0]) - outf.x * 4.0, float(cf["pos"][1]) - outf.y * 4.0), 0.0)
 					player.call("look_at_point", fwf.call("ground_world", float(cf["pos"][0]) + outf.x * 30.0, float(cf["pos"][1]) + outf.y * 30.0) + Vector3(0, 2.0, 0))
+				"use":  # "!f1a use": press the use key where we stand (a crossing takes the party over the border, as a player does)
+					_lines.append("F1A use: prompt '%s'" % String(fwf.call("prompt", "E")))
+					fwf.call("interact")
 				"cross":
 					var cc: Dictionary = crossf[int(words[2])]
 					session.call("_cross_country", String(cc["to"]), String(cc["id"]))

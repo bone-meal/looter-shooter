@@ -1,8 +1,7 @@
-Polish1: two-player story check (pair set story2); dev country jump takes the party online
+Polish1: every border crossing walked both ways with the use key (!f1a use)
 
-- tools/pair_story2_*: host and guest in Stormcrown, then the Hollow Crown; the host finishes tm6, tm7, hm6, hm7; the guest checks its log, the storm wall and the repaint
-- !f1a go online: the host sends every machine (the host only lets real crossings through for players)
-- result on his PC: the guest's log matched the host's at every step (54, 55, 61, 62 done); the storm wall stood, then lifted after tm7; the Hollow Crown repainted on the guest after hm7
+- dev step !f1a use: press the use key where we stand (a crossing takes the party over, as a player does)
+- result on his PC: all 21 crossings (fords, passes, roads, ferries, the two voyages) take the party to the right country and back; prompts and hard-country marks shown
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
