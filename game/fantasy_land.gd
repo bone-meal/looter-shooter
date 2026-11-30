@@ -5,6 +5,7 @@
 # Dependencies: core/fantasy_terrain.gd (heights and colours), game/fantasy_models.gd (the shared paint material).
 extends Node3D
 
+const LavaLook := preload("res://game/lava_look.gd")  # (polish1 looks)
 const FantasyTerrain = preload("res://core/fantasy_terrain.gd")
 const FantasyModels = preload("res://game/fantasy_models.gd")
 const FantasyGround = preload("res://game/fantasy_ground.gd")
@@ -50,9 +51,7 @@ func setup(land: FantasyTerrain) -> void:
 	water.material_override = WaterSurface.material(Color(0.16, 0.42, 0.62))  # the same sea as around the island
 	water.position.y = terrain.sea
 	add_child(water)
-	var lava := StandardMaterial3D.new()
-	lava.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	lava.albedo_color = Color(1.0, 0.42, 0.08)
+	var lava: ShaderMaterial = LavaLook.material()  # (polish1 looks) drifting crust over glowing rock, as the lava pools
 	for lake: Dictionary in terrain.lakes:  # ponds and lakes: a sheet of water at each one's own level
 		var pool := MeshInstance3D.new()
 		var disc := CylinderMesh.new()

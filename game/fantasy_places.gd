@@ -8,6 +8,8 @@
 # game/body_motion.gd.
 extends Node3D
 
+const LavaLook := preload("res://game/lava_look.gd")  # (polish1 looks)
+const StormLook := preload("res://game/storm_look.gd")  # (polish1 looks)
 const FantasyTerrain = preload("res://core/fantasy_terrain.gd")
 const FantasyLayout = preload("res://core/fantasy_layout.gd")
 const FantasyModels = preload("res://game/fantasy_models.gd")
@@ -41,8 +43,6 @@ var people: Array = []  # {"id", "name", "at": Vector3, "place", "greet", "look"
 var _built := {}  # place or site id -> Node3D
 var _sails: Array[Node3D] = []
 var _fires: Array = []  # lit by players: {"node", "until"}
-const STORM_DARK := Color(0.2, 0.21, 0.27, 0.5)  # (polish1 F4) a storm wall's cloud ...
-const STORM_FLASH := Color(0.78, 0.8, 0.95, 0.85)  # ... and its lightning
 var _story: Array = []  # (polish1 F4) props the story brings and takes away: {"node", "after", "until"} (places file "story_props")
 var _piles: Array = []  # (polish1 item 107) logs laid on the ground, not lit yet: {"node", "at", "log"}
 var _timer := 0.0
@@ -467,10 +467,7 @@ func _lava_pool(radius: float) -> Node3D:
 	disc.radial_segments = 18
 	disc.rings = 1
 	pool.mesh = disc
-	var lava := StandardMaterial3D.new()
-	lava.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	lava.albedo_color = Color(1.0, 0.42, 0.08)
-	pool.material_override = lava
+	pool.material_override = LavaLook.material()  # (polish1 looks) drifting crust over glowing rock
 	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return pool
 
@@ -479,11 +476,9 @@ func _lava_pool(radius: float) -> Node3D:
 # puffs on top that flashes now and then, and a solid drum inside it that nobody walks through.
 func _storm_wall(radius: float) -> Node3D:
 	var wall := Node3D.new()
-	var cloud := StandardMaterial3D.new()
-	cloud.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	cloud.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	cloud.cull_mode = BaseMaterial3D.CULL_DISABLED
-	cloud.albedo_color = STORM_DARK
+	var clouds: Array[ShaderMaterial] = []  # (polish1 looks) churning see-through cloud (game/storm_look.gd), one per piece
+	var cloud := StormLook.material(44.0)
+	clouds.append(cloud)
 	var drum := MeshInstance3D.new()
 	var tube := CylinderMesh.new()
 	tube.top_radius = radius * 1.25
@@ -506,7 +501,9 @@ func _storm_wall(radius: float) -> Node3D:
 		puff.mesh = ball
 		var a := TAU * float(i) / 9.0
 		puff.position = Vector3(cos(a) * radius * 0.85, 40.0 + 5.0 * float(i % 3), sin(a) * radius * 0.85)
-		puff.material_override = cloud
+		var puff_cloud := StormLook.material(ball.height)
+		clouds.append(puff_cloud)
+		puff.material_override = puff_cloud
 		puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		wall.add_child(puff)
 	var solid := StaticBody3D.new()
@@ -522,8 +519,11 @@ func _storm_wall(radius: float) -> Node3D:
 	flash.wait_time = 2.0 + randf() * 3.0
 	flash.autostart = true
 	flash.timeout.connect(func() -> void:
-		cloud.albedo_color = STORM_FLASH
-		get_tree().create_timer(0.09, false).timeout.connect(func() -> void: cloud.albedo_color = STORM_DARK)
+		for c: ShaderMaterial in clouds:
+			c.set_shader_parameter("flash", 1.0)
+		get_tree().create_timer(0.09, false).timeout.connect(func() -> void:
+			for c: ShaderMaterial in clouds:
+				c.set_shader_parameter("flash", 0.0))
 		flash.wait_time = 2.0 + randf() * 3.0)
 	wall.add_child(flash)
 	return wall

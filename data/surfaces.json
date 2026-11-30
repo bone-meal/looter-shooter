@@ -314,6 +314,17 @@
    ]
   },
   {
+   "id": "g_canvas",
+   "_about": "(polish1 looks) The Hollow Crown before it repaints: the unpainted land as raw canvas (the hessian weave, large, so the threads show). Gains make it neutral; the land's own colour gives the linen tint.",
+   "set": "hessian_230",
+   "tile": 2.5,
+   "gain": [
+    3.581,
+    5.038,
+    9.36
+   ]
+  },
+  {
    "id": "g_rock",
    "set": "cliff_side",
    "tile": 5.0,

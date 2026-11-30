@@ -1,7 +1,8 @@
-Polish1: every border crossing walked both ways with the use key (!f1a use)
+Polish1 looks: molten lava, churning storm walls, a canvas ground for the Hollow Crown
 
-- dev step !f1a use: press the use key where we stand (a crossing takes the party over, as a player does)
-- result on his PC: all 21 crossings (fords, passes, roads, ferries, the two voyages) take the party to the right country and back; prompts and hard-country marks shown
+- game/lava_look.gd: one unshaded noise shader (no textures) for Cinderreach's lava lakes and road pools: dark crust plates drifting over molten rock with glowing seams
+- game/storm_look.gd: see-through churning cloud for the storm walls, thinning at both ends, lightning flash by shader parameter
+- g_canvas surface (hessian weave, tile 2.5) for the unpainted Hollow Crown; warmer, darker linen ground; thinner, warmer fog
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
