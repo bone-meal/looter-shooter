@@ -5619,7 +5619,7 @@ func _surfaces(node: Node) -> int:
 
 # (low-end pass) Nodes running _process / _physics_process under `node`, by script file name.
 func _proc_count(node: Node, counts: Dictionary) -> void:
-	if node.is_processing() or node.is_physics_processing():
+	if (node.is_processing() or node.is_physics_processing()) and node.can_process():  # a paused or disabled node does not run
 		var key := (node.get_script() as Script).resource_path.get_file().get_basename() if node.get_script() != null else node.get_class()
 		counts[key] = int(counts.get(key, 0)) + 1
 	for kid: Node in node.get_children():

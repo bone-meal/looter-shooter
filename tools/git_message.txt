@@ -1,4 +1,8 @@
-Polish1 low-end pass: dev commands to time per-frame scripts (!proclist, !procoff, !procon)
+Polish1 low-end pass: the island rests while nobody in the party is on it
+
+- game_session _island_rest: every half second each machine checks whether any player body stands on the island; if none, the perk machines, the rounds, the mystery box, the forge-press and the power-ups stop their per-frame work (and leave physics) until someone returns
+- the wave director and the loot field keep running (Aurelind uses them)
+- !proclist counts only nodes that really run
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

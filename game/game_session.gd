@@ -304,6 +304,8 @@ var _debris: Array = []  # game/debris_pile.gd, one per bridge
 var _perks: PerkState  # the perks our player carries (lost on going down)
 var _perk_spots := {}  # perk id -> Vector2 (its machine, metres from the spawn island's middle)
 var _perk_machines := {}  # perk id -> game/perk_machine.gd
+var _island_resting := false  # (low-end pass) nobody in the party is on the island: its machines are paused (_island_rest)
+var _island_check_in := 0.0
 var _power: PowerState  # the switch: parts found, on or off (the whole party's)
 var _power_cfg: Dictionary  # data/power.json
 var _power_station := PowerStation.new()
@@ -3980,6 +3982,31 @@ func _on_island(at: Vector3) -> bool:
 	return _land.within(at.x - Island.CENTER.x, at.z - Island.CENTER.z)
 
 
+# (low-end pass, director 2026-11-30) While nobody in the party stands on the island, its machines stop their
+# per-frame work (perk machines, the rounds, the mystery box, the forge-press, power-ups lying about) and start again
+# when someone comes back. Every machine decides for itself from where the players' bodies stand. The wave director
+# and the loot field keep running: Aurelind uses them too.
+func _island_rest(delta: float) -> void:
+	_island_check_in -= delta
+	if _island_check_in > 0.0 or _player == null:
+		return
+	_island_check_in = 0.5
+	var anyone := _on_island(_player.global_position)
+	if not anyone and net != null:
+		for body: Node3D in net.target_nodes():
+			if _on_island(body.global_position):
+				anyone = true
+				break
+	if anyone != _island_resting:
+		return
+	_island_resting = not anyone
+	var mode := Node.PROCESS_MODE_DISABLED if _island_resting else Node.PROCESS_MODE_INHERIT
+	for machine: Node in _perk_machines.values():
+		machine.process_mode = mode
+	for node: Node in [_rounds, _box_node, _upgrade_node, _power_field]:
+		node.process_mode = mode
+
+
 # The players standing on the island: us and, when hosting, the others. Nobody = the rounds wait.
 func _island_bodies() -> Array:
 	var out: Array = []
@@ -6484,6 +6511,7 @@ func _leave_arena() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_island_rest(delta)
 	if _flight_t >= 0.0:
 		_fly(delta)
 	if _eat_time > 0.0:
