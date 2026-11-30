@@ -57,5 +57,5 @@
   {"id": "gate_field", "pos": [800, 1000], "radius": 350}
  ],
  "lakes": {"tarn_1": "pale_basin"},
- "repaint": {"after": "hm7", "look": {"ground": [[0.26, 0.42, 0.14], [0.42, 0.48, 0.2], [0.42, 0.37, 0.28]], "mood": {"fog": [0.78, 0.8, 0.74], "density": 0.0024, "sky_top": [0.25, 0.5, 0.88], "sky_horizon": [0.78, 0.86, 0.95], "ambient": [0.8, 0.78, 0.7], "sun": [1.0, 0.95, 0.84]}, "trees": {"tree_oak": 2.0, "tree_ash": 1.2}, "tuft": {"color": [0.26, 0.42, 0.12], "tip": [0.6, 0.72, 0.28], "count": 90, "height": 0.5}, "clutter": {"boulder_grey": 1.4, "bush_green": 2.4, "bush_gold": 1.0}, "surface": "g_grass", "scheme": "green"}}
+ "repaint": {"after": "hm7", "look": {"ground": [[0.26, 0.42, 0.14], [0.42, 0.48, 0.2], [0.42, 0.37, 0.28]], "mood": {"fog": [0.78, 0.8, 0.74], "density": 0.0024, "sky_top": [0.25, 0.5, 0.88], "sky_horizon": [0.78, 0.86, 0.95], "ambient": [0.8, 0.78, 0.7], "sun": [1.0, 0.95, 0.84]}, "trees": {"tree_oak": 1.2, "tree_ash": 0.6}, "tuft": {"color": [0.26, 0.42, 0.12], "tip": [0.6, 0.72, 0.28], "count": 90, "height": 0.5}, "clutter": {"boulder_grey": 1.4, "bush_green": 2.4, "bush_gold": 1.0}, "surface": "g_grass", "scheme": "green"}}
 }

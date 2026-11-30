@@ -2965,6 +2965,10 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				_lines.append("UNSTUCK buried %s m at y %.2f: now y %.2f, on floor %s, freed %d (%s)" % [words[2], y0, (player as Node3D).global_position.y, str((player as CharacterBody3D).is_on_floor()), int(player.get("unstuck").get("freed")), String(player.get("unstuck").get("last_reason"))])
 			else:
 				_lines.append("UNSTUCK %s: freed %d (%s), y %.2f" % [" ".join(words.slice(1)), int(player.get("unstuck").get("freed")), String(player.get("unstuck").get("last_reason")), (player as Node3D).global_position.y])
+		"fdone":  # "!fdone": (polish1 play-through) the party's finished quests, how many and the last few, and the country here
+			var fwd: Node = session.get("_fantasy")
+			var done_d: Array = fwd.get("quests").get("done")
+			_lines.append("FDONE in %s: %d done, last %s" % [String(fwd.get("country")), done_d.size(), str(done_d.slice(maxi(done_d.size() - 6, 0)))])
 		"ftalk":  # "!ftalk <npc id>": (polish1 A6) stand 1 m from that person of Aurelind (inside their room if they live indoors) and talk; "!ftalk marks <note>": every person's mark over the head and the map's quest marks
 			var fw: Node = session.get("_fantasy")
 			if words[1] == "marks":

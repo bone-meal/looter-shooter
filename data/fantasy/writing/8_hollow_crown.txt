@@ -62,6 +62,10 @@ name: The Crater Floor
 # WHAT: the west and north rim.
 name: The Rim
 
+[area gate_field]
+# WHAT: the field before the Pale Gate where the armies stand.
+name: The Gate Field
+
 [lake pale_basin]
 # WHAT: a pond (fresh water: its own fish).
 name: The Pale Basin

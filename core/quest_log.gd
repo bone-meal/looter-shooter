@@ -278,13 +278,17 @@ func from_dict(saved: Variant) -> void:
 					done.append(id)
 					break
 	var kept: Array[String] = []
-	for id in _order:  # a finished quest whose requirements are not finished was edited in: drop it
-		if done.has(id):
-			var ok := true
-			for needed: String in _quests[id]["requires"]:
-				ok = ok and kept.has(needed)
-			if ok:
-				kept.append(id)
+	var grew := true
+	while grew:  # a finished quest whose requirements are not finished was edited in: drop it. Repeated until nothing
+		grew = false  # more is kept: a quest may need one listed after it (Greenwald's return needs Sunscar's end)
+		for id in _order:
+			if done.has(id) and not kept.has(id):
+				var ok := true
+				for needed: String in _quests[id]["requires"]:
+					ok = ok and kept.has(needed)
+				if ok:
+					kept.append(id)
+					grew = true
 	done = kept
 	if src.get("active") is Dictionary:
 		for id: Variant in src["active"]:
