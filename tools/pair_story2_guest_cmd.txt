@@ -1,0 +1,1 @@
+!uncap;!wait 2;!immortal;!wait 15;!go fantasy;!wait 30;!wait 50;!fdone;!goto 880 -330;!wait 10;!e1 note;!f1a view s2_storm 880 -330 25 1030 -505;!wait 30;!fdone;!e1 note;!f1a view s2_storm_gone 880 -330 25 1030 -505;!wait 70;!fdone;!goto -300 425;!wait 10;!f1a view s2_canvas -200 330 30 -300 425;!fdone;!wait 40;!fdone;!e1 note;!f1a view s2_painted -200 330 30 -300 425;!measure

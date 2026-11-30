@@ -1,8 +1,8 @@
-Polish1 low-end pass: the island rests while nobody in the party is on it
+Polish1: two-player story check (pair set story2); dev country jump takes the party online
 
-- game_session _island_rest: every half second each machine checks whether any player body stands on the island; if none, the perk machines, the rounds, the mystery box, the forge-press and the power-ups stop their per-frame work (and leave physics) until someone returns
-- the wave director and the loot field keep running (Aurelind uses them)
-- !proclist counts only nodes that really run
+- tools/pair_story2_*: host and guest in Stormcrown, then the Hollow Crown; the host finishes tm6, tm7, hm6, hm7; the guest checks its log, the storm wall and the repaint
+- !f1a go online: the host sends every machine (the host only lets real crossings through for players)
+- result on his PC: the guest's log matched the host's at every step (54, 55, 61, 62 done); the storm wall stood, then lifted after tm7; the Hollow Crown repainted on the guest after hm7
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

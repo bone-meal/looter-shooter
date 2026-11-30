@@ -1,0 +1,1 @@
+!uncap;!wait 2;!immortal;!net wait_guest;!wait 15;!go fantasy;!wait 30;/quest reset;!f1a go stormcrown;!wait 45;/quest finish tm6;!wait 2;!e1 note;!fdone;!wait 38;/quest finish tm7;!wait 2;!fdone;!wait 38;!f1a go hollow_crown;!wait 45;/quest finish hm6;!wait 2;!fdone;!wait 38;/quest finish hm7;!wait 2;!fdone;!wait 50;!e1 note

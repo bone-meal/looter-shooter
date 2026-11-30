@@ -3242,7 +3242,12 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 					var cc: Dictionary = crossf[int(words[2])]
 					session.call("_cross_country", String(cc["to"]), String(cc["id"]))
 				"go":  # "!f1a go <country>": (F1c) straight into that country, at its heart (the whole party goes)
-					session.call("_cross_country", words[2], "")
+					var net_g: Node = session.get("net")
+					if net_g != null and net_g.call("is_active") and net_g.call("is_host"):  # online the host only lets real crossings through: a dev jump sends everyone itself
+						Callable(net_g.get("fantasy"), "_cross").rpc(words[2], "")
+						session.call("_do_cross", words[2], "")
+					else:
+						session.call("_cross_country", words[2], "")
 				"air":
 					var tx := float(words[5]) if words.size() > 6 else float(words[2])
 					var tz := float(words[6]) if words.size() > 6 else float(words[3]) - 1.0
