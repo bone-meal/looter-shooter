@@ -2973,6 +2973,18 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				if n_s > 0:
 					parts.append("%s %d" % [(kid.get_script() as Script).resource_path.get_file().get_basename() if kid.get_script() != null else String(kid.name), n_s])
 			_lines.append("DRAWSPLIT %s: %s" % [" ".join(words.slice(1)), ", ".join(parts)])
+		"proclist":  # "!proclist": (low-end pass) every node under the game session that runs each frame, counted by script
+			var counts := {}
+			_proc_count(session, counts)
+			var keys: Array = counts.keys()
+			keys.sort_custom(func(a_p: String, b_p: String) -> bool: return int(counts[a_p]) > int(counts[b_p]))
+			var listed := PackedStringArray()
+			for k_p: String in keys.slice(0, 40):
+				listed.append("%s %d" % [k_p, counts[k_p]])
+			_lines.append("PROCLIST: " + ", ".join(listed))
+		"procoff", "procon":  # "!procoff <script name>": (low-end pass) stop that script's per-frame work everywhere ("!procon" starts it again), to time it
+			var hits := _proc_set(session, words[1], words[0] == "procon")
+			_lines.append("%s %s: %d nodes" % [words[0], words[1], hits])
 		"fdone":  # "!fdone": (polish1 play-through) the party's finished quests, how many and the last few, and the country here
 			var fwd: Node = session.get("_fantasy")
 			var done_d: Array = fwd.get("quests").get("done")
@@ -5602,4 +5614,24 @@ func _surfaces(node: Node) -> int:
 		n += (node as MultiMeshInstance3D).multimesh.mesh.get_surface_count()
 	for kid: Node in node.get_children():
 		n += _surfaces(kid)
+	return n
+
+
+# (low-end pass) Nodes running _process / _physics_process under `node`, by script file name.
+func _proc_count(node: Node, counts: Dictionary) -> void:
+	if node.is_processing() or node.is_physics_processing():
+		var key := (node.get_script() as Script).resource_path.get_file().get_basename() if node.get_script() != null else node.get_class()
+		counts[key] = int(counts.get(key, 0)) + 1
+	for kid: Node in node.get_children():
+		_proc_count(kid, counts)
+
+
+func _proc_set(node: Node, script_name: String, on: bool) -> int:
+	var n := 0
+	if node.get_script() != null and (node.get_script() as Script).resource_path.get_file().get_basename() == script_name:
+		node.set_process(on)
+		node.set_physics_process(on)
+		n += 1
+	for kid: Node in node.get_children():
+		n += _proc_set(kid, script_name, on)
 	return n

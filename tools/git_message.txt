@@ -1,7 +1,4 @@
-Polish1 low-end pass: low tier carries fewer props and people; !drawsplit
-
-- data/graphics.json low tier: props 0.6 to 0.45, folk 0.35 (was 0.5). Millbrook 1042 to 998 draws, Oakenhold 932 to 847 on the 1080 at low
-- dev command !drawsplit: mesh surfaces shown under each part of the fantasy world (land, scatter, far forest, places, livestock)
+Polish1 low-end pass: dev commands to time per-frame scripts (!proclist, !procoff, !procon)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
