@@ -473,24 +473,30 @@ func _lava_pool(radius: float) -> Node3D:
 
 
 # (polish1 F4) A storm wall `radius` metres across (Stormcrown's sealed passes): a dark see-through drum of cloud with
-# puffs on top that flashes now and then, and a solid drum inside it that nobody walks through.
+# puffs on top that flashes now and then, and a solid drum inside it that nobody walks through. (polish1 looks) Two
+# swelling drums (an inner one for depth) and low mist round the foot, so up close it is not a curtain on a ruled circle.
 func _storm_wall(radius: float) -> Node3D:
 	var wall := Node3D.new()
 	var clouds: Array[ShaderMaterial] = []  # (polish1 looks) churning see-through cloud (game/storm_look.gd), one per piece
-	var cloud := StormLook.material(44.0)
-	clouds.append(cloud)
-	var drum := MeshInstance3D.new()
-	var tube := CylinderMesh.new()
-	tube.top_radius = radius * 1.25
-	tube.bottom_radius = radius
-	tube.height = 44.0
-	tube.radial_segments = 20
-	tube.rings = 1
-	drum.mesh = tube
-	drum.position.y = 20.0
-	drum.material_override = cloud
-	drum.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	wall.add_child(drum)
+	for layer in 2:  # (polish1 looks) two drums, the inner one smaller and churning on its own: up close the cloud has depth, not one sheet
+		var cloud := StormLook.material(44.0, 0.14 if layer == 0 else 0.2)
+		clouds.append(cloud)
+		var drum := MeshInstance3D.new()
+		var tube := CylinderMesh.new()
+		var size := 1.0 if layer == 0 else 0.8
+		tube.top_radius = radius * 1.25 * size
+		tube.bottom_radius = radius * size
+		tube.height = 44.0
+		tube.radial_segments = 32
+		tube.rings = 8  # (the swell bends the drum between them)
+		tube.cap_top = false  # its flat lid showed as a hard band seen from below (the puffs cover the top)
+		tube.cap_bottom = false
+		drum.mesh = tube
+		drum.position.y = 20.0
+		drum.rotation.y = 1.3 * float(layer)
+		drum.material_override = cloud
+		drum.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		wall.add_child(drum)
 	for i in 9:
 		var puff := MeshInstance3D.new()
 		var ball := SphereMesh.new()
@@ -506,6 +512,21 @@ func _storm_wall(radius: float) -> Node3D:
 		puff.material_override = puff_cloud
 		puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		wall.add_child(puff)
+	for i in 7:  # (polish1 looks) low rolling mist round the foot: the wall meets the ice in lumps, not a ruled circle
+		var mist := MeshInstance3D.new()
+		var low := SphereMesh.new()
+		low.radius = radius * (0.32 + 0.08 * float(i % 3))
+		low.height = low.radius * 0.7
+		low.radial_segments = 12
+		low.rings = 5
+		mist.mesh = low
+		var b := TAU * (float(i) + 0.4) / 7.0
+		mist.position = Vector3(cos(b) * radius * 1.02, low.height * 0.2, sin(b) * radius * 1.02)
+		var mist_cloud := StormLook.material(low.height, 0.1)
+		clouds.append(mist_cloud)
+		mist.material_override = mist_cloud
+		mist.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		wall.add_child(mist)
 	var solid := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var post := CylinderShape3D.new()
