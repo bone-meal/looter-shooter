@@ -1,4 +1,4 @@
-Polish1 looks: storm walls up close: two swelling drums for depth, rolling mist round the foot, edges thinning toward the outline, no lid
+Dev: !drawsplit rest counts the meshes outside the fantasy world within the camera reach
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

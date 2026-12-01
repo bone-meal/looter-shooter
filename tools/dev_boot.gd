@@ -2968,11 +2968,26 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 		"drawsplit":  # "!drawsplit <note>": (low-end pass) mesh surfaces shown under each child of the fantasy world (an upper bound of its draw calls: nothing culled)
 			var fws: Node = session.get("_fantasy")
 			var parts := PackedStringArray()
-			for kid: Node in fws.get_children():
-				var n_s := _surfaces(kid)
-				if n_s > 0:
-					parts.append("%s %d" % [(kid.get_script() as Script).resource_path.get_file().get_basename() if kid.get_script() != null else String(kid.name), n_s])
-			_lines.append("DRAWSPLIT %s: %s" % [" ".join(words.slice(1)), ", ".join(parts)])
+			if words.size() > 1 and words[1] == "rest":  # "!drawsplit rest <note>": the same for everything OUTSIDE the fantasy world, counting only meshes within the camera's reach
+				var cam_r := get_viewport().get_camera_3d()
+				for kid_r: Node in session.get_children():
+					if kid_r == fws:
+						continue
+					var n_r := _surfaces_near(kid_r, cam_r.global_position, cam_r.far)
+					if n_r > 0:
+						parts.append("%s %d" % [(kid_r.get_script() as Script).resource_path.get_file().get_basename() if kid_r.get_script() != null else String(kid_r.name), n_r])
+				for kid_v: Node in get_tree().root.get_children():  # and beside the session (the sky, the light, the player's view model)
+					if kid_v != session and kid_v != session.get_parent():
+						var n_v := _surfaces_near(kid_v, cam_r.global_position, cam_r.far)
+						if n_v > 0:
+							parts.append("root/%s %d" % [String(kid_v.name), n_v])
+				_lines.append("DRAWSPLIT REST %s: %s" % [" ".join(words.slice(2)), ", ".join(parts)])
+			else:
+				for kid: Node in fws.get_children():
+					var n_s := _surfaces(kid)
+					if n_s > 0:
+						parts.append("%s %d" % [(kid.get_script() as Script).resource_path.get_file().get_basename() if kid.get_script() != null else String(kid.name), n_s])
+				_lines.append("DRAWSPLIT %s: %s" % [" ".join(words.slice(1)), ", ".join(parts)])
 		"proclist":  # "!proclist": (low-end pass) every node under the game session that runs each frame, counted by script
 			var counts := {}
 			_proc_count(session, counts)
@@ -5622,6 +5637,21 @@ func _surfaces(node: Node) -> int:
 		n += (node as MultiMeshInstance3D).multimesh.mesh.get_surface_count()
 	for kid: Node in node.get_children():
 		n += _surfaces(kid)
+	return n
+
+
+# (polish1 looks) As _surfaces, counting only meshes whose middle is within `reach` of `eye` (what the camera can draw).
+func _surfaces_near(node: Node, eye: Vector3, reach: float) -> int:
+	if node is Node3D and not (node as Node3D).visible:
+		return 0
+	var n := 0
+	if node is GeometryInstance3D and (node as Node3D).global_position.distance_to(eye) < reach + 50.0:
+		if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+			n += (node as MeshInstance3D).mesh.get_surface_count()
+		elif node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null and (node as MultiMeshInstance3D).multimesh.mesh != null and (node as MultiMeshInstance3D).multimesh.visible_instance_count != 0:
+			n += (node as MultiMeshInstance3D).multimesh.mesh.get_surface_count()
+	for kid: Node in node.get_children():
+		n += _surfaces_near(kid, eye, reach)
 	return n
 
 
