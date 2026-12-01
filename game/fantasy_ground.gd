@@ -6,7 +6,8 @@
 # Dependencies: game/surface_library.gd (texture sets, gains, current quality). Configured by game/render_style.gd.
 # The mix weights come per corner from game/fantasy_land.gd (CUSTOM0: second region, rock, trodden, snow).
 # (polish1 F1a) Rock is read from three sides (triplanar, so steep faces facing any way are not streaked) and snow
-# settles on the level parts of snowy ground (ledges and tops), leaving the steep faces rock.
+# settles on the level parts of snowy ground (ledges and tops), leaving the steep faces rock. (polish1 looks) Steep rock
+# also mixes in one large read of the photo, so its rock layers do not line up into stripes across mountainsides.
 extends RefCounted
 
 const SurfaceLibrary = preload("res://game/surface_library.gd")
@@ -75,6 +76,9 @@ void fragment() {
 	vec3 grain = mix(a, b, mix_w.r);
 	if (mix_w.g > 0.01) {
 		vec3 rock = texture(tex_rock, world_pos.zy / tiles.z).rgb * side.x + texture(tex_rock, p / tiles.z).rgb * side.y + texture(tex_rock, world_pos.xy / tiles.z).rgb * side.z;
+		// (polish1 looks) one large read on the face's own side: the photo's rock layers repeated every few metres lined up
+		// into fine stripes across whole mountainsides
+		rock = mix(rock, texture(tex_rock, steep / (tiles.z * 4.7) + vec2(0.37, 0.61)).rgb, 0.5 * (1.0 - side.y));
 		// (polish1 F3) the rock adds only its light and dark: its own gains reach 30 on blue, and on white snow ground the
 		// blue grain clipped into blue stripes down every slope. Its brightness, brought to an average of one.
 		float rock_l = dot(rock, vec3(0.2126, 0.7152, 0.0722)) / max(dot(1.0 / gain_rock, vec3(0.2126, 0.7152, 0.0722)), 0.001);
