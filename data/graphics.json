@@ -54,6 +54,8 @@
    },
    "fantasy": {
     "chunks": 2,
+    "horizon_m": 3000,
+    "far_trees_m": 250,
     "trees": 1,
     "grass": 0,
     "blades": 0.0,
@@ -87,6 +89,8 @@
    },
    "fantasy": {
     "chunks": 3,
+    "horizon_m": 3000,
+    "far_trees_m": 400,
     "trees": 2,
     "grass": 1,
     "blades": 0.5,

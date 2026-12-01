@@ -115,6 +115,7 @@ var _box: Control = null  # the element box on the HUD layer (put away with the 
 var far_forest := FarForest.new()
 var _forest_key := Vector2i(99999, 99999)
 var inside := false
+var _horizon_m := 0.0  # (polish1 looks) how far the camera sees here (data/graphics.json fantasy "horizon_m", 0 = the tier's view distance)
 var hud_node: Control  # game/fantasy_hud.gd (its compass)
 var mana := 0.0
 var sounds: Node  # game/fantasy_sounds.gd
@@ -541,6 +542,7 @@ func exit_world() -> Vector3:
 # Loads the land around a point (behind the fade) and switches the sky and light to this world's.
 func enter(world_pos: Vector3) -> void:
 	inside = true
+	_style.call("set_horizon", _horizon_m)
 	rooms.reset()
 	var local := local_of(world_pos)
 	land.load_now(local)
@@ -592,6 +594,7 @@ func leave() -> void:
 	sounds.call("set_town", false)
 	panel.close_panel()
 	_style.call("set_sky_tint", Color.WHITE)
+	_style.call("set_horizon", 0.0)
 	_player.set("guns_locked", false)
 	_player.call("set_world_bonus", 0.0, 1.0)
 
@@ -606,8 +609,12 @@ func set_detail(detail: Dictionary) -> void:
 	scatter.tree_radius = int(detail.get("trees", 3))
 	scatter.tuft_radius = int(detail.get("grass", 2))
 	scatter.tuft_scale = float(detail.get("blades", 1.0))
+	far_forest.set_reach(float(detail.get("far_trees_m", 1700.0)))
 	if not far_forest.planted:
 		far_forest.setup(terrain, float(detail.get("far_trees", 0.0)))
+	_horizon_m = float(detail.get("horizon_m", 0.0))
+	if inside:
+		_style.call("set_horizon", _horizon_m)
 	places.show_at = float(detail.get("places_m", 240.0))
 	places.prop_share = float(detail.get("props", 1.0))
 	places.folk_share = float(detail.get("folk", 1.0))

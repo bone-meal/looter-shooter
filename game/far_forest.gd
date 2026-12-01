@@ -39,6 +39,16 @@ var _material: ShaderMaterial
 var _task := -1
 var _built: Array = []  # [[tile centre (Vector3), Array of [Transform3D, Color]]] from the worker
 var _count := 0
+var reach := SHOW_M  # (polish1 looks) how far batches are drawn: the tier's view distance where the camera now sees further (set_reach)
+
+
+# (polish1 looks) Batches are drawn to `metres` at most (data/graphics.json fantasy "far_trees_m"): on the low tiers the
+# camera sees the land to the horizon, but the far trees stay within the tier's own view distance.
+func set_reach(metres: float) -> void:
+	reach = minf(metres, SHOW_M)
+	for child in get_children():
+		if child is MultiMeshInstance3D:
+			(child as MultiMeshInstance3D).visibility_range_end = reach
 
 
 func setup(land_terrain: FantasyTerrain, metres: float) -> void:
@@ -127,7 +137,7 @@ func _show() -> void:
 		var drawn := MultiMeshInstance3D.new()
 		drawn.multimesh = many
 		drawn.material_override = _material
-		drawn.visibility_range_end = SHOW_M
+		drawn.visibility_range_end = reach
 		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(drawn)
 		_count += list.size()

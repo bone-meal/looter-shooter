@@ -44,6 +44,7 @@ var sun: DirectionalLight3D
 
 var _graphics := {}
 var _shaders := {}
+var _horizon_m := 0.0  # (polish1 looks) a world that sees further than the tier's view distance (the fantasy world's far land): set_horizon
 var _revision := 0  # bumped on every apply; meshes/materials remember the revision they were styled for
 var _outline := StandardMaterial3D.new()
 var _sky := Sky.new()
@@ -179,7 +180,21 @@ func _apply_viewport() -> void:
 		vp.mesh_lod_threshold = float(_tier().get("lod", 1.0))
 	var cam := vp.get_camera_3d()
 	if cam != null:
-		cam.far = float(_graphics.get("view_distance", 1000.0))
+		cam.far = _view_far()
+
+
+# How far the camera draws: the tier's view distance, or further while a world asks for its horizon.
+func _view_far() -> float:
+	return maxf(float(_graphics.get("view_distance", 1000.0)), _horizon_m)
+
+
+# (polish1 looks) The fantasy world on the low tiers: its one coarse whole-land mesh is drawn to the horizon (everything
+# else there keeps its own tier limits), so mountains are not cut off against the sky. 0 = the tier's view distance.
+func set_horizon(metres: float) -> void:
+	_horizon_m = metres
+	var cam := get_viewport().get_camera_3d()
+	if cam != null:
+		cam.far = _view_far()
 
 
 func _apply_environment() -> void:
@@ -316,7 +331,7 @@ func _on_node_added(node: Node) -> void:
 	if node is GeometryInstance3D:
 		_style_geometry(node)
 	elif node is Camera3D and node.get_viewport() == get_viewport():
-		(node as Camera3D).far = float(_graphics.get("view_distance", 1000.0))
+		(node as Camera3D).far = _view_far()
 
 
 func _style_tree(node: Node) -> void:
