@@ -115,6 +115,7 @@ var _box: Control = null  # the element box on the HUD layer (put away with the 
 var far_forest := FarForest.new()
 var _forest_key := Vector2i(99999, 99999)
 var inside := false
+var _casters := 0xFFFFFFFF  # (polish1) render layers that throw the sun's shadows here (data/graphics.json fantasy "shadow_casters": "buildings" = FantasyPlaces.CASTS_LAYER)
 var _horizon_m := 0.0  # (polish1 looks) how far the camera sees here (data/graphics.json fantasy "horizon_m", 0 = the tier's view distance)
 var hud_node: Control  # game/fantasy_hud.gd (its compass)
 var mana := 0.0
@@ -543,6 +544,7 @@ func exit_world() -> Vector3:
 func enter(world_pos: Vector3) -> void:
 	inside = true
 	_style.call("set_horizon", _horizon_m)
+	_style.call("set_shadow_casters", _casters)
 	rooms.reset()
 	var local := local_of(world_pos)
 	land.load_now(local)
@@ -595,6 +597,7 @@ func leave() -> void:
 	panel.close_panel()
 	_style.call("set_sky_tint", Color.WHITE)
 	_style.call("set_horizon", 0.0)
+	_style.call("set_shadow_casters", 0xFFFFFFFF)
 	_player.set("guns_locked", false)
 	_player.call("set_world_bonus", 0.0, 1.0)
 
@@ -613,8 +616,10 @@ func set_detail(detail: Dictionary) -> void:
 	if not far_forest.planted:
 		far_forest.setup(terrain, float(detail.get("far_trees", 0.0)))
 	_horizon_m = float(detail.get("horizon_m", 0.0))
+	_casters = FantasyPlaces.CASTS_LAYER if String(detail.get("shadow_casters", "all")) == "buildings" else 0xFFFFFFFF
 	if inside:
 		_style.call("set_horizon", _horizon_m)
+		_style.call("set_shadow_casters", _casters)
 	places.show_at = float(detail.get("places_m", 240.0))
 	places.prop_share = float(detail.get("props", 1.0))
 	places.folk_share = float(detail.get("folk", 1.0))

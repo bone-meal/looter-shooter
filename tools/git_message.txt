@@ -1,4 +1,4 @@
-Dev: !drawsplit rest counts the meshes outside the fantasy world within the camera reach
+Polish1 low tier: in Aurelind the sun casts shadows from buildings only (render layer 11, shadow caster mask): Anvilgate 664 -> 486 draws
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

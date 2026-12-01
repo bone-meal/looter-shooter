@@ -197,6 +197,12 @@ func set_horizon(metres: float) -> void:
 		cam.far = _view_far()
 
 
+# (polish1) Which render layers throw the sun's shadows (all, or only the fantasy world's buildings on the Low tier).
+func set_shadow_casters(mask: int) -> void:
+	if sun != null:
+		sun.shadow_caster_mask = mask
+
+
 func _apply_environment() -> void:
 	if env == null or sun == null:
 		return

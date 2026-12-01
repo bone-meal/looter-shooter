@@ -20,6 +20,7 @@ const HIDE_EXTRA := 60.0
 const PEOPLE_AT := 80.0  # people are built later than houses (bodies cost more)
 const FOLK_CLEAR := 3.5  # (polish1 F4) metres a villager keeps from a named person (past the 3 m talking reach, game/fantasy_work.gd)
 const NEAR_M := 28.0  # people farther than this stand still and cast no shadow: a moving body is skinned piece by piece every frame and drawn a dozen times in every shadow split (ten guards cost Millbrook 2-4 ms, round 5). Guards on their round keep walking.
+const CASTS_LAYER := 1 << 10  # (polish1) render layer 11: buildings. On a tier whose shadows are for buildings alone (data/graphics.json fantasy "shadow_casters"), the sun casts only from this layer (game/render_style.gd set_shadow_casters)
 const JOINTED := ["windmill", "hearth"]  # models made of more than one part: placed as scenes, not as copies
 const MERGE_PER_FRAME := 6  # buildings folded into a place's one mesh each frame
 const INSIDE_M := 45.0  # furniture inside walk-in houses is drawn within this distance
@@ -605,6 +606,7 @@ func _merge_step() -> void:
 		merged.surface_set_material(merged.get_surface_count() - 1, FantasyModels.surface(kind))
 	var drawn := MeshInstance3D.new()
 	drawn.mesh = merged
+	drawn.layers |= CASTS_LAYER
 	(job["holder"] as Node3D).add_child(drawn)
 	_merges.pop_front()
 
@@ -696,6 +698,8 @@ func _build(id: String, items: Array) -> void:
 			if made != null:
 				made.transform = at
 				holder.add_child(made)
+				for part_c in made.find_children("*", "GeometryInstance3D", true, false):
+					(part_c as GeometryInstance3D).layers |= CASTS_LAYER
 				if made.find_child("Sails", true, false) != null:
 					_sails.append(made.find_child("Sails", true, false) as Node3D)
 				if String(item.get("loot", "")) != "":

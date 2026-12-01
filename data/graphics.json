@@ -89,6 +89,7 @@
    },
    "fantasy": {
     "chunks": 3,
+    "shadow_casters": "buildings",
     "horizon_m": 3000,
     "far_trees_m": 400,
     "trees": 2,
