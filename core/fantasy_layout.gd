@@ -15,6 +15,9 @@ const PIER_OPEN_M := 28.0  # ... where the water goes on this far past the shore
 const FORD_LOOK_M := 90.0  # ... and a ford for the river it crosses
 const BRIDGE_DECK := 0.45  # metres from a bridge span's foot to the top of its planks
 const DOCK_DECK := 1.1  # metres from a dock's foot (sea level) to the top of its deck
+const QUAY_TOP := 4.0  # (polish pass) a quay_wall's top above its foot, and a quay_pier's deck (tools/blender/harbour_props.py)
+const PIER_TOP := 3.0
+const QUAY_RISE := 1.6  # ... the quay's top above the sea
 
 const TREE_SLOTS := 10
 const CLUTTER_SLOTS := 12  # the most pieces of solid clutter on one piece of land
@@ -67,6 +70,8 @@ func place_items(place: Dictionary, keep: Array = []) -> Array:
 		_places[id] = _lay(rules["kinds"].get(String(place.get("layout", place["kind"])), []), cx, cz, float(place["flat"]), scheme, int(cx), int(cz), keep, false, facing)
 		if String(place["kind"]) == "crossing":
 			_crossing_extras(_places[id], place, facing)
+		if place.has("harbour"):
+			_harbour_extras(_places[id], place, facing)
 		_remember(_places[id])
 		if interiors != null:  # the furniture of the main story's walk-in houses stands in the open world
 			for item: Dictionary in (_places[id] as Array).duplicate():
@@ -222,13 +227,13 @@ func _lay(list: Array, cx: float, cz: float, flat: float, scheme: String, seed_x
 # (polish1 F1b) Which way a place's plan faces (its -z): a crossing looks out of the country, a ferry or ship landing
 # toward the nearest open water (which is where its pier goes); every other place faces north (0).
 func _facing(place: Dictionary) -> float:
-	if String(place["kind"]) != "crossing":
+	if String(place["kind"]) != "crossing" and not place.has("harbour"):  # (polish pass) a harbour faces its sea too
 		return 0.0
 	var cx := float(place["pos"][0])
 	var cz := float(place["pos"][1])
 	var spawn: Array = terrain.data["spawn"]
 	var way := (Vector2(cx, cz) - Vector2(float(spawn[0]), float(spawn[1]))).normalized()
-	if String(place.get("crossing", "")) in ["ferry", "voyage"]:
+	if String(place.get("crossing", "")) in ["ferry", "voyage"] or place.has("harbour"):
 		var best := INF
 		for k in 32:
 			var dir := Vector2.from_angle(TAU * float(k) / 32.0)
@@ -311,6 +316,58 @@ func _crossing_extras(out: Array, place: Dictionary, facing: float) -> void:
 				k += 3.8
 
 
+
+# (polish pass, director 2026-12-02: Brinemouth's harbour quarter) A place with "harbour": {"quay", "piers", "ships",
+# "boats", "cargo"} gets a stone quay along its shore (quay_wall segments of 8 m, stairs down to the water at both
+# ends, the top QUAY_RISE over the sea), timber piers out from it with the ships moored alongside on their outer side,
+# rowing boats along the quay's face, a treadwheel crane and goods on the quay. The place faces its sea (_facing).
+func _harbour_extras(out: Array, place: Dictionary, facing: float) -> void:
+	var spec: Dictionary = place["harbour"]
+	var cx := float(place["pos"][0])
+	var cz := float(place["pos"][1])
+	var dir := Vector2(-sin(facing), -cos(facing))
+	var side := Vector2(dir.y, -dir.x)
+	var shore := _water_along(cx, cz, dir, "salt", PIER_LOOK_M, PIER_OPEN_M)
+	if shore == INF:
+		return
+	var top := terrain.sea + QUAY_RISE
+	var line := Vector2(cx, cz) + dir * (shore + 0.5)  # the quay's middle; its face stands 2 m further out
+	var count := int(spec.get("quay", 5))
+	for k in count:
+		var at := line + side * (8.0 * (float(k) - float(count - 1) * 0.5))
+		var model := "quay_stairs" if k == 0 or k == count - 1 else "quay_wall"
+		out.append({"model": model, "x": at.x, "z": at.y, "turn": facing, "solid": true, "station": "", "y": top - QUAY_TOP, "deck_h": QUAY_TOP})
+	var piers := int(spec.get("piers", 1))
+	var ships: Array = spec.get("ships", [])
+	var reach := 8.0 * float(count) * 0.5
+	for i in piers:
+		var off := reach * (2.0 * (float(i) + 1.0) / float(piers + 1) - 1.0)
+		var away := 1.0 if off >= 0.0 else -1.0  # its ship lies on the side away from the middle
+		var pieces := int(spec.get("pier_long", 3))
+		for k in pieces:
+			var at := line + dir * (2.0 + 4.0 + 8.0 * float(k)) + side * off
+			out.append({"model": "quay_pier", "x": at.x, "z": at.y, "turn": facing, "solid": true, "station": "", "y": top - PIER_TOP, "deck_h": PIER_TOP})
+		if i < ships.size():
+			var ship := String(ships[i])
+			var half := float(_size(ship)["w"]) * 0.5
+			var at := line + dir * (2.0 + 4.0 * float(pieces)) + side * (off + away * (2.2 + half))
+			var long := float(_size(ship)["d"]) * 0.5
+			if terrain.water_at(at.x + dir.x * long, at.y + dir.y * long) == "salt" and terrain.water_at(at.x - dir.x * long, at.y - dir.y * long) == "salt":
+				var cog := ship == "cog_ship"
+				out.append({"model": ship, "x": at.x, "z": at.y, "turn": facing, "solid": true, "station": "", "y": terrain.sea - (1.1 if cog else 0.9), "deck_h": 2.55 if cog else 2.0})
+	var boats := int(spec.get("boats", 0))
+	for b in boats:  # rowing boats along the face, between the middle piers
+		var along := (float(b) - float(boats - 1) * 0.5) * 4.6
+		var at := line + dir * 4.4 + side * along
+		if terrain.water_at(at.x, at.y) == "salt":
+			out.append({"model": "boat", "x": at.x, "z": at.y, "turn": facing + PI * 0.5 + 0.15 * float(b % 2), "solid": false, "station": "", "y": terrain.sea - 0.3})
+	var crane := line - dir * 0.6 + side * (reach * 0.2)
+	out.append({"model": "harbour_crane", "x": crane.x, "z": crane.y, "turn": facing, "solid": true, "station": "", "y": top})
+	for c in int(spec.get("cargo", 0)):  # goods waiting on the quay
+		var at := line - dir * 1.6 + side * (reach * (-0.55 + 0.5 * float(c)))
+		out.append({"model": "cargo_pile", "x": at.x, "z": at.y, "turn": facing + PI * 0.5 * float(c % 2), "solid": true, "station": "", "y": top})
+
+
 # Adds one thing if it fits (does not overlap what stands, not in water; on a slope only when `slopes` allows a
 # little). `forced` things (named with "at") are always added.
 func _put(out: Array, taken: Array, model: String, x: float, z: float, turn: float, station: String, forced: bool, slopes: bool) -> bool:
@@ -368,6 +425,7 @@ func _wall_side(out: Array, x: float, z: float, radius: float) -> int:
 
 # A wall around a place in stretches as long as the wall model, closed right up to its gates: the stretches of a run
 # overlap a little rather than leave a hole. "tower" = a model built into the wall beside each gate.
+# "open_to": "salt" leaves out the stretches with the sea within "open_m" metres outside them (a harbour's quay side).
 func _wall(out: Array, taken: Array, rule: Dictionary, cx: float, cz: float, flat: float) -> void:
 	var model := String(rule["wall"])
 	var radius := float(rule["ring"]) * flat
@@ -400,6 +458,9 @@ func _wall(out: Array, taken: Array, rule: Dictionary, cx: float, cz: float, fla
 			var a := start + first / radius + (float(i) + 0.5) * span / float(count)
 			var x := cx + cos(a) * radius
 			var z := cz + sin(a) * radius
+			var open := String(rule.get("open_to", ""))  # (polish pass) a harbour's wall leaves its sea side open
+			if open != "" and _water_along(x, z, Vector2(cos(a), sin(a)), open, float(rule.get("open_m", 16.0))) != INF:
+				continue
 			if terrain.water_at(x, z) == "":
 				out.append({"model": model, "x": x, "z": z, "turn": -a - PI / 2.0, "solid": true, "station": "", "run": true})
 

@@ -3,6 +3,7 @@
  "_about": "Polish1 F3: Brinemouth's own places, roads, people and named areas, placed by hand on its land (same keys as data/fantasy/places/amberfield.json: see its note; data/fantasy/countries/brinemouth.json is rewritten by tools/worldgen/export_countries.py, this file is not). Read by core/country_world.gd. Names in data/fantasy/writing/3_brinemouth.txt. Story: diary/DESIGN_BRINEMOUTH.md. Director 2026-11-28: 22 places as charted, the port on the north bay, the whole country jungle and mangrove. The land is a rough plateau: every place sits on carved ground (flat, reach).",
  "places": [
   {"id": "brinemouth_town", "pos": [325, -1125], "kind": "town", "flat": 52, "yard": "g_cobble"},
+  {"id": "brinemouth_harbour", "pos": [485, -1258], "kind": "village", "layout": "harbour", "flat": 30, "reach": 36, "level": 1.6, "yard": "g_cobble", "harbour": {"quay": 7, "piers": 2, "ships": ["cog_ship", "sloop"], "boats": 3, "cargo": 3}},
   {"id": "sweetwater", "pos": [-150, -425], "kind": "town_open", "flat": 40, "yard": "g_cobble"},
   {"id": "saltmarsh", "pos": [700, -500], "kind": "village", "layout": "salt_works", "flat": 30, "yard": "g_dirt"},
   {"id": "tidal_flats", "pos": [975, -550], "kind": "arena", "flat": 30, "boss": "tidewarden", "yard": "g_coast", "layout": "arena_tidal"},
@@ -30,6 +31,7 @@
   ["sweetwater", "chapel_of_names"],
   ["chapel_of_names", "brinemouth_town"],
   ["brinemouth_town", "brinemouth_cinderreach_19", [347, -1362]],
+  ["brinemouth_town", "brinemouth_harbour", [325, -1200], [485, -1205]],
   ["brinemouth_town", "sweetcane_farm"],
   ["sweetcane_farm", "northlanding"],
   ["northlanding", "greenwald_brinemouth_17", [-540, -1358]],

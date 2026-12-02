@@ -1,9 +1,10 @@
-Barns and coach houses in each region's look
+Brinemouth harbour quarter: quay, piers and moored ships
 
-- The barn is built for every region scheme (with plain versions): boarded and timber framed where the region builds in plaster, the region's stone walls in the snow, cinder and storm lands, and a flat roof without hay loft or hoist in the desert. Roofs use the region's covering.
-- The coach house is built per region the same way, with a beamed flat roof and back parapet in the desert.
-- The farm, manor, salt works, town, village and orchard layouts name them with $ so each place uses its region's version.
-- Checked on the 1080 at Rimegate, Anvilgate and Dunehaven: 1134-1174 draws, 13.0-14.7 ms.
+- New place brinemouth_harbour (The Free Quay, placeholder name) on the north bay below the walled town, joined by a road from the north gate (director: a harbour quarter, the town stays put).
+- core/fantasy_layout.gd: a place with harbour data faces its sea and gets a stone quay along the shore (stairs to the water at both ends), two timber piers with a cog and a sloop moored alongside, rowing boats, a treadwheel crane and goods on the quay. A wall rule may leave its sea side open (open_to).
+- tools/blender/harbour_props.py (new): quay_wall, quay_stairs, quay_pier, harbour_crane, cargo_pile, sloop, warehouse per region.
+- Layout harbour: wall and one gate on the land side, two warehouses, lamps, cargo and dock clutter.
+- Checked on the 1080: views from the hill, the sea and the quay; 1108 draws, 11.0 ms.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

@@ -21,6 +21,10 @@ about: White harbour walls, blue roofs, gulls. The tide has been coming in furth
 # WHAT: a town.
 name: Brinemouth
 
+[place brinemouth_harbour]
+# WHAT: the port's harbour quarter on the north bay below the town: the quay, the piers, the warehouses and the ships.
+name: The Free Quay
+
 [place tidal_flats]
 # WHAT: the ground where this region's boss waits.
 name: The Tidal Flats
