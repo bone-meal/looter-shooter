@@ -1,8 +1,9 @@
-Town walls and gates in each region's own stone
+Chapels, granaries, windmills, wells and stalls in each region's look
 
-- tools/blender/fantasy_walls.py: schemed() builds the town wall and gatehouse in a region's scheme: its stone and roof colours, pennants and banners in its trim colour, a timber-framed guard room only where the region builds in plaster, and in the desert a flat-roofed guard room and towers without caps. 16 models plus plain versions (town_wall_<scheme>, town_gate_<scheme>).
-- Walled towns use them through a wall rule naming town_wall_$ and town_gate_$ (core/fantasy_layout.gd fills in the region).
-- Checked on the 1080 at Millbrook, Dunehaven, Anvilgate and Oakenhold.
+- The chapel, granary, windmill, well and market stall are built for every region scheme (40 models plus plain versions): the region's stone, walls, timber and roof covering. In the desert the chapel has a flat roof and a domed tower, the granary a mud dome without timbers, and the well a cloth shade. Stall awnings are striped in the region's trim colour.
+- The layouts name them with $ so each place uses its region's version; any windmill_* is placed as a jointed scene so its sails still turn.
+- tools/fantasy_check.gd reads the gate width from the amber gate when a wall rule names town_gate_$ (it stopped with a script error after the last push).
+- Checked on the 1080 at Dunehaven, Rimegate, Anvilgate and Kettlewick: 1050-1134 draws, 13.8-15.4 ms.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

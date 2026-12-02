@@ -121,6 +121,9 @@ def build_all():
     model("granary", granary, plain=True)
 
     model("chapel", fantasy_walls.chapel, plain=True)
+    for scheme, look in SCHEMES.items():  # (polish pass) each region's own chapel and granary
+        model("chapel_" + scheme, fantasy_walls.schemed(fantasy_walls.chapel, look), plain=True)
+        model("granary_" + scheme, lambda m, look=look: fb.granary(m, look), plain=True)
 
     shed = fb.shed  # (polish pass) tools/blender/fantasy_buildings.py
     model("shed", shed, plain=True)

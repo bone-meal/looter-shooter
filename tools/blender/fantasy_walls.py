@@ -32,7 +32,7 @@ def stone(k=1.0, base=None):
 
 
 def schemed(build, s):
-    """`build` (town_wall or town_gate) in a region's scheme: its stone, its roofs (flat in the desert, no tower caps
+    """`build` (town_wall, town_gate or chapel) in a region's scheme: its stone, its roofs (flat in the desert, no tower caps
     there), its guard room walls (timber-framed only where the region builds in plaster) and its colours."""
     def made(m):
         global STONE, STONE_KIND, CAP, CAP_KIND, FLAT, TRIM, GUARD
@@ -204,7 +204,13 @@ def chapel(m):
         m.box(stone(0.86), (6.3, 0.5, 10.3), (0, 0.25, 0), bevel=fh.soft(0.04))
         tall(m, stone(), (6.0, 5.0, 10.0), (0, 0, 0))
         m.box(stone(0.78), (6.12, 0.16, 10.12), (0, 4.9, 0), bevel=0.0)
-        fh.gable_roof(m, CHAPEL, 3.0, 5.0, 5.0, 3.2, front=True, timbered=False, gable_window=False)
+        if FLAT:  # (polish pass) the desert's chapel: a flat roof behind a parapet
+            m.box(stone(0.8), (6.1, 0.3, 10.1), (0, 5.05, 0), bevel=0.0)
+            for side in (-1, 1):
+                m.box(stone(0.95), (0.3, 0.6, 10.2), (side * 3.0, 5.4, 0), bevel=0.0)
+                m.box(stone(0.95), (6.2, 0.6, 0.3), (0, 5.4, side * 5.0), bevel=0.0)
+        else:
+            fh.gable_roof(m, dict(CHAPEL, roof=CAP, kinds=dict(CHAPEL["kinds"], roof=CAP_KIND)), 3.0, 5.0, 5.0, 3.2, front=True, timbered=False, gable_window=False)
         for f in (-3.0, 0.0, 3.0):
             for sx in (-1, 1):
                 _lancet(m, glow, sx * 3.0, 1.7, 3.9, 0.8, side=sx, f=f)
@@ -227,10 +233,14 @@ def chapel(m):
                 m.box(K("wood", DARK), (0.12, 0.07, 1.0) if dx else (1.0, 0.07, 0.12), (dx * 2.02, 8.75 + k * 0.36, 6.6 + df * 2.02), bevel=0.0)
             cx, cf = (1, -1, -1, 1)[a] * 2.0, (1, 1, -1, -1)[a] * 2.0
             m.lathe(stone(1.05, PALE), [(0.3, 11.0), (0.3, 11.9), (0.03, 12.9)], (cx, 0, 6.6 + cf), segs=4)  # a pinnacle on each corner
-        m.lathe(K("slate", (0.3, 0.31, 0.38)), [(1.8, 11.1), (1.65, 11.5), (0.85, 14.4), (0.06, 17.6)], (0, 0, 6.6), segs=6 if fh.PLAIN else 8)
+        if FLAT:  # (polish pass) the desert's tower ends in a dome
+            m.lathe(stone(1.05, PALE), [(1.8, 11.1), (1.75, 11.9), (1.35, 12.9), (0.7, 13.6), (0.0, 13.8)], (0, 0, 6.6), segs=8 if fh.PLAIN else 12)
+        else:
+            m.lathe(K(CAP_KIND, tuple(v * 0.88 for v in CAP)), [(1.8, 11.1), (1.65, 11.5), (0.85, 14.4), (0.06, 17.6)], (0, 0, 6.6), segs=6 if fh.PLAIN else 8)
         if not fh.PLAIN:
-            m.rod(K("metal", IRON), 0.03, (0, 17.5, 6.6), (0, 18.6, 6.6), segs=4)
-            m.ball(K("metal", (0.8, 0.7, 0.3)), 0.12, (0, 18.1, 6.6), u=6, v=4)
+            top = 13.7 if FLAT else 17.5
+            m.rod(K("metal", IRON), 0.03, (0, top, 6.6), (0, top + 1.1, 6.6), segs=4)
+            m.ball(K("metal", (0.8, 0.7, 0.3)), 0.12, (0, top + 0.6, 6.6), u=6, v=4)
         _lancet(m, glow, 8.6, 5.0, 7.2, 0.8, x=0.0)
         door = [(-0.8, 0.3), (0.8, 0.3), (0.8, 2.2), (0.0, 3.1), (-0.8, 2.2)]
         m.prof(stone(1.12, PALE), 0.1, [(x * 1.2, 0.3 + (y - 0.3) * 1.08) for x, y in door], x=8.6, bevel=0.0, across="f")

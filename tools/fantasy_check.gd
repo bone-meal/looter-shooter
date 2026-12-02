@@ -585,7 +585,7 @@ func _check_ways(all: Dictionary, layout: FantasyLayout) -> void:
 					if layout.push_out(cx + cos(a) * r, cz + sin(a) * r, 0.45).distance_to(Vector2(cx + cos(a) * r, cz + sin(a) * r)) > 0.01:
 						stopped += 1
 				_need(stopped == 0, "%s: gate %d cannot be walked through (%d blocked steps)" % [place["id"], k, stopped])
-			var gate: Dictionary = props[String(rule["gate"])]
+			var gate: Dictionary = props[String(rule["gate"]).replace("$", "amber")]  # (polish pass) every region's gate is as wide
 			var passage := float(gate["w"]) * 0.5
 			var leaks := 0
 			var steps := int(TAU * radius / 0.2)

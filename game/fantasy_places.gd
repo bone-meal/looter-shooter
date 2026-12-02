@@ -699,7 +699,7 @@ func _build(id: String, items: Array) -> void:
 				if String(other["place"]) == id and String(other["kind"]) == String(item["station"]):
 					n += 1
 			stations.append({"kind": String(item["station"]), "at": at.origin, "place": id, "until": 0.0, "model": model, "yaw": float(item["turn"]), "n": n})
-		if model in JOINTED or String(item.get("loot", "")) != "":
+		if model in JOINTED or model.begins_with("windmill_") or String(item.get("loot", "")) != "":  # (polish pass) each region's own windmill
 			var made := FantasyModels.scene(model)
 			if made != null:
 				made.transform = at

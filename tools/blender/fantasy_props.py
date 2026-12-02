@@ -109,6 +109,10 @@ def build_all():
 
     stall = fb.stall
     model("stall", stall, plain=True)
+    for scheme, look in SCHEMES.items():  # (polish pass) each region's own windmill, well and market stall
+        model("windmill_" + scheme, lambda m, look=look: fb.windmill(m, look), plain=True)
+        model("well_" + scheme, lambda m, look=look: fb.well(m, look), plain=True)
+        model("stall_" + scheme, lambda m, look=look: fb.stall(m, look), plain=True)
 
     def forge(m):
         m.box(S(amber, "stone"), (2.2, 1.0, 1.6), (0, 0.5, 0), bevel=0.05)

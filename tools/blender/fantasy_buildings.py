@@ -68,20 +68,20 @@ def crate(m, x, f, y=0.0, s=0.65):
 
 
 # ---------------------------------------------------------------- the round granary
-def granary(m):
+def granary(m, s=AMBER):
     """Grain store of the farms: a stone drum with courses, a plastered barrel of a body tied by two timber ring beams
     and studs, a framed door up a stone stair, a hoist beam with a pulley under the eaves, and a thatch cone laid in
-    three tiers with a bound ridge and a finial."""
-    s = AMBER
+    three tiers with a bound ridge and a finial. (polish pass) In another region's scheme `s`: its stone, walls and
+    timber; its roof covering where that is not thatch, and a mud dome in the desert."""
     segs = 10 if plain() else 16
     m.lathe(S(s, "stone"), [(2.32, 0.0), (2.3, 0.95), (2.22, 1.05)], (0, 0, 0), segs=segs)
     if not plain():
         for k, y in enumerate((0.25, 0.55, 0.85)):  # stone courses
             m.lathe(fh.tone(S(s, "stone"), 0.82 + 0.06 * k), [(2.35, y - 0.03), (2.35, y + 0.03)], (0, 0, 0), segs=segs)
     m.lathe(S(s, "wall"), [(2.12, 1.0), (2.18, 2.8), (2.12, 4.55)], (0, 0, 0), segs=segs)
-    for y in (1.08, 2.8, 4.45):  # ring beams
+    for y in () if s.get("flat") else (1.08, 2.8, 4.45):  # ring beams (none on the desert's mud walls)
         m.lathe(S(s, "timber"), [(2.22, y - 0.09), (2.24, y), (2.22, y + 0.09)], (0, 0, 0), segs=segs)
-    n = 8 if plain() else 16
+    n = 0 if s.get("flat") else 8 if plain() else 16
     for k in range(n):  # studs between the ring beams
         a = math.pi / n + k * 2 * math.pi / n
         x, f = math.cos(a) * 2.2, math.sin(a) * 2.2
@@ -103,10 +103,15 @@ def granary(m):
         m.box(fh.tone(S(s, "stone"), 1.0 - 0.04 * (k % 2)), (1.2, 0.2 * (5 - k), 0.42), (0, 0.1 * (5 - k), 2.45 + k * 0.4), bevel=fh.soft(0.02))
     m.prof(S(s, "stone"), 0.24, [(2.2, 0.0), (4.45, 0.0), (4.45, 0.35), (2.2, 1.15)], x=0.72, bevel=0.0)
     # the roof: thatch in three tiers, a bound ridge, a finial
-    if plain():
+    if s.get("flat"):  # the desert: a mud dome
+        m.lathe(S(s, "roof"), [(2.4, 4.4), (2.1, 5.4), (1.4, 6.2), (0.0, 6.55)], (0, 0, 0), segs=segs)
+        if not plain():
+            m.lathe(fh.tone(S(s, "roof"), 0.85), [(2.42, 4.35), (2.42, 4.55)], (0, 0, 0), segs=segs)
+            m.lathe(S(s, "timber"), [(0.18, 6.5), (0.12, 6.85), (0.0, 6.9)], (0, 0, 0), segs=6)
+    elif plain():
         m.lathe(S(s, "roof"), [(2.85, 4.25), (1.5, 5.85), (0.1, 7.2)], (0, 0, 0), segs=segs)
     else:
-        thatch = K("thatch", STRAW)
+        thatch = K("thatch", STRAW) if s is AMBER or s.get("kinds", {}).get("roof") == "thatch" else S(s, "roof")
         shingles(m, thatch, 2.9, 0.35, 4.3, 7.0, 3, segs)
         m.lathe(fh.tone(thatch, 0.75), [(0.42, 6.75), (0.44, 6.95), (0.3, 7.15), (0.0, 7.2)], (0, 0, 0), segs=8)
         m.rod(S(s, "timber"), 0.06, (0, 7.1, 0), (0, 7.75, 0), r2=0.02, segs=6)
@@ -243,11 +248,11 @@ def watchtower(m):
 
 
 # ---------------------------------------------------------------- the windmill
-def windmill(m):
+def windmill(m, s=AMBER):
     """A tower mill: a stone foot in courses, a tapering plastered tower with framed windows, a heavy door with a
     hood, a stage round the waist on brackets, a boat-shaped cap on a curb with a tail pole, and four sails of lattice
-    frames (stocks, whips and bars) with cloth on two of them, all turning on the "Sails" node."""
-    s = AMBER
+    frames (stocks, whips and bars) with cloth on two of them, all turning on the "Sails" node. (polish pass) In another
+    region's scheme `s`: its stone, walls and timber."""
     segs = 12 if plain() else 18
     m.lathe(S(s, "stone"), [(2.65, 0.0), (2.6, 1.2), (2.48, 1.3)], (0, 0, 0), segs=segs)
     if not plain():
@@ -316,11 +321,11 @@ def windmill(m):
 
 
 # ---------------------------------------------------------------- the well
-def well(m):
+def well(m, s=AMBER):
     """A village well: a drum of dressed stones laid in staggered courses under a coping, water below, two posts on
     the coping braced to a cross beam, a winch roller with a crank, a rope down to a hooped bucket, and a small
-    shingled gable roof."""
-    s = AMBER
+    shingled gable roof. (polish pass) In another region's scheme `s`: its stone and timber, its roof covering, and
+    in the desert a flat cloth shade instead of the roof."""
     stone = S(s, "stone")
     segs = 10 if plain() else 14
     if plain():
@@ -352,7 +357,11 @@ def well(m):
         m.lathe(K("wood", WOOD), [(0.15, 0.0), (0.18, 0.3), (0.0, 0.3)], (0.0, 1.0, 0.0), segs=10)  # the bucket
         for h in (0.06, 0.24):
             m.lathe(K("metal", IRON), [(0.155 + 0.03 * h / 0.3 + 0.01, 1.0 + h - 0.02), (0.16 + 0.03 * h / 0.3 + 0.01, 1.0 + h + 0.02)], (0, 0, 0), segs=10)
-    roof = K("wood", (0.52, 0.4, 0.28))
+    if s.get("flat"):  # the desert: a cloth shade on the cross beam
+        m.box(K("cloth", s["trim"]), (2.5, 0.05, 2.1), (0, 3.2, 0), bevel=0.0)
+        m.walls = [[0.0, 0.0, 2.1, 2.1]]
+        return
+    roof = K("wood", (0.52, 0.4, 0.28)) if s is AMBER else S(s, "roof")
     m.prof(roof, 2.6, [(-1.05, 2.95), (0, 3.65), (1.05, 2.95), (1.05, 2.87), (0, 3.55), (-1.05, 2.87)], x=0, bevel=0.0)
     if not plain():
         for k in range(1, 4):
@@ -366,11 +375,11 @@ def well(m):
 
 
 # ---------------------------------------------------------------- the market stall
-def stall(m):
+def stall(m, s=AMBER):
     """A market stall: corner posts with knee braces, a plank counter on trestles with a front of boards, a striped
     awning on rafters with a scalloped valance, a back shelf, crates and baskets of produce, strings of onions and a
-    painted board."""
-    s = AMBER
+    painted board. (polish pass) In another region's scheme `s`: its timber, and the awning striped in its trim
+    colour."""
     timber = S(s, "timber")
     for sx in (-1, 1):
         for sf in (-1, 1):
@@ -396,7 +405,7 @@ def stall(m):
             beam(m, timber, (x, 2.85, -0.85), (x, 2.48, 1.05), 0.05, 0.07)
     stripes = 6
     for k in range(stripes):
-        col = (0.82, 0.24, 0.2) if k % 2 else (0.95, 0.9, 0.8)
+        col = ((0.82, 0.24, 0.2) if s is AMBER else s["trim"]) if k % 2 else (0.95, 0.9, 0.8)
         x = -1.45 + 2.9 * (k + 0.5) / stripes
         m.prof(K("cloth", col), 2.9 / stripes, [(-0.95, 2.95), (1.15, 2.55), (1.15, 2.51), (-0.95, 2.91)], x=x, bevel=0.0)
         if not plain():
