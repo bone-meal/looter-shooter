@@ -1,9 +1,9 @@
-Chapels, granaries, windmills, wells and stalls in each region's look
+Barns and coach houses in each region's look
 
-- The chapel, granary, windmill, well and market stall are built for every region scheme (40 models plus plain versions): the region's stone, walls, timber and roof covering. In the desert the chapel has a flat roof and a domed tower, the granary a mud dome without timbers, and the well a cloth shade. Stall awnings are striped in the region's trim colour.
-- The layouts name them with $ so each place uses its region's version; any windmill_* is placed as a jointed scene so its sails still turn.
-- tools/fantasy_check.gd reads the gate width from the amber gate when a wall rule names town_gate_$ (it stopped with a script error after the last push).
-- Checked on the 1080 at Dunehaven, Rimegate, Anvilgate and Kettlewick: 1050-1134 draws, 13.8-15.4 ms.
+- The barn is built for every region scheme (with plain versions): boarded and timber framed where the region builds in plaster, the region's stone walls in the snow, cinder and storm lands, and a flat roof without hay loft or hoist in the desert. Roofs use the region's covering.
+- The coach house is built per region the same way, with a beamed flat roof and back parapet in the desert.
+- The farm, manor, salt works, town, village and orchard layouts name them with $ so each place uses its region's version.
+- Checked on the 1080 at Rimegate, Anvilgate and Dunehaven: 1134-1174 draws, 13.0-14.7 ms.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

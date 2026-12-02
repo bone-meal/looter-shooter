@@ -97,25 +97,41 @@ def build_all():
     amber = SCHEMES["amber"]
 
     # ---------- farm and village buildings ----------
-    def barn(m):  # framed in oak, boarded between the posts, its gable and great doors to the yard
+    def barn(m, look=None):  # framed in oak, boarded between the posts, its gable and great doors to the yard
+        # (polish pass) `look` = another region's scheme: boarded walls under its roof covering where it builds in
+        # plaster, its own stone walls where it builds in stone, mud walls under a flat roof in the desert
+        b = fantasy_walls.BARN
+        framed, flat = True, False
+        if look is not None:
+            wall_kind = look.get("kinds", {}).get("wall", "plaster")
+            flat = bool(look.get("flat"))
+            framed = wall_kind == "plaster"
+            b = dict(b, roof=look["roof"], stone=look["stone"], kinds=dict(b["kinds"], roof=look.get("kinds", {}).get("roof", "roof")))
+            if not framed:
+                b = dict(b, wall=look["wall"], kinds=dict(b["kinds"], wall=wall_kind))
         with fantasy_kit.weathered():
-            m.box(K("stone", GREY), (9.2, 0.6, 12.2), (0, 0.3, 0), bevel=0.04)
-            m.box(S(fantasy_walls.BARN, "wall"), (9.0, 4.2, 12.0), (0, 2.7, 0), bevel=0.0)
-            for name, plane, half in (("front", 6.0, 4.5), ("back", 6.0, 4.5), ("right", 4.5, 6.0), ("left", 4.5, 6.0)):
+            m.box(K("stone", GREY) if look is None else S(b, "stone"), (9.2, 0.6, 12.2), (0, 0.3, 0), bevel=0.04)
+            m.box(S(b, "wall"), (9.0, 4.2, 12.0), (0, 2.7, 0), bevel=0.0)
+            for name, plane, half in (("front", 6.0, 4.5), ("back", 6.0, 4.5), ("right", 4.5, 6.0), ("left", 4.5, 6.0)) if framed else ():
                 face = fantasy_house.Face(m, name, plane, half)
-                fantasy_house.timber_face(face, fantasy_walls.BARN, 0.6, 4.2, gap=(0.0, 3.7) if name == "front" else None)
+                fantasy_house.timber_face(face, b, 0.6, 4.2, gap=(0.0, 3.7) if name == "front" else None)
                 face.box(K("timber", DARK), 2 * half - (3.9 if name == "front" else 0.0), 0.14, 0.08, (half - 1.3) if name == "front" else 0.0, 3.4, 0.03)  # a second rail high up
             front = fantasy_house.Face(m, "front", 6.0, 4.5)
-            fantasy_house.great_doors(front, fantasy_walls.BARN, 0.0, 0.15, 3.5, 3.6)
-            fantasy_house.gable_roof(m, fantasy_walls.BARN, 4.5, 6.0, 4.8, 3.2, front=True, gable_window=False)
-            front.box(K("wood", DARK), 1.3, 1.3, 0.1, 0.0, 5.9, 0.07)  # hay loft door
-            front.box(K("timber", DARK), 1.5, 0.14, 0.12, 0.0, 6.62, 0.08)
-            m.box(K("timber", DARK), (0.2, 0.22, 1.5), (0, 7.05, 6.6), bevel=0.0)  # hoist beam
-            m.rod(K("cloth", ROPE), 0.02, (0, 6.95, 7.25), (0, 5.6, 7.25), segs=4)
+            fantasy_house.great_doors(front, b, 0.0, 0.15, 3.5, 3.6)
+            if flat:
+                fantasy_house.flat_roof(m, b, 4.5, 6.0, 4.8)
+            else:
+                fantasy_house.gable_roof(m, b, 4.5, 6.0, 4.8, 3.2, front=True, gable_window=False)
+                front.box(K("wood", DARK), 1.3, 1.3, 0.1, 0.0, 5.9, 0.07)  # hay loft door
+                front.box(K("timber", DARK), 1.5, 0.14, 0.12, 0.0, 6.62, 0.08)
+                m.box(K("timber", DARK), (0.2, 0.22, 1.5), (0, 7.05, 6.6), bevel=0.0)  # hoist beam
+                m.rod(K("cloth", ROPE), 0.02, (0, 6.95, 7.25), (0, 5.6, 7.25), segs=4)
         if not fantasy_house.PLAIN:
             blob(m, K("thatch", STRAW), (1.4, 0.9, 1.2), (3.2, 0.7, 7.2), seed=5)
         m.walls = [[0.0, 0.0, 9.2, 12.2]]
     model("barn", barn, plain=True)
+    for scheme, look in SCHEMES.items():  # (polish pass) each region's own barn (amber's is the barn above)
+        model("barn_" + scheme, lambda m, look=look, scheme=scheme: barn(m, None if scheme == "amber" else look), plain=True)
 
     granary = fb.granary  # (polish pass) tools/blender/fantasy_buildings.py
     model("granary", granary, plain=True)

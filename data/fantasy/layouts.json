@@ -207,7 +207,7 @@
    {
     "station": "coach",
     "models": [
-     "coach_house"
+     "coach_house_$"
     ],
     "count": 1,
     "ring": [
@@ -425,7 +425,7 @@
    {
     "station": "coach",
     "models": [
-     "coach_house"
+     "coach_house_$"
     ],
     "count": 1,
     "ring": [
@@ -630,7 +630,7 @@
    {
     "station": "coach",
     "models": [
-     "coach_house"
+     "coach_house_$"
     ],
     "count": 1,
     "ring": [
@@ -650,7 +650,7 @@
     ]
    },
    {
-    "model": "barn",
+    "model": "barn_$",
     "at": [
      0.42,
      -0.36
@@ -766,7 +766,7 @@
     ]
    },
    {
-    "model": "barn",
+    "model": "barn_$",
     "at_m": [
      -25,
      12
@@ -1630,9 +1630,9 @@
   "crossing_pass": [{"model": "cairn", "at_m": [-3, -6]}, {"model": "cairn", "at_m": [3, -6]}, {"model": "prayer_flags", "at_m": [0, -6]}, {"model": "standing_stone", "at_m": [0, -10]}, {"model": "signpost", "at_m": [4, -1], "turn": 90}, {"models": ["cairn", "boulder_grey"], "count": 3, "ring": [0.9, 1.4]}],
   "crossing_ferry": [{"model": "signpost", "at_m": [4, -1], "turn": 90}, {"model": "bell_frame", "at_m": [-4, -4]}, {"model": "lamp_post", "at_m": [2.5, -5]}, {"models": ["nets", "crate", "barrel", "fish_rack", "sacks", "anchor"], "count": 5, "ring": [0.6, 1.2]}],
   "crossing_voyage": [{"model": "signpost", "at_m": [4, -1], "turn": 90}, {"model": "bell_frame", "at_m": [-4, -4]}, {"model": "lamp_post", "at_m": [2.5, -5]}, {"model": "anchor", "at_m": [-2, -7]}, {"models": ["crate", "barrel", "sacks", "crate", "nets", "cart"], "count": 7, "ring": [0.6, 1.3]}],
-  "manor": [{"model": "hall_$", "at": [0, -0.35], "turn": 180}, {"model": "fountain", "at": [0, 0.2]}, {"model": "banner_red", "at": [-0.25, -0.05]}, {"model": "banner_red", "at": [0.25, -0.05]}, {"model": "granary_$", "at": [-0.62, -0.1], "turn": 90}, {"model": "barn", "at": [0.64, -0.05], "turn": -90}, {"model": "well_$", "at": [-0.35, 0.45]}, {"models": ["lamp_post"], "count": 6, "ring": 0.5, "face": "in", "even": true}, {"models": ["cottage_$"], "count": 2, "ring": 0.78, "face": "in", "even": true}, {"models": ["statue", "bench", "bench", "veg_patch", "veg_patch", "beehive", "beehive"], "count": 10, "ring": [0.4, 0.85]}, {"models": ["fence"], "count": 18, "ring": 1.05, "face": "in", "even": true}, {"extras": 4, "ring": [0.3, 0.8]}, {"station": "coach", "models": ["coach_house"], "count": 1, "ring": [0.3, 0.8], "face": "in", "no_salt": true}],
+  "manor": [{"model": "hall_$", "at": [0, -0.35], "turn": 180}, {"model": "fountain", "at": [0, 0.2]}, {"model": "banner_red", "at": [-0.25, -0.05]}, {"model": "banner_red", "at": [0.25, -0.05]}, {"model": "granary_$", "at": [-0.62, -0.1], "turn": 90}, {"model": "barn_$", "at": [0.64, -0.05], "turn": -90}, {"model": "well_$", "at": [-0.35, 0.45]}, {"models": ["lamp_post"], "count": 6, "ring": 0.5, "face": "in", "even": true}, {"models": ["cottage_$"], "count": 2, "ring": 0.78, "face": "in", "even": true}, {"models": ["statue", "bench", "bench", "veg_patch", "veg_patch", "beehive", "beehive"], "count": 10, "ring": [0.4, 0.85]}, {"models": ["fence"], "count": 18, "ring": 1.05, "face": "in", "even": true}, {"extras": 4, "ring": [0.3, 0.8]}, {"station": "coach", "models": ["coach_house_$"], "count": 1, "ring": [0.3, 0.8], "face": "in", "no_salt": true}],
   "village_fishing": [{"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.14, 0.16]}, {"models": ["cottage_$"], "count": 6, "ring": 0.5, "face": "in", "even": true}, {"models": ["fish_rack", "nets", "nets", "boat", "drying_rack", "barrel", "crate", "anchor", "sacks", "laundry", "bench", "woodpile"], "count": 22, "ring": [0.2, 0.95]}, {"extras": 6, "ring": [0.2, 0.9]}],
-  "village_orchard": [{"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.12, 0.14]}, {"model": "barn", "at": [0.4, -0.36], "turn": 140}, {"models": ["cottage_$"], "count": 6, "ring": 0.45, "face": "in", "even": true}, {"models": ["tree_oak", "tree_ash", "tree_oak"], "count": 24, "ring": [0.72, 1.15]}, {"models": ["beehive", "ladder", "cart", "sacks", "barrel", "crate", "wheelbarrow", "bench", "fence", "tool_rack"], "count": 18, "ring": [0.18, 0.66]}, {"extras": 6, "ring": [0.2, 0.66]}],
+  "village_orchard": [{"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.12, 0.14]}, {"model": "barn_$", "at": [0.4, -0.36], "turn": 140}, {"models": ["cottage_$"], "count": 6, "ring": 0.45, "face": "in", "even": true}, {"models": ["tree_oak", "tree_ash", "tree_oak"], "count": 24, "ring": [0.72, 1.15]}, {"models": ["beehive", "ladder", "cart", "sacks", "barrel", "crate", "wheelbarrow", "bench", "fence", "tool_rack"], "count": 18, "ring": [0.18, 0.66]}, {"extras": 6, "ring": [0.2, 0.66]}],
   "village_wood": [{"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.14, 0.16]}, {"models": ["log_cabin", "cottage_$", "log_cabin"], "count": 6, "ring": 0.5, "face": "in", "even": true}, {"models": ["woodpile", "woodpile", "chopping_block", "sawhorse", "fallen_log", "stump", "cart", "tool_rack", "barrel", "sacks"], "count": 22, "ring": [0.2, 0.95]}, {"extras": 6, "ring": [0.2, 0.9]}],
   "hamlet": [{"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.15, 0.2]}, {"models": ["cottage_$"], "count": 3, "ring": 0.55, "face": "in", "even": true}, {"models": ["cart", "woodpile", "sacks", "barrel", "bench", "veg_patch", "coop", "trough", "fence", "fence"], "count": 12, "ring": [0.2, 0.95]}, {"extras": 4, "ring": [0.2, 0.9]}],
   "hamlet_coast": [{"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.15, 0.2]}, {"models": ["cottage_$"], "count": 3, "ring": 0.55, "face": "in", "even": true}, {"models": ["nets", "fish_rack", "boat", "anchor", "drying_rack", "barrel", "crate", "sacks", "bench", "laundry"], "count": 14, "ring": [0.2, 0.95]}, {"extras": 4, "ring": [0.2, 0.9]}],
@@ -1642,7 +1642,7 @@
   "bandit_hide": [{"station": "fire", "model": "campfire", "at": [0, 0]}, {"model": "watchtower", "at": [0.7, -0.5]}, {"models": ["tent_red"], "count": 4, "ring": 0.55, "face": "in", "even": true}, {"models": ["crate", "barrel", "crate", "sacks", "woodpile", "bench", "tool_rack", "fallen_log", "stump"], "count": 12, "ring": [0.2, 0.95]}],
   "chapel_yard": [{"model": "chapel_$", "at": [0, -0.25], "face": "in"}, {"model": "shrine", "at": [0.5, 0.45]}, {"models": ["cairn"], "count": 5, "ring": 0.8, "even": true}, {"models": ["bench", "fence", "fence", "lamp_post", "standing_stone"], "count": 6, "ring": [0.35, 0.95]}],
   "watch_post": [{"model": "watchtower", "at": [0, -0.2]}, {"station": "fire", "model": "campfire", "at": [0.1, 0.35]}, {"models": ["tent_blue"], "count": 2, "ring": 0.6, "face": "in", "even": true}, {"models": ["banner_blue", "woodpile", "barrel", "crate", "bench", "tool_rack"], "count": 7, "ring": [0.3, 0.95]}],
-  "salt_works": [{"model": "barn", "at": [0, -0.38], "turn": 180}, {"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.15, 0.2]}, {"station": "cauldron", "model": "cauldron", "at": [-0.2, 0.15]}, {"models": ["cottage_$"], "count": 4, "ring": 0.6, "face": "in", "even": true}, {"models": ["trough"], "count": 10, "ring": [0.75, 1.05]}, {"models": ["drying_rack", "sacks", "sacks", "barrel", "wheelbarrow", "cart", "nets", "bench", "laundry", "crate"], "count": 16, "ring": [0.2, 0.95]}, {"extras": 4, "ring": [0.2, 0.9]}],
+  "salt_works": [{"model": "barn_$", "at": [0, -0.38], "turn": 180}, {"model": "well_$", "at": [0, 0]}, {"station": "fire", "model": "campfire", "at": [0.15, 0.2]}, {"station": "cauldron", "model": "cauldron", "at": [-0.2, 0.15]}, {"models": ["cottage_$"], "count": 4, "ring": 0.6, "face": "in", "even": true}, {"models": ["trough"], "count": 10, "ring": [0.75, 1.05]}, {"models": ["drying_rack", "sacks", "sacks", "barrel", "wheelbarrow", "cart", "nets", "bench", "laundry", "crate"], "count": 16, "ring": [0.2, 0.95]}, {"extras": 4, "ring": [0.2, 0.9]}],
   "smugglers_cove": [{"station": "fire", "model": "campfire", "at": [0, 0]}, {"model": "watchtower", "at": [-0.7, -0.5]}, {"models": ["tent_red"], "count": 4, "ring": 0.55, "face": "in", "even": true}, {"models": ["lamp_post"], "count": 5, "ring": 0.9, "even": true}, {"models": ["boat", "boat", "crate", "barrel", "anchor", "nets", "crate", "sacks", "bench", "barrel", "tool_rack"], "count": 14, "ring": [0.2, 0.95]}],
   "struck_camp": [{"station": "fire", "model": "campfire", "at": [0, 0]}, {"model": "boat", "at": [0.3, -0.35], "turn": 30}, {"station": "cauldron", "model": "cauldron", "at_m": [-4, -3]}, {"models": ["tent_blue"], "count": 4, "ring": 0.6, "face": "in", "even": true}, {"models": ["anchor", "nets", "crate", "barrel", "laundry", "bench", "sacks", "nets", "woodpile", "fish_rack"], "count": 12, "ring": [0.2, 0.95]}],
   "beacon_post": [{"model": "watchtower", "at": [0, -0.2]}, {"model": "bell_frame", "at": [0.35, 0.1]}, {"station": "fire", "model": "campfire", "at": [-0.1, 0.4]}, {"model": "shed", "at": [-0.5, -0.1], "turn": 90}, {"models": ["lamp_post"], "count": 4, "ring": 0.8, "even": true}, {"models": ["woodpile", "woodpile", "barrel", "crate", "bench", "tool_rack"], "count": 7, "ring": [0.3, 0.95]}],
