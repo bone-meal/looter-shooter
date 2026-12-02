@@ -3,8 +3,12 @@
 # great limbs and a crown of leaf clumps. Made in code (faceted, vertex-coloured) and merged into two meshes for all
 # the trees (bark, leaves: two draw calls). Colliders are smooth on purpose (director: no getting stuck): the trunk
 # is a stack of convex shells (the flare is a steep cone: a wall, nothing to wedge in), each root a low convex hump
-# you walk over; limbs and leaves have none (out of reach). The navigation mesh sees the same colliders.
-# Dependencies: game/surface_library.gd (fx_bark, fx_leaf: grain surfaces coloured by the mesh), core/tree_shape.gd.
+# you walk over; leaves have none. (polish pass) The limbs are in reach of the treetop village, so each limb section is a
+# smooth convex shell too, and a limb is grown again (another angle, height, pitch) until it keeps out of the village's
+# decks (and their head room), bridges, catwalks, ladders and lifts. The navigation mesh sees the trunk and roots, not the
+# limbs (their own body, group nav_skip).
+# Dependencies: game/surface_library.gd (fx_bark, fx_leaf: grain surfaces coloured by the mesh), core/tree_shape.gd,
+# core/treetop_rules.gd (handed in: where the village is).
 extends RefCounted
 
 const SurfaceLibrary = preload("res://game/surface_library.gd")
@@ -17,7 +21,11 @@ const SECTIONS := [-0.6, 0.6, 1.8, 4.2, 9.0, 16.0, 24.0]  # the trunk's convex c
 # flared foot so each shell hugs the curve instead of bulging out past it)
 
 
-static func build(parent: Node3D, land: RefCounted, centre: Vector3) -> void:
+const LIMB_TRIES := 24  # a limb that keeps hitting the village after this many tries is left off
+
+
+static func build(parent: Node3D, land: RefCounted, centre: Vector3, tops: RefCounted = null) -> void:
+	var keep_out := _keep_out(tops)
 	var bark := SurfaceTool.new()
 	bark.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var leaves := SurfaceTool.new()
@@ -26,13 +34,18 @@ static func build(parent: Node3D, land: RefCounted, centre: Vector3) -> void:
 	body.name = "GiantTrees"
 	body.position = centre
 	parent.add_child(body)
+	var limbs := StaticBody3D.new()  # the limbs' shells: out of the navigation mesh (nothing walks up there)
+	limbs.name = "GiantTreeLimbs"
+	limbs.position = centre
+	limbs.add_to_group(&"nav_skip")
+	parent.add_child(limbs)
 	var any := false
 	for b: Dictionary in land.get("blocks"):
 		if String(b["kind"]) != "tree":
 			continue
 		any = true
 		var at: Vector2 = b["a"]
-		_tree(bark, leaves, body, at, float(land.call("height_at", at.x, at.y)), float(b["height"]), float(b["girth"]), TreeShape.seed_of(at))
+		_tree(bark, leaves, body, at, float(land.call("height_at", at.x, at.y)), float(b["height"]), float(b["girth"]), TreeShape.seed_of(at), keep_out, limbs)
 	if not any:
 		return
 	for pair: Array in [[bark, "fx_bark"], [leaves, "fx_leaf"]]:
@@ -50,7 +63,53 @@ static func radius_at(y: float, height: float, girth: float) -> float:
 	return TreeShape.radius_at(y, height, girth)
 
 
-static func _tree(bark: SurfaceTool, leaves: SurfaceTool, body: StaticBody3D, at: Vector2, ground: float, height: float, girth: float, seed_n: int) -> void:
+# The treetop village's room, for the limbs to keep out of: [capsules [a, b, radius]], [slabs {at, y0, y1, ring reach
+# or half size, ring}]: a deck and 2.6 m of head room over it, a bridge or catwalk walked on, a ladder or lift climbed.
+static func _keep_out(tops: RefCounted) -> Array:
+	var capsules: Array = []
+	var slabs: Array = []
+	if tops == null:
+		return [capsules, slabs]
+	for deck: Dictionary in tops.get("decks"):
+		if int(deck.get("island", 0)) < 0:
+			continue  # the offshore rig: no trees there
+		slabs.append({"at": deck["at"], "y0": float(deck["y"]) - 0.8, "y1": float(deck["y"]) + 2.8, "ring": deck["kind"] == "ring",
+			"reach": deck["outer"]})
+	for way: Dictionary in tops.get("ways"):
+		if way.has("a") and way.has("b"):
+			capsules.append([(way["a"] as Vector3) + Vector3(0, 1.2, 0), (way["b"] as Vector3) + Vector3(0, 1.2, 0), 2.0])
+		elif way.has("foot") and way.has("top"):
+			capsules.append([way["foot"], (way["top"] as Vector3) + Vector3(0, 2.4, 0), 1.6])
+	return [capsules, slabs]
+
+
+# Whether a limb (base to tip, the little arch, radius r0 -> r1) would come into the village's room.
+static func _limb_hits(base: Vector3, tip: Vector3, r0: float, r1: float, keep_out: Array) -> bool:
+	for i in 11:
+		var t := float(i) / 10.0
+		var c := base.lerp(tip, t) + Vector3(0, sin(t * PI) * 0.6, 0)
+		var r := lerpf(r0, r1, t)
+		for cap: Array in keep_out[0]:
+			var a: Vector3 = cap[0]
+			var b: Vector3 = cap[1]
+			var k := clampf((c - a).dot(b - a) / maxf((b - a).length_squared(), 0.001), 0.0, 1.0)
+			if c.distance_to(a.lerp(b, k)) < float(cap[2]) + r:
+				return true
+		for slab: Dictionary in keep_out[1]:
+			if c.y + r < float(slab["y0"]) or c.y - r > float(slab["y1"]):
+				continue
+			var d := Vector2(c.x, c.z) - (slab["at"] as Vector2)
+			if bool(slab["ring"]):
+				if d.length() < float(slab["reach"]) + 0.6 + r:
+					return true
+			else:
+				var half: Vector2 = slab["reach"]
+				if absf(d.x) < half.x + 0.6 + r and absf(d.y) < half.y + 0.6 + r:
+					return true
+	return false
+
+
+static func _tree(bark: SurfaceTool, leaves: SurfaceTool, body: StaticBody3D, at: Vector2, ground: float, height: float, girth: float, seed_n: int, keep_out: Array = [[], []], limbs: StaticBody3D = null) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_n
 	var noise := FastNoiseLite.new()
@@ -123,19 +182,32 @@ static func _tree(bark: SurfaceTool, leaves: SurfaceTool, body: StaticBody3D, at
 	var limb_n := rng.randi_range(6, 7)
 	var trunk_top := Vector3(at.x + lean.x, ground + top, at.y + lean.y)
 	for k in limb_n:
-		var a := TAU * (float(k) + rng.randf_range(-0.2, 0.2)) / float(limb_n)
-		var start_y := height * rng.randf_range(0.45, 0.68)
-		var t0 := start_y / top
-		var base := Vector3(at.x + lean.x * t0 * t0, ground + start_y, at.y + lean.y * t0 * t0)
-		var pitch := rng.randf_range(0.22, 0.55)
-		var length := rng.randf_range(10.0, 15.0)
-		var dir := Vector3(cos(a) * cos(pitch), sin(pitch), sin(a) * cos(pitch))
-		var tip := base + dir * length
-		_limb(bark, base, tip, girth * 0.5, girth * 0.15)
-		var fork_at := base.lerp(tip, 0.6) + Vector3(0, 0.36, 0)
-		var fa := a + (0.65 if rng.randf() < 0.5 else -0.65)
-		var fork_tip := fork_at + Vector3(cos(fa), rng.randf_range(0.3, 0.6), sin(fa)) * rng.randf_range(5.0, 7.0)
-		_limb(bark, fork_at, fork_tip, girth * 0.22, girth * 0.1)
+		var base := Vector3.ZERO
+		var tip := Vector3.ZERO
+		var fork_at := Vector3.ZERO
+		var fork_tip := Vector3.ZERO
+		var clear := false
+		for attempt in LIMB_TRIES:  # grown again until it keeps out of the treetop village (the first try is the old limb)
+			var a := TAU * (float(k) + rng.randf_range(-0.2, 0.2) + (float(attempt) * 0.37 if attempt > 0 else 0.0)) / float(limb_n)
+			var start_y := height * rng.randf_range(0.45, 0.68) if attempt < 4 else rng.randf_range(height * 0.45, top - 0.3)  # later tries: anywhere up the trunk (over a village's top ring)
+			var t0 := start_y / top
+			base = Vector3(at.x + lean.x * t0 * t0, ground + start_y, at.y + lean.y * t0 * t0)
+			var pitch := rng.randf_range(0.22, 0.55)
+			var length := rng.randf_range(10.0, 15.0)
+			var dir := Vector3(cos(a) * cos(pitch), sin(pitch), sin(a) * cos(pitch))
+			tip = base + dir * length
+			fork_at = base.lerp(tip, 0.6) + Vector3(0, 0.36, 0)
+			var fa := a + (0.65 if rng.randf() < 0.5 else -0.65)
+			fork_tip = fork_at + Vector3(cos(fa), rng.randf_range(0.3, 0.6), sin(fa)) * rng.randf_range(5.0, 7.0)
+			# the stretch inside the trunk does not count (a ring deck hugs the trunk there)
+			var out := base + (tip - base).normalized() * (radius_at(base.y - ground, height, girth) + 0.4)
+			if not _limb_hits(out, tip, girth * 0.45, girth * 0.15, keep_out) and not _limb_hits(fork_at, fork_tip, girth * 0.22, girth * 0.1, keep_out):
+				clear = true
+				break
+		if not clear:
+			continue
+		_limb(bark, base, tip, girth * 0.5, girth * 0.15, limbs)
+		_limb(bark, fork_at, fork_tip, girth * 0.22, girth * 0.1, limbs)
 		var r_mid := rng.randf_range(3.4, 4.4)
 		_clump(leaves, _above_top_deck(base.lerp(tip, 0.55) + Vector3(0, 1.8, 0), r_mid, at, ground), r_mid, rng)
 		var r_fork := rng.randf_range(3.6, 4.8)
@@ -178,8 +250,8 @@ static func _root_piece(st: SurfaceTool, body: StaticBody3D, a: Vector2, b: Vect
 	_shell(body, hull)
 
 
-# A tapering limb (6-sided) from base to tip.
-static func _limb(st: SurfaceTool, base: Vector3, tip: Vector3, r0: float, r1: float) -> void:
+# A tapering limb (6-sided) from base to tip; with a body, one smooth convex collider per section.
+static func _limb(st: SurfaceTool, base: Vector3, tip: Vector3, r0: float, r1: float, body: StaticBody3D = null) -> void:
 	var axis := (tip - base).normalized()
 	var u := axis.cross(Vector3.UP).normalized()
 	if u.length_squared() < 0.01:
@@ -203,6 +275,11 @@ static func _limb(st: SurfaceTool, base: Vector3, tip: Vector3, r0: float, r1: f
 		for j in 6:
 			var j2 := (j + 1) % 6
 			_quad(st, rings[i][j], rings[i][j2], rings[i + 1][j2], rings[i + 1][j], inside, _bark_tone)
+		if body != null:
+			var hull := PackedVector3Array()
+			for p: Vector3 in rings[i] + rings[i + 1]:
+				hull.append(p)
+			_shell(body, hull)
 
 
 # A leaf clump: a squashed, lumpy icosahedron (subdivided once), darker underneath.

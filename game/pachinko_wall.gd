@@ -7,6 +7,7 @@ extends Node3D
 
 const Sim = preload("res://core/pachinko_sim.gd")
 const DataStore = preload("res://core/data_store.gd")
+const StaticFold = preload("res://game/static_fold.gd")
 
 signal ball_landed(pocket: int, coins: int, pocket_name: String)
 signal jackpot_won  # (polish1 item 75) the fever balls lit every jackpot lamp
@@ -58,6 +59,7 @@ func _ready() -> void:
 	_kinds = data.get("pocket_kinds", [])
 	_lamps_needed = int((data.get("jackpot", {}) as Dictionary).get("lamps", 3))
 	_cabinet()
+	StaticFold.fold(self)  # (polish pass) the cabinet's still boxes into one mesh (pegs, pockets and lamps that flash come after)
 	_build_pegs()
 	_build_pockets()
 	_build_balls()

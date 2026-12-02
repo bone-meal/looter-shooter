@@ -6,6 +6,7 @@ extends Node3D
 const SymbolArt = preload("res://game/symbol_art.gd")
 const ChipStack = preload("res://game/chip_stack.gd")
 const Blackjack = preload("res://core/blackjack_rules.gd")
+const StaticFold = preload("res://game/static_fold.gd")
 
 const TOP := 0.95
 const CARD_W := 0.1
@@ -30,6 +31,7 @@ var _quiet := false  # true while applying another player's table events (no re-
 
 func _ready() -> void:
 	_table()
+	StaticFold.fold(self)  # (polish pass) the table's still boxes into one mesh (cards and chips come after, their own)
 	_card_pool()
 	for hand in 2:
 		var stack: Node3D = ChipStack.new()

@@ -9,6 +9,7 @@ extends RefCounted
 const PachinkoWall = preload("res://game/pachinko_wall.gd")
 const SlotMachine = preload("res://game/slot_machine.gd")
 const StaffCrew = preload("res://game/staff_crew.gd")
+const StaticFold = preload("res://game/static_fold.gd")
 const BlackjackTable = preload("res://game/blackjack_table.gd")
 const RouletteTable = preload("res://game/roulette_table.gd")
 const GunVendor = preload("res://game/gun_vendor.gd")
@@ -159,8 +160,22 @@ static func build_steps(parent: Node3D, center: Vector3, out: Dictionary) -> Arr
 		card_vendor.rotation_degrees.y = 90.0
 		root.add_child(card_vendor)
 		(st["crew"] as StaffCrew).add_obstacle(Vector3(13.0, 0.0, -9.6), 0.6, 0.9)
+		for child in root.get_children():  # (polish pass) indoors the roof shades everything: only the room's own shell casts sun shadows
+			if not (child is MeshInstance3D):
+				no_sun_shadows(child)
+		StaticFold.fold(root)  # (polish pass) the room's own still boxes (walls, lights, signs, bar) into one mesh
 		out.merge({"vendors": st["vendors"], "pachinko": st["wall"], "slots": st["slots"], "blackjack": st["bj"], "roulette": st["rt"], "crew": st["crew"], "bj_dealer": st["bj_dealer"], "rt_dealer": st["rt_dealer"], "card_table": st["card_table"], "card_dealer": st["card_dealer"], "card_vendor": card_vendor, "player_tables": player_tables, "poker": st["poker"], "poker_people": st["poker_people"]}, true))
 	return steps
+
+
+# (polish pass) Everything under `node` stops casting shadows. For things indoors, under a roof that already shades
+# them from the sun: each caster was drawn again in every shadow split (the casino's table views ~3000 draws on the
+# 1080). The lamps here are shadowless, so nothing is lost but the sun through the door.
+static func no_sun_shadows(node: Node) -> void:
+	if node is GeometryInstance3D:
+		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for child in node.get_children():
+		no_sun_shadows(child)
 
 
 # (D3) A round cocktail bar in the middle of the east half: glowing counter rim, bottle tower, stools, a bartender.

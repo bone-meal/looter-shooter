@@ -8,6 +8,7 @@ extends Node3D
 
 const ChipStack = preload("res://game/chip_stack.gd")
 const Rules = preload("res://core/poker_rules.gd")
+const StaticFold = preload("res://game/static_fold.gd")
 
 const TOP := 0.92
 const RX := 1.45  # the felt's half length ...
@@ -29,6 +30,7 @@ var _back_mat: StandardMaterial3D
 
 func _ready() -> void:
 	_build_table()
+	StaticFold.fold(self)  # (polish pass) the table's still parts into one mesh (cards, chips and the button come after)
 	_back_mat = _mat(Color(0.1, 0.16, 0.45))
 	for i in 5 + 2 * SEAT_ANGLES.size():
 		_cards.append(_new_card())

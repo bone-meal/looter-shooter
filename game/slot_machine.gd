@@ -1,9 +1,11 @@
 # Purpose: one 3D slot machine: cabinet, three real cylinder drums (20 symbol facets each, one mesh per drum) that spin and stop one after another with a bounce, jackpot marquee with the pot, chase bulbs that flash on wins, a lever that pulls. Draws only; the result is decided by core/slot_math.gd and passed in.
-# Dependencies: game/symbol_art.gd, data/slots.json (strip order), core/data_store.gd.
+# Dependencies: game/symbol_art.gd, data/slots.json (strip order), core/data_store.gd, game/static_fold.gd (the cabinet's
+# still boxes folded into one mesh; the drums, bulbs and lever stay their own).
 extends Node3D
 
 const SymbolArt = preload("res://game/symbol_art.gd")
 const DataStore = preload("res://core/data_store.gd")
+const StaticFold = preload("res://game/static_fold.gd")
 
 signal finished  # all three reels have stopped
 
@@ -46,6 +48,7 @@ func _ready() -> void:
 		_drums.append(_make_drum(k))
 	_lights_and_labels()
 	_lever_build()
+	StaticFold.fold(self, _bulbs)  # (polish pass) ~25 boxes -> 2 draw calls
 	for k in 3:
 		_drums[k].rotation.x = _angle_for_stop(k * 7 % FACETS)
 

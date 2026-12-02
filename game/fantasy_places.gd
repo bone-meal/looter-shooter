@@ -116,8 +116,7 @@ func _post_travellers(words: Dictionary) -> void:
 	var looks: Array = rule["looks"]
 	var count := 0
 	for r in terrain.roads.size():
-		var road: PackedVector2Array = terrain.roads[r]
-		var length := road[0].distance_to(road[1]) + road[1].distance_to(road[2])
+		var length := terrain.road_length(r)
 		var from := terrain.place(String(terrain.road_ends[r][0]))
 		var to := terrain.place(String(terrain.road_ends[r][1]))
 		var first := float(from["flat"]) * float(rule["keep_out"]) + 4.0  # they turn round at the edge of a place
@@ -783,8 +782,8 @@ func _road_signs(id: String, holder: Node3D, body: StaticBody3D) -> void:
 			other = String(ends[0])
 		else:
 			continue
-		var length := line[0].distance_to(line[1]) + line[1].distance_to(line[2])
-		leaving.append([(line[1] - center).normalized(), String(terrain.place(other).get("name", other)), length])
+		var first := line[1] if String(ends[0]) == id else line[line.size() - 2]  # the way it leaves this place
+		leaving.append([(first - center).normalized(), String(terrain.place(other).get("name", other)), terrain.road_length(k)])
 	if leaving.is_empty():
 		return
 	var wood := FantasyModels.tinted("timber", Color(0.55, 0.42, 0.28))

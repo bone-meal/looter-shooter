@@ -72,7 +72,7 @@ static func build(parent: Node3D, land: Archipelago = null) -> Dictionary:
 	_palms(parent, land, clear)
 	_rocks(parent, land, clear)
 	IslandTerrain.build(parent, land, CENTER)
-	GiantTrees.build(parent, land, CENTER)
+	GiantTrees.build(parent, land, CENTER, tops)  # (polish pass) the limbs keep out of the village
 	_plants(parent, land, clear)
 	var debris: Array = []
 	for i in land.bridges.size():

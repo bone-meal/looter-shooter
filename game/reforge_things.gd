@@ -2,10 +2,11 @@
 # its beam sweeps once the lens is fitted), the cliff foghorn (its crank turns while held, its lamp glows once done), the
 # tide wheel (turns while its ritual runs and for good once done) and the brass lens lying where it was dropped this run.
 # Each piece gets one smooth collider (no snagging: a cylinder for the tower, a box for the rest). Draws only.
-# Dependencies: game/fantasy_models.gd. `setup(places, lens_spots)` before add_child; `show_state` when anything changes.
+# Dependencies: game/fantasy_models.gd, game/fx_kit.gd (the lamp's flare). `setup(places, lens_spots)` before add_child; `show_state` when anything changes.
 extends Node3D
 
 const FantasyModels = preload("res://game/fantasy_models.gd")
+const FxKit = preload("res://game/fx_kit.gd")
 
 const LIT := {"lighthouse": Color(1.0, 0.9, 0.55), "foghorn": Color(1.0, 0.3, 0.15), "tide_wheel": Color(0.4, 0.9, 1.0)}
 
@@ -79,7 +80,27 @@ func _solid(root: Node3D, made: Node3D, id: String, radius: float) -> void:
 	root.add_child(body)
 
 
-# The lighthouse's beam: two long faint cones out of the lamp's two lenses (unshaded, added light, no shadow).
+# (polish pass: it was faint in daylight) The beam's light: bright at the lamp, fading along the cone, soft at its edges
+# (by how square on it is seen), added to what is behind.
+const BEAM_CODE := """shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+uniform vec3 tint : source_color = vec3(1.0, 0.9, 0.6);
+uniform float strength = 0.85;
+uniform float reach = 36.6;
+varying float along;
+void vertex() {
+	along = clamp(abs(VERTEX.z) / reach, 0.0, 1.0);
+}
+void fragment() {
+	float facing = smoothstep(0.05, 0.75, abs(dot(NORMAL, VIEW)));
+	float fade = pow(1.0 - along, 1.5);
+	ALBEDO = tint * strength * facing * fade * (1.0 + 2.5 * exp(-along * 14.0));
+}
+"""
+
+
+# The lighthouse's beam: two long cones out of the lamp's two lenses (unshaded, added light, no shadow) and a flare at
+# the lamp itself.
 func _make_beam() -> MeshInstance3D:
 	var cone := CylinderMesh.new()
 	cone.top_radius = 0.3
@@ -89,12 +110,10 @@ func _make_beam() -> MeshInstance3D:
 	cone.rings = 1
 	cone.cap_top = false
 	cone.cap_bottom = false
-	var light := StandardMaterial3D.new()
-	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	light.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	light.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	light.cull_mode = BaseMaterial3D.CULL_DISABLED
-	light.albedo_color = Color(1.0, 0.92, 0.6, 0.18)
+	var shader := Shader.new()
+	shader.code = BEAM_CODE
+	var light := ShaderMaterial.new()
+	light.shader = shader
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side: float in [1.0, -1.0]:  # each cone lies along z, its narrow end at the lamp
@@ -105,6 +124,15 @@ func _make_beam() -> MeshInstance3D:
 	beam.material_override = light
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	beam.visible = false
+	var flare := MeshInstance3D.new()  # the lamp's glow, seen from every side (shown and hidden with the beam)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(3.2, 3.2)
+	flare.mesh = quad
+	var flare_mat := FxKit.glow(Color(1.0, 0.88, 0.55, 1.0), true, FxKit.soft_dot()).duplicate() as StandardMaterial3D
+	flare_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	flare.material_override = flare_mat
+	flare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beam.add_child(flare)
 	return beam
 
 

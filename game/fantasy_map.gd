@@ -110,7 +110,7 @@ func _draw() -> void:
 				draw_line(_spot(pts[i].x, pts[i].y, sheet), _spot(pts[i + 1].x, pts[i + 1].y, sheet), ChartPainter.RIVER, clampf(wid[i] * 0.14, 1.0, 2.6), true)
 	var font := Style.font()
 	# roads: dotted ink between the places they join
-	for road: PackedVector2Array in terrain.roads:  # each road is a bent line of three points
+	for road: PackedVector2Array in terrain.roads:  # each road is a bent line (its ends and bends)
 		for i in road.size() - 1:
 			draw_dashed_line(_spot(road[i].x, road[i].y, sheet), _spot(road[i + 1].x, road[i + 1].y, sheet), Color(INKED, 0.55), 1.5, 5.0)
 	# regions: a spaced name and the levels found there (a country's regions are only the looks its land wears)

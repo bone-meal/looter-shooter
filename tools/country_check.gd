@@ -35,8 +35,7 @@ func _init() -> void:
 			problems += 1
 	var names: Array = d["world"]["roads"]
 	for r in t.roads.size():
-		var road: PackedVector2Array = t.roads[r]
-		var length := road[0].distance_to(road[1]) + road[1].distance_to(road[2])
+		var length := t.road_length(r)
 		var out := 0.0
 		for i in int(length / 4.0) + 1:
 			var q := t.road_point(r, float(i) * 4.0)

@@ -26,7 +26,7 @@ var _blend: float
 var _ring_center := Vector2.ZERO
 var _ring_radius := 0.0
 var lakes: Array = []  # {"id", "name", "x", "z", "r", "depth", "level", "water"}: level is worked out from the land around
-var roads: Array = []  # PackedVector2Array per road: a bent line between two places
+var roads: Array = []  # PackedVector2Array per road: a bent line between two places (its ends and one or more bends)
 var road_ends: Array = []  # (polish1 item 123) per road (same order): [place id at its start, place id at its end]
 var areas: Array = []  # (polish1 item 129) named areas: {"id", "name", "region", "x", "z" (where the map / compass name it), "cx", "cz" (a circle's centre), "radius", "inner", "road" (PackedVector2Array or empty), "width"}
 var _place_level := PackedFloat32Array()  # ground level of each place (same order as `places`)
@@ -170,15 +170,18 @@ func _init(world_data: Dictionary) -> void:
 		var from := Vector2(float(a["pos"][0]), float(a["pos"][1]))
 		var to := Vector2(float(b["pos"][0]), float(b["pos"][1]))
 		var bend := (to - from).orthogonal().normalized() * (to - from).length() * 0.14 * (hash01(int(from.x), int(to.y), 5) - 0.5) * 2.0
-		var middle := (from + to) * 0.5 + bend
+		var line := PackedVector2Array([from])
 		var most := GRADE_MOST
-		for k in range(2, pair.size()):  # (polish1 F3) a road may name the point it bends through ([x, z]: round a lake, a hill) and how steep it may climb (a number)
+		for k in range(2, pair.size()):  # (polish1 F3) a road may name the points it bends through ([x, z]: round a lake, a hill; several in order = a winding climb) and how steep it may climb (a number)
 			if pair[k] is Array:
-				middle = Vector2(float(pair[k][0]), float(pair[k][1]))
+				line.append(Vector2(float(pair[k][0]), float(pair[k][1])))
 			else:
 				most = float(pair[k])
+		if line.size() == 1:
+			line.append((from + to) * 0.5 + bend)
+		line.append(to)
 		_road_most.append(most)
-		roads.append(PackedVector2Array([from, middle, to]))
+		roads.append(line)
 		road_ends.append([String(pair[0]), String(pair[1])])
 	for entry: Dictionary in data.get("areas", []):
 		var area := {"id": String(entry["id"]), "name": String(entry.get("name", "")), "region": String(entry.get("region", "")), "radius": float(entry.get("radius", 0.0)),
@@ -190,7 +193,7 @@ func _init(world_data: Dictionary) -> void:
 				var b0 := place(String(ends[1]))
 				var pa := Vector2(float(a0.get("pos", [0, 0])[0]), float(a0.get("pos", [0, 0])[1]))
 				var pb := Vector2(float(b0.get("pos", [0, 0])[0]), float(b0.get("pos", [0, 0])[1]))
-				if (road[0].is_equal_approx(pa) and road[2].is_equal_approx(pb)) or (road[0].is_equal_approx(pb) and road[2].is_equal_approx(pa)):
+				if (road[0].is_equal_approx(pa) and road[road.size() - 1].is_equal_approx(pb)) or (road[0].is_equal_approx(pb) and road[road.size() - 1].is_equal_approx(pa)):
 					area["road"] = road
 			var line: PackedVector2Array = area["road"]
 			if not line.is_empty():
@@ -215,12 +218,14 @@ func _init(world_data: Dictionary) -> void:
 		_lake_level.append(float(lake["level"]))
 		_lake_depth.append(float(lake["depth"]))
 	for road: PackedVector2Array in roads:
+		var done := 0.0
 		for i in road.size() - 1:
 			var index := _seg_a.size()
 			_seg_a.append(road[i])
 			_seg_b.append(road[i + 1])
 			_seg_road.append(roads.find(road))
-			_seg_from.append(0.0 if i == 0 else road[0].distance_to(road[1]))
+			_seg_from.append(done)
+			done += road[i].distance_to(road[i + 1])
 			var reach := CALM_FAR + 6.0
 			for cz in range(floori((minf(road[i].y, road[i + 1].y) - reach) / SEG_CELL), floori((maxf(road[i].y, road[i + 1].y) + reach) / SEG_CELL) + 1):
 				for cx in range(floori((minf(road[i].x, road[i + 1].x) - reach) / SEG_CELL), floori((maxf(road[i].x, road[i + 1].x) + reach) / SEG_CELL) + 1):
@@ -500,9 +505,8 @@ func _in_flat(x: float, z: float) -> bool:
 # up toward it: on a hillside a road now ramps up to a terrace instead of meeting its edge as a step.
 func _grade_roads() -> void:
 	for r in roads.size():
-		var road: PackedVector2Array = roads[r]
 		var rise := _road_most[r] * GRADE_STEP  # the most the bed climbs from one sample to the next
-		var length := road[0].distance_to(road[1]) + road[1].distance_to(road[2])
+		var length := road_length(r)
 		var count := maxi(ceili(length / GRADE_STEP) + 1, 2)
 		var raw := PackedFloat32Array()
 		var wet := PackedByteArray()
@@ -573,13 +577,25 @@ func _grade_roads() -> void:
 	_graded = true
 
 
-# The point `along` metres down a road (its bent line of three points).
+# The point `along` metres down a road (its bent line).
 func road_point(road_index: int, along: float) -> Vector2:
 	var road: PackedVector2Array = roads[road_index]
-	var first := road[0].distance_to(road[1])
-	if along <= first:
-		return road[0].lerp(road[1], along / maxf(first, 0.001))
-	return road[1].lerp(road[2], minf((along - first) / maxf(road[1].distance_to(road[2]), 0.001), 1.0))
+	for i in road.size() - 2:
+		var leg := road[i].distance_to(road[i + 1])
+		if along <= leg:
+			return road[i].lerp(road[i + 1], along / maxf(leg, 0.001))
+		along -= leg
+	var last := road.size() - 2
+	return road[last].lerp(road[last + 1], minf(along / maxf(road[last].distance_to(road[last + 1]), 0.001), 1.0))
+
+
+# A road's length along its bends.
+func road_length(road_index: int) -> float:
+	var road: PackedVector2Array = roads[road_index]
+	var length := 0.0
+	for i in road.size() - 1:
+		length += road[i].distance_to(road[i + 1])
+	return length
 
 
 # The land's height `h` at a point, worked into the graded road beds near it (see _grade_roads).

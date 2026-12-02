@@ -5,6 +5,7 @@ extends Node3D
 
 const Roulette = preload("res://core/roulette_rules.gd")
 const ChipStack = preload("res://game/chip_stack.gd")
+const StaticFold = preload("res://game/static_fold.gd")
 
 signal finished  # the ball has settled
 
@@ -33,8 +34,10 @@ var _wheel_angle := 0.0
 
 func _ready() -> void:
 	_felt()
+	StaticFold.fold(self)  # (polish pass) the table's still boxes into one mesh
 	_zone_labels()
 	_build_wheel()
+	StaticFold.fold(_wheel, [_ball.material_override])  # the bowl's still parts (the turning pockets and the ball stay their own)
 
 
 func is_busy() -> bool:

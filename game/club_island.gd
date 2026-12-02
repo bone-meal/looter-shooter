@@ -49,6 +49,7 @@ static func inside_steps(parent: Node3D) -> Array[Callable]:
 		func() -> void: _tables(parent),
 		func() -> void: _lights(parent)]
 	steps.append_array(_people_steps())  # (polish1 item 162) one person a step: each is a model build
+	steps.append(func() -> void: CasinoRoom.no_sun_shadows(_anim))  # (polish pass) the people indoors: the roof shades them already
 	return steps
 
 

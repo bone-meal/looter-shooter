@@ -3,9 +3,10 @@
 # shelves: single packs on coils at the top, 5- and 10-pack bundles in the middle, boxes of 50 at the bottom, each with
 # its price on the rail; a side panel with a screen, keypad and chip slot, the pick-up flap below, the logo on top.
 # F in front of it opens game/tcg/vendor_screen.gd. Primitive meshes and shared materials, no lights.
-# Dependencies: assets/tcg/logo.png, pack.png, box.png, data/tcg/packs.json (prices).
+# Dependencies: assets/tcg/logo.png, pack.png, box.png, data/tcg/packs.json (prices), game/static_fold.gd.
 extends Node3D
 
+const StaticFold = preload("res://game/static_fold.gd")
 const REACH := 2.2
 
 static var _mats: Dictionary = {}
@@ -100,6 +101,7 @@ func _ready() -> void:
 	shape.position = Vector3(0, 1.15, 0)
 	body.add_child(shape)
 	add_child(body)
+	StaticFold.fold(self)  # (polish pass) the cabinet's still parts into one mesh (glass, pictures and lit parts stay their own)
 
 
 # Where a player stands to use it (in front of the glass).

@@ -962,8 +962,6 @@ func _attack() -> void:
 		else:
 			_land_blow(0.0)
 		return
-	if _rig != null:
-		_rig.fired()
 	var origin := global_position + Vector3(0, _size.y * 0.7, 0)
 	var aim := (_target.global_position + Vector3(0, AIM_HEIGHT, 0) - origin).normalized()
 	if aim_fix.is_valid():
@@ -1020,6 +1018,8 @@ func shoot(origin: Vector3, aim: Vector3, speed: float, damage: float) -> void:
 
 # Fires this enemy's projectile burst (also used to show the boss's attacks decided on the host).
 func shoot_burst(origin: Vector3, aim: Vector3) -> void:
+	if _rig != null:  # here, not in _attack, so a client's copy of the enemy kicks and spools too
+		_rig.fired()
 	_say(String(_stats.get("attack_sound", "")))
 	var damage := float(_stats["damage"])
 	var side := aim.cross(Vector3.UP).normalized()

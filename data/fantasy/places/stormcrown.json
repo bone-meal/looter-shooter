@@ -45,7 +45,7 @@
   ["skyrest", "cloudcell"],
   ["standing_stones", "southpass", [-309, 761], 0.3],
   ["southpass", "greenwald_stormcrown_6", [-363, 1263]],
-  ["southpass", "roc_aerie", [95, 1590], 0.42],
+  ["southpass", "roc_aerie", [17, 1602], [81, 1758], [64, 1868], 0.42],
   ["stormcrown_heart", "stormoak_farm"]
  ],
  "npcs": [

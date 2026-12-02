@@ -2328,7 +2328,15 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				var power: RefCounted = session.get("_power")
 				_lines.append("PERK %s: carried %s, health %d / %d, ready slots %d, power parts %d on %s, points %d" % [" ".join(words.slice(1)), str((session.get("_perks") as RefCounted).get("owned")), roundi(float(player.get("health").hp)), roundi(float(player.get("health").max_hp)),
 					int((player.get("inventory") as RefCounted).get("holster_count")), int(power.call("found_count")), str(power.get("on")), int((session.call("score") as RefCounted).get("points"))])
-		"power":  # "!power part 1": stand at power part n; "!power bench": stand at the workbench; "!power <note>": parts found and the switch
+		"power":  # "!power part 1": stand at power part n; "!power bench": stand at the workbench; "!power <note>": parts found and the switch;
+			# "!power on": (polish pass) the island's power on at once (every part found), lamps and the lighthouse shown
+			if words.size() > 1 and words[1] == "on":
+				var pw: RefCounted = session.get("_power")
+				for k in (pw.get("found") as Array).size():
+					(pw.get("found") as Array)[k] = true
+				pw.set("on", true)
+				session.call("_show_reforge")
+				return
 			if not (words[1] in ["bench", "part"]):
 				var ps: RefCounted = session.get("_power")
 				_lines.append("POWER %s: found %d, all %s, on %s" % [" ".join(words.slice(1)), int(ps.call("found_count")), str(ps.call("all_found")), str(ps.get("on"))])
@@ -2550,7 +2558,7 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				var quest: RefCounted = session.get("_quest")
 				_lines.append("QUEST %s: step %d (%s, %s), count %d, lamps %s, boss out %s, tracker '%s', points %d" % [" ".join(words.slice(1)), int(quest.get("step")), String((quest.call("current") as Dictionary).get("id", "done")), String(quest.call("kind")), int(quest.get("count")), str(quest.get("shot")), str(quest.get("boss_out")),
 					String((session.get("_player_hud") as Node).get("quest_text")).replace("\n", " | "), int((session.call("score") as RefCounted).get("points"))])
-		"reforge":  # (polish1 D4e) "!reforge goto lens|lighthouse|foghorn|tide_wheel|forge [m]": stand there (m in front of the forge); "!reforge use": interact where we stand;
+		"reforge":  # (polish1 D4e) "!reforge goto lens|lighthouse|foghorn|tide_wheel|forge [m]": stand there (m in front of the forge, or m off a piece); "!reforge use": interact where we stand;
 			# "!reforge crank": hold interact (5.5 s); "!reforge kills n": n kills by the turning tide wheel (host); "!reforge wake": every piece done
 			# (host); "!reforge <note>": where it stands
 			var rq: RefCounted = session.get("_reforge")
@@ -2568,6 +2576,8 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				if to_r != Vector2.INF:
 					var land_g: RefCounted = session.get("_land")
 					var back := 1.0 if words[2] == "lens" else float(rq.call("piece", words[2]).get("solid", 1.0)) + 1.2
+					if words.size() > 3 and words[2] != "lens":  # "!reforge goto lighthouse 30": stand that far off instead
+						back = float(words[3])
 					var mid_g: Vector2 = (land_g.get("islands") as Array)[int(land_g.call("island_near", to_r.x, to_r.y))]["at"]
 					var stand := to_r + (mid_g - to_r).normalized() * back
 					player.call("teleport", Vector3(500.0 + stand.x, float(land_g.call("height_at", stand.x, stand.y)) + 0.2, stand.y), 0.0)
