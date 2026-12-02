@@ -134,6 +134,13 @@ def build_all():
     model("town_gate", fantasy_walls.town_gate, plain=True)
     if "town_gate" in maker.sizes:
         maker.sizes["town_gate"].update({"walls": [[3.6, 0, 2.6, 2.6], [-3.6, 0, 2.6, 2.6]], "wall_h": 6.0})  # only the two towers are solid: the arch is open
+    for scheme, look in SCHEMES.items():  # (polish pass) each region's own town wall and gate: its stone, its roofs, its guard room
+        model("town_wall_" + scheme, fantasy_walls.schemed(fantasy_walls.town_wall, look), plain=True)
+        if "town_wall_" + scheme in maker.sizes:
+            maker.sizes["town_wall_" + scheme]["w"] = 6.0
+        model("town_gate_" + scheme, fantasy_walls.schemed(fantasy_walls.town_gate, look), plain=True)
+        if "town_gate_" + scheme in maker.sizes:
+            maker.sizes["town_gate_" + scheme].update({"walls": [[3.6, 0, 2.6, 2.6], [-3.6, 0, 2.6, 2.6]], "wall_h": 6.0})
 
     # ---------- what stands in yards and streets ----------
     model("barrel", lambda m: (barrel_at(m, 0, 0), barrel_at(m, 0.85, 0.2), barrel_at(m, 0.4, 0.15, y=1.0, s=0.8)))

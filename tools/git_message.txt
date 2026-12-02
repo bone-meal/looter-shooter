@@ -1,9 +1,8 @@
-Cave mouths, natural arches and fords that cross their rivers
+Town walls and gates in each region's own stone
 
-- tools/blender/rock_features.py (new): a cave mouth and a natural arch in each country stone (12 models). About 4 percent of crags become cave mouths facing downhill and 1.5 percent of boulders become arches (data/fantasy/country_rocks.json); an arch stops people only at its feet (game/fantasy_scatter.gd).
-- Fix: every boulder came out grey because the stone-to-boulder map shared its key with the boulder settings; the map is now boulder_models, so moss, sand, ice, basalt and pale boulders show where they belong.
-- Fords: the stepping stones now find a river that runs beside the ford, not only straight out of the country (4 of 6 ford sides had none); the Amberfield-Greenwald north ford moved onto its river on both sides (it stood 130 m away).
-- Checked on the 1080: caves in Amberfield and Sunscar hillsides, an arch in Sunscar, stones across the moved fords.
+- tools/blender/fantasy_walls.py: schemed() builds the town wall and gatehouse in a region's scheme: its stone and roof colours, pennants and banners in its trim colour, a timber-framed guard room only where the region builds in plaster, and in the desert a flat-roofed guard room and towers without caps. 16 models plus plain versions (town_wall_<scheme>, town_gate_<scheme>).
+- Walled towns use them through a wall rule naming town_wall_$ and town_gate_$ (core/fantasy_layout.gd fills in the region).
+- Checked on the 1080 at Millbrook, Dunehaven, Anvilgate and Oakenhold.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

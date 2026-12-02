@@ -170,7 +170,13 @@ func _lay(list: Array, cx: float, cz: float, flat: float, scheme: String, seed_x
 		if not bool(rule.get("no_salt", false)):  # rules added later carry no_salt, so everything placed by chance stays where it was
 			salt += 97
 		if rule.has("wall"):
-			_wall(out, taken, rule, cx, cz, flat)
+			var walled := rule
+			if String(rule["wall"]).contains("$") or String(rule.get("gate", "")).contains("$"):  # (polish pass) the region's own wall and gate
+				walled = rule.duplicate()
+				for part: String in ["wall", "gate", "tower"]:
+					if walled.has(part):
+						walled[part] = String(walled[part]).replace("$", scheme)
+			_wall(out, taken, walled, cx, cz, flat)
 		elif rule.has("model"):
 			var off := Vector2(float(rule["at_m"][0]), float(rule["at_m"][1])) if rule.has("at_m") else Vector2(float(rule["at"][0]), float(rule["at"][1])) * flat
 			var turned := Basis(Vector3.UP, facing) * Vector3(off.x, 0.0, off.y)  # (polish1 F1b) a place that faces a way turns its plan with it

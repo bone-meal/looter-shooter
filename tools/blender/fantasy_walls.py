@@ -19,8 +19,32 @@ CHAPEL = {"kinds": {"wall": "stone", "roof": "slate", "stone": "stone"}, "wall":
 GUARD = {"kinds": {"wall": "plaster", "roof": "slate", "stone": "stone"}, "wall": (0.84, 0.8, 0.7), "timber": DARK, "roof": (0.35, 0.36, 0.42), "stone": GREY, "trim": (0.45, 0.2, 0.16)}
 
 
-def stone(k=1.0, base=GREY):
-    return K("stone", tuple(v * k * 0.85 for v in base))  # a little darker than new-cut stone: these walls are old
+# (polish pass) the region's walls: set by schemed() for one build, back to the old grey and timber after it
+STONE, STONE_KIND, CAP, CAP_KIND, FLAT, TRIM = GREY, "stone", (0.35, 0.36, 0.42), "slate", False, (0.6, 0.16, 0.14)
+
+
+def stone(k=1.0, base=None):
+    if base is None:
+        base = STONE
+    elif base is PALE:  # the paler dressed stone, as much paler than the region's stone as PALE is than grey
+        base = tuple(s * p / g for s, p, g in zip(STONE, PALE, GREY))
+    return K(STONE_KIND, tuple(v * k * 0.85 for v in base))  # a little darker than new-cut stone: these walls are old
+
+
+def schemed(build, s):
+    """`build` (town_wall or town_gate) in a region's scheme: its stone, its roofs (flat in the desert, no tower caps
+    there), its guard room walls (timber-framed only where the region builds in plaster) and its colours."""
+    def made(m):
+        global STONE, STONE_KIND, CAP, CAP_KIND, FLAT, TRIM, GUARD
+        keep = (STONE, STONE_KIND, CAP, CAP_KIND, FLAT, TRIM, GUARD)
+        STONE, STONE_KIND = s["stone"], s.get("kinds", {}).get("stone", "stone")
+        CAP, CAP_KIND = s["roof"], s.get("kinds", {}).get("roof", "roof")
+        FLAT, TRIM, GUARD = bool(s.get("flat")), s["trim"], s
+        try:
+            build(m)
+        finally:
+            STONE, STONE_KIND, CAP, CAP_KIND, FLAT, TRIM, GUARD = keep
+    return made
 
 
 def tall(m, mat, size, at, foot=1.3):
@@ -88,20 +112,22 @@ def town_gate(m):
                     at = (x + dx * 1.35 + (0 if dx else side * 1.1), 6.95, df * 1.35 + (side * 1.1 if dx else 0))
                     m.box(stone(1.05, PALE), (0.3, 0.6, 0.8) if dx else (0.8, 0.6, 0.3), at, bevel=0.0)
             if fh.PLAIN:
-                m.lathe(K("slate", (0.35, 0.36, 0.42)), [(1.3, 6.3), (0.06, 9.3)], (x, 0, 0), segs=6)
+                if not FLAT:  # (polish pass) the desert's towers end in their battlements
+                    m.lathe(K(CAP_KIND, CAP), [(1.3, 6.3), (0.06, 9.3)], (x, 0, 0), segs=6)
                 m.box(c(HOLE), (0.12, 0.9, 0.06), (x, 3.4, 1.3), bevel=0.0)
                 m.box(glow, (0.4, 0.8, 0.1), (x, 5.2, 1.32), bevel=0.0)
-                m.box(K("cloth", (0.6, 0.16, 0.14)), (0.8, 1.8, 0.03), (x, 3.5, 1.35), bevel=0.0)
+                m.box(K("cloth", TRIM), (0.8, 1.8, 0.03), (x, 3.5, 1.35), bevel=0.0)
             else:
-                m.lathe(K("slate", (0.35, 0.36, 0.42)), [(1.3, 6.3), (1.15, 6.6), (0.6, 7.9), (0.06, 9.3)], (x, 0, 0), segs=8)
-                m.rod(K("metal", IRON), 0.03, (x, 9.2, 0), (x, 10.2, 0), segs=4)
-                m.box(K("cloth", (0.6, 0.16, 0.14)), (0.7, 0.36, 0.02), (x + 0.38, 9.95, 0), bevel=0.0)  # pennant
+                if not FLAT:
+                    m.lathe(K(CAP_KIND, CAP), [(1.3, 6.3), (1.15, 6.6), (0.6, 7.9), (0.06, 9.3)], (x, 0, 0), segs=8)
+                    m.rod(K("metal", IRON), 0.03, (x, 9.2, 0), (x, 10.2, 0), segs=4)
+                    m.box(K("cloth", TRIM), (0.7, 0.36, 0.02), (x + 0.38, 9.95, 0), bevel=0.0)  # pennant
                 for y in (1.7, 3.4):
                     m.box(c(HOLE), (0.12, 0.9, 0.06), (x, y, 1.3), bevel=0.0)  # arrow slits to the front
                     m.box(c(HOLE), (0.06, 0.9, 0.12), (x + sx * 1.3, y, 0), bevel=0.0)  # and to the side
                 m.box(stone(1.1, PALE), (0.62, 1.04, 0.08), (x, 5.2, 1.3), bevel=0.0)
                 m.box(glow, (0.4, 0.8, 0.1), (x, 5.2, 1.32), bevel=0.0)
-                m.strip(K("cloth", (0.6, 0.16, 0.14)), 0.8, 0.03, [(1.34, 4.4), (1.36, 2.6)], x=x)  # a banner down the tower
+                m.strip(K("cloth", TRIM), 0.8, 0.03, [(1.34, 4.4), (1.36, 2.6)], x=x)  # a banner down the tower
                 m.box(K("cloth", (0.9, 0.78, 0.4)), (0.5, 0.5, 0.02), (x, 3.6, 1.385), bevel=0.0)
             tall(m, stone(0.92), (0.3, 2.6, 1.6), (sx * 2.15, 0, 0))  # the arch's jambs
         curve = [(2.0 * math.cos(math.pi * k / 10.0), 0.0) for k in range(11)]
@@ -115,12 +141,21 @@ def town_gate(m):
         m.box(fk.S(GUARD, "wall"), (4.6, 2.0, 2.0), (0, 6.4, 0), bevel=0.0)
         for name in ("front", "back"):
             face = fh.Face(m, name, 1.0, 2.3)
-            fh.timber_face(face, GUARD, 5.4, 2.0)
+            if GUARD.get("kinds", {}).get("wall", "plaster") == "plaster":  # (polish pass) framed only where the region builds so
+                fh.timber_face(face, GUARD, 5.4, 2.0)
             for u in (-1.15, 1.15):
                 fh.window(face, GUARD, u, 6.55, ww=0.7, wh=0.85)
             for k in range(0 if fh.PLAIN else 6):
                 face.box(K("timber", DARK), 0.14, 0.18, 0.3, -2.0 + k * 0.8, 5.36, -0.08)
-        fh.gable_roof(m, GUARD, 1.85, 1.0, 7.4, 1.5, timbered=False)
+        if FLAT:  # (polish pass) the desert's guard room: a flat roof behind a parapet with raised corners
+            m.box(fk.S(GUARD, "roof"), (4.9, 0.25, 2.3), (0, 7.5, 0), bevel=0.0)
+            for side in (-1, 1):
+                m.box(fk.S(GUARD, "wall"), (4.9, 0.45, 0.25), (0, 7.85, side * 1.05), bevel=0.0)
+                m.box(fk.S(GUARD, "wall"), (0.25, 0.45, 2.3), (side * 2.33, 7.85, 0), bevel=0.0)
+                for way in (-1, 1):
+                    m.box(fk.S(GUARD, "wall"), (0.5, 0.75, 0.5), (side * 2.2, 7.95, way * 0.95), bevel=0.0)
+        else:
+            fh.gable_roof(m, GUARD, 1.85, 1.0, 7.4, 1.5, timbered=False)
         m.box(c((0.62, 0.16, 0.14)), (0.7, 0.8, 0.08), (0, 4.95, 0.84), bevel=0.0)  # a painted shield over the arch
         if fh.PLAIN:  # the doors standing open, and nothing smaller
             for sx in (-1, 1):

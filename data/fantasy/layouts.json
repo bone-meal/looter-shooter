@@ -171,8 +171,8 @@
     ]
    },
    {
-    "wall": "town_wall",
-    "gate": "town_gate",
+    "wall": "town_wall_$",
+    "gate": "town_gate_$",
     "gates": 4,
     "ring": 0.77
    },
