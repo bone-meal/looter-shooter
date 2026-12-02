@@ -616,6 +616,8 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 			var world: Node = session.call("fantasy")
 			if world != null:
 				world.get("caster").call("_cast", words[1])
+		"hp":  # (polish pass) "!hp <note>": the player's health and where it stands
+			_lines.append("HP %s: %.0f / %.0f at %s" % [" ".join(words.slice(1)), float(player.get("health").hp), float(player.get("health").max_hp), str(player.global_position)])
 		"goto":  # fantasy world: stand at map metres x z
 			var land: Node = session.call("fantasy")
 			player.call("teleport", land.call("ground_world", float(words[1]), float(words[2])), 0.0)

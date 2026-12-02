@@ -45,6 +45,7 @@ var _built := {}  # place or site id -> Node3D
 var _sails: Array[Node3D] = []
 var _fires: Array = []  # lit by players: {"node", "until"}
 var _story: Array = []  # (polish1 F4) props the story brings and takes away: {"node", "after", "until"} (places file "story_props")
+var lava_pools: Array = []  # (polish pass) the story's lava pools shown now, Vector3(x, z, radius) (core/lava_rules.gd; creatures keep out: layout)
 var _piles: Array = []  # (polish1 item 107) logs laid on the ground, not lit yet: {"node", "at", "log"}
 var _timer := 0.0
 var _clock := 0.0
@@ -453,11 +454,13 @@ func add_story_props(list: Array) -> void:
 			node.quaternion = Quaternion(Vector3.UP, n)
 		node.scale = Vector3.ONE * float(entry.get("scale", 1.0))
 		add_child(node)
-		_story.append({"node": node, "after": String(entry.get("after", "")), "until": String(entry.get("until", ""))})
+		_story.append({"node": node, "after": String(entry.get("after", "")), "until": String(entry.get("until", "")),
+			"lava": Vector3(x, z, float(entry["lava"]) * float(entry.get("scale", 1.0))) if entry.has("lava") else Vector3.ZERO})
 
 
 # (polish1 F4) A pool of lava `radius` metres across the ground (Cinderreach's lava on the mountain road): drawn like a
-# lava lake (game/fantasy_land.gd), a flat unshaded orange disc. It harms nobody.
+# lava lake (game/fantasy_land.gd), a flat unshaded orange disc. (polish pass) It burns whoever stands in it
+# (lava_pools, core/lava_rules.gd) and creatures keep out of it.
 func _lava_pool(radius: float) -> Node3D:
 	var pool := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
@@ -552,12 +555,16 @@ func _storm_wall(radius: float) -> Node3D:
 
 # Shows each story prop whose `after` quest is done (or has none) and whose `until` quest is not; `done` = quest id -> bool.
 func show_story_props(done: Callable) -> void:
+	lava_pools.clear()
 	for prop: Dictionary in _story:
 		var after := String(prop["after"])
 		var until := String(prop["until"])
 		var shown := (after == "" or bool(done.call(after))) and (until == "" or not bool(done.call(until)))
 		(prop["node"] as Node3D).visible = shown
 		(prop["node"] as Node3D).process_mode = Node.PROCESS_MODE_INHERIT if shown else Node.PROCESS_MODE_DISABLED  # a hidden prop's collider leaves the world too
+		if shown and (prop["lava"] as Vector3).z > 0.0:
+			lava_pools.append(prop["lava"])
+	layout.lava_pools = lava_pools
 
 
 # A fire a player lit: burns for `seconds`, cooks food and warms (see game/fantasy_work.gd).

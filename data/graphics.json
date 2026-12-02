@@ -50,7 +50,8 @@
     "ssao": false,
     "props": 0.25,
     "water": 0,
-    "lod": 4.0
+    "lod": 4.0,
+    "cheap_camo": true
    },
    "fantasy": {
     "chunks": 2,
@@ -85,7 +86,8 @@
     "ssao": false,
     "props": 0.5,
     "water": 1,
-    "lod": 2.0
+    "lod": 2.0,
+    "cheap_camo": true
    },
    "fantasy": {
     "chunks": 3,

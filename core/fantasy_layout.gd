@@ -39,6 +39,7 @@ var _walk_over := {}  # models nobody bumps into (rugs, crop rows ...): rules "w
 var rocks := {}  # (polish1 F1a) data/fantasy/country_rocks.json: a country's crags, scree and boulders
 var _plugs := {}  # place or site id -> Array of [x, z, radius]
 var _chunk: float
+var lava_pools: Array = []  # (polish pass) Vector3(x, z, radius): the story's lava pools shown now (game/fantasy_places.gd), kept out of like deep water
 
 
 func _init(land: FantasyTerrain, layout_rules: Dictionary, prop_sizes: Dictionary, gather_nodes: Dictionary) -> void:
@@ -755,6 +756,9 @@ func walk(x: float, z: float, step_x: float, step_z: float, pad: float, swims: b
 func _deep(x: float, z: float) -> bool:
 	if terrain.height(x, z) < terrain.sea - WADE:
 		return true
+	for pool: Vector3 in lava_pools:
+		if Vector2(x - pool.x, z - pool.y).length() < pool.z + 0.5:
+			return true
 	for lake: Dictionary in terrain.lakes:
 		if Vector2(x - float(lake["x"]), z - float(lake["z"])).length() < float(lake["r"]) - 1.5:
 			return true

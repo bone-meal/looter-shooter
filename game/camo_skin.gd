@@ -62,7 +62,11 @@ float vn(vec3 p) {
 	return mix(mix(mix(h1(i), h1(i + vec3(1,0,0)), f.x), mix(h1(i + vec3(0,1,0)), h1(i + vec3(1,1,0)), f.x), f.y),
 		mix(mix(h1(i + vec3(0,0,1)), h1(i + vec3(1,0,1)), f.x), mix(h1(i + vec3(0,1,1)), h1(i + vec3(1,1,1)), f.x), f.y), f.z);
 }
+#ifdef CHEAP
+float fbm(vec3 p) { return vn(p) * 0.62 + vn(p * 2.07 + 7.1) * 0.38; }  // (polish pass) Potato / Low: two layers of noise, not four
+#else
 float fbm(vec3 p) { return vn(p) * 0.5 + vn(p * 2.07 + 7.1) * 0.28 + vn(p * 4.13 + 3.3) * 0.14 + vn(p * 8.3 + 1.7) * 0.08; }
+#endif
 // fbm stretched to roughly 0..1 with an even spread (plain fbm crowds round 0.5)
 float field(vec3 p) { return clamp((fbm(p) - 0.5) * 2.6 + 0.5, 0.0, 1.0); }
 vec3 warp(vec3 p, float k) { return p + (vec3(fbm(p), fbm(p + 5.2), fbm(p + 9.7)) - 0.5) * k; }
@@ -740,6 +744,8 @@ void fragment() {
 """
 
 static var _shader: Shader
+static var _cheap := false  # (polish pass) data/graphics.json realistic "cheap_camo" (Potato, Low): the shader's CHEAP noise
+static var _cheap_shader: Shader
 static var _cache := {}  # key -> material for camos that do not react
 static var _cfg := {}  # data/camos.json, read on first use
 static var _by_id := {}
@@ -770,10 +776,25 @@ static func dress(model: Node, gun: Dictionary) -> ShaderMaterial:
 
 
 static func shader() -> Shader:
+	if _cheap:
+		if _cheap_shader == null:
+			_cheap_shader = Shader.new()
+			_cheap_shader.code = CODE.replace("render_mode cull_back;", "render_mode cull_back;\n#define CHEAP")
+		return _cheap_shader
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = CODE
 	return _shader
+
+
+# (polish pass) The graphics tier's choice (game/render_style.gd): the cheaper noise on the low tiers. Camos already
+# made switch at once (cached ones here; a reactive one at its gun's next dressing).
+static func configure(cheap: bool) -> void:
+	if cheap == _cheap:
+		return
+	_cheap = cheap
+	for mat: ShaderMaterial in _cache.values():
+		mat.shader = shader()
 
 
 # Kinds that move with the player's actions (each gun gets its own material, fed by react()).

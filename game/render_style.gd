@@ -1,5 +1,5 @@
 # Purpose: applies the Graphics preset (render scale, anti-aliasing, mesh smoothness, view distance, and for the realistic look texture size, shadow size, prop density) and the Lighting shader preset (cel shading, outlines, rim light, sky, glow, fog, colour grading, sun shadows) from data/graphics.json. The "realistic" preset switches the world to PBR textures, lights it from an HDRI sky and adds ambient occlusion; on the Forward+ renderer it also turns on real-time GI, volumetric fog and screen reflections. New meshes are styled as they enter the scene tree; a preset change restyles everything once (never per frame).
-# Dependencies: core/data_store.gd, data/graphics.json, game/surface_library.gd, game/ground_blend.gd, game/water_surface.gd, game/look_props.gd, game/isle_ground.gd. Owned by game/game_session.gd, which passes its Environment and sun.
+# Dependencies: core/data_store.gd, data/graphics.json, game/surface_library.gd, game/ground_blend.gd, game/water_surface.gd, game/look_props.gd, game/isle_ground.gd, game/camo_skin.gd (cheap camo on low tiers). Owned by game/game_session.gd, which passes its Environment and sun.
 extends Node
 
 const DataStore = preload("res://core/data_store.gd")
@@ -9,6 +9,7 @@ const FantasyGround = preload("res://game/fantasy_ground.gd")
 const IsleGround = preload("res://game/isle_ground.gd")
 const WaterSurface = preload("res://game/water_surface.gd")
 const LookProps = preload("res://game/look_props.gd")
+const CamoSkin = preload("res://game/camo_skin.gd")
 
 const SKY_TOP := Color(0.12, 0.3, 0.68)
 const SKY_HORIZON := Color(0.5, 0.66, 0.84)
@@ -165,6 +166,7 @@ func _apply_world_look() -> void:
 		water = int(tier.get("water", 1))
 	WaterSurface.configure(water, toon)
 	LookProps.configure(_textured(), float(tier.get("props", 1.0)))
+	CamoSkin.configure(bool(tier.get("cheap_camo", false)))  # (polish pass) the low tiers' cheaper camo noise
 
 
 func _apply_viewport() -> void:

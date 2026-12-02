@@ -6,8 +6,10 @@
 # Creatures move by the world's own walker (around houses, trees and deep water) and never spawn inside something.
 # Online this runs on the host only (game/net_fantasy.gd).
 # Dependencies: game/wave_director.gd (spawn_custom, despawn, forget, enemy_list, killed), game/fantasy_world.gd
-# (terrain, layout, walk_world, data["enemies"]), game/boss_moves.gd (through the world).
+# (terrain, layout, walk_world, data["enemies"]), game/boss_moves.gd (through the world), core/lava_rules.gd (lava burns).
 extends Node
+
+const LavaRules = preload("res://core/lava_rules.gd")
 
 signal notice(text: String)
 signal spawned(enemy: Node3D)  # online: the host tells the other machines
@@ -140,6 +142,7 @@ func _process(delta: float) -> void:
 	_boss_tick(all)
 	_tribe_tick(all)
 	_retarget(all)
+	_lava_tick(all)
 	_acc += float(_cfg["per_second"]) * 0.5
 	while _acc >= 1.0:
 		_acc -= 1.0
@@ -150,6 +153,21 @@ func _process(delta: float) -> void:
 		_acc_animals -= 1.0
 		if _count(true) < int(_cfg.get("animals_max", 0)):
 			_spawn_animal(all[_rng.randi() % all.size()])
+
+
+# (polish pass, director 2026-12-02) Lava burns: every player standing in it takes fire damage (this runs twice a second
+# on the host; a joiner's body passes the hit to its own machine, as a creature's blow does).
+func _lava_tick(all: Array) -> void:
+	var lava: Dictionary = (_world.data["combat"] as Dictionary).get("lava", {})
+	if lava.is_empty():
+		return
+	var pools: Array = _world.places.lava_pools if _world.places != null else []
+	for body: Node3D in all:
+		if not is_instance_valid(body):
+			continue
+		var at: Vector3 = _world.local_of(body.global_position)
+		if LavaRules.in_lava(_world.terrain, pools, at.x, at.y, at.z, float(lava["above_m"])):
+			body.call("take_damage", float(lava["burn_per_second"]) * 0.5, "fire")
 
 
 func _mine(enemy: Variant) -> bool:

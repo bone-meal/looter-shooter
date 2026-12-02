@@ -1,11 +1,8 @@
-Polish pass: casino draw calls, winding roads, tree limbs, lighthouse beam, gatling spool
+Lava burns, cheaper camo on Low and Potato
 
-- Casino: indoor meshes cast no sun shadow; still boxes folded into one mesh (game/static_fold.gd) for the shell, slots, tables, pachinko cabinet, card machine. Corner view 3447 -> 2080 draws, blackjack ~1890, roulette ~2060 on the 1080.
-- Roads may bend through several points; southpass-roc_aerie winds up the summit (cut 6 m, fill 8 m), rimefield-moot_stones and hollin-iceward re-bent at grade 0.34 (cuts 5-6 m).
-- Giant tree limbs get smooth colliders and are regrown clear of the treetop village decks, bridges, catwalks, ladders and lifts.
-- Lighthouse beam: fading additive shader and a lamp flare, visible in daylight.
-- Tyrant gatling spins only while firing and spools down.
-- Dev: !power on, !reforge goto piece metres.
+- Lava (director: burns over time): standing in a lava lake or a story lava pool takes fire damage, 15 a second (placeholder, data/fantasy/combat.json lava), checked by the host twice a second (core/lava_rules.gd, game/fantasy_spawner.gd); creatures keep out of the story pools as out of deep water. Seen on the 1080: 100 -> 51 health in 4 s in a Cinderreach lava pool.
+- Camo: Potato and Low use two layers of noise instead of four (data/graphics.json cheap_camo; game/camo_skin.gd CHEAP). GPU with a gun filling a 1954x1080 picture: galaxy 3.13 -> 1.96 ms, coral 3.28 -> 2.27, woodland 2.41 -> 1.51, oni 2.00 -> 1.23. tools/camo_shot --measure --both.
+- Dev: !hp note.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

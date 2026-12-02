@@ -142,7 +142,7 @@ func _one_by_one(cfg: Dictionary, _db: RefCounted) -> void:
 		model.queue_free()
 
 
-# (polish1 item 145) "--measure [--ids=a,b]": GPU time of the whole picture with an AK filling it, plain and in each
+# (polish1 item 145) "--measure [--ids=a,b] [--both]": GPU time of the whole picture with an AK filling it, plain and in each
 # camo (average of 90 frames after a settle), into tools/shots/camo_measure.txt. GPU time only: a busy CPU does not
 # change it (another program on the GPU does).
 func _measure(cfg: Dictionary) -> void:
@@ -153,11 +153,23 @@ func _measure(cfg: Dictionary) -> void:
 	cam.fov = 40.0
 	add_child(cam)
 	cam.current = true
-	var lines: PackedStringArray = []
+	var lines: Array = []  # (an Array: filled by _measure_all)
 	var ids: Array = [""]
 	for look: Dictionary in cfg["camos"]:
 		if _ids.is_empty() or String(look["id"]) in _ids:
 			ids.append(look)
+	var modes: Array = [false, true] if "--both" in _args else [false]  # (polish pass) "--both": again with the low tiers' cheap camo
+	for cheap: bool in modes:
+		CamoSkin.configure(cheap)
+		lines.append("-- %s camo" % ("cheap (Potato / Low)" if cheap else "full"))
+		await _measure_all(ids, vp, lines)
+	CamoSkin.configure(false)
+	var f := FileAccess.open("res://tools/shots/camo_measure.txt", FileAccess.WRITE)
+	f.store_string("renderer %s, window %s\n%s\n" % [RenderingServer.get_current_rendering_method(), str(get_viewport().get_visible_rect().size), "\n".join(PackedStringArray(lines))])
+	f.close()
+
+
+func _measure_all(ids: Array, vp: RID, lines: Array) -> void:
 	for entry: Variant in ids:
 		var model := WeaponModels.build("ak47")
 		add_child(model)
@@ -174,6 +186,3 @@ func _measure(cfg: Dictionary) -> void:
 		lines.append("%s %.2f ms GPU" % [String((entry as Dictionary)["id"]) if entry is Dictionary else "plain", total / 90.0])
 		model.queue_free()
 		await RenderingServer.frame_post_draw
-	var f := FileAccess.open("res://tools/shots/camo_measure.txt", FileAccess.WRITE)
-	f.store_string("renderer %s, window %s\n%s\n" % [RenderingServer.get_current_rendering_method(), str(get_viewport().get_visible_rect().size), "\n".join(lines)])
-	f.close()
