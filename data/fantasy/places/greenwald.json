@@ -8,7 +8,7 @@
   {"id": "harrowmouth", "pos": [1450, 375], "kind": "village", "layout": "village_fishing", "flat": 28, "reach": 80, "yard": "g_dirt"},
   {"id": "mossford", "pos": [-1300, 875], "kind": "village", "flat": 32, "yard": "g_dirt"},
   {"id": "wardstone", "pos": [-1337, -37], "kind": "village", "layout": "hamlet", "flat": 22, "yard": "g_dirt"},
-  {"id": "rootmother_hollow", "pos": [-650, -575], "kind": "arena", "flat": 30, "boss": "rootmother", "yard": "g_cobble"},
+  {"id": "rootmother_hollow", "pos": [-650, -575], "kind": "arena", "flat": 30, "boss": "rootmother", "yard": "g_forest", "layout": "arena_roots"},
   {"id": "cinderglade", "pos": [-800, -400], "kind": "camp", "layout": "ringed_camp", "flat": 26, "yard": "g_dirt"},
   {"id": "greenjacks_hide", "pos": [-850, 475], "kind": "camp", "layout": "bandit_hide", "flat": 22, "yard": "g_dirt"},
   {"id": "alderwick", "pos": [-325, -575], "kind": "village", "layout": "village_wood", "flat": 30, "yard": "g_dirt"},

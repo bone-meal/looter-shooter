@@ -736,7 +736,8 @@ func color(x: float, z: float, h: float, slope: float) -> Color:
 	if worn > 0.0:
 		var here := place_at(x, z)
 		var yard := String(here.get("yard", ""))
-		c = c.lerp(PAVED if yard == "g_cobble" else (ICE if yard == "g_ice" else DIRT), worn * 0.85)
+		if yard in ["", "g_dirt", "g_cobble", "g_ice"]:  # (polish pass) any other yard (sand, snow, forest floor ...) keeps the land's colour: its own texture shows the ground
+			c = c.lerp(PAVED if yard == "g_cobble" else (ICE if yard == "g_ice" else DIRT), worn * 0.85)
 	c.a = 1.0
 	return c
 

@@ -6,7 +6,7 @@
   {"id": "the_reddening", "pos": [1760, 360], "kind": "battlefield", "flat": 34, "yard": "g_dirt"},
   {"id": "red_camp", "pos": [1920, -400], "kind": "tribe_red", "flat": 30, "yard": "g_dirt"},
   {"id": "blue_camp", "pos": [1760, 1000], "kind": "tribe_blue", "flat": 30, "yard": "g_dirt"},
-  {"id": "glassmaw_pit", "pos": [240, 640], "kind": "arena", "flat": 32, "boss": "glassmaw", "yard": "g_cobble"},
+  {"id": "glassmaw_pit", "pos": [240, 640], "kind": "arena", "flat": 32, "boss": "glassmaw", "yard": "g_sand", "layout": "arena_glass"},
   {"id": "stillwater", "pos": [-2000, 640], "kind": "camp", "layout": "oasis_camp", "flat": 26, "yard": "g_dirt"},
   {"id": "firstwell", "pos": [2480, 560], "kind": "village", "layout": "sealed_well", "flat": 24, "yard": "g_dirt"},
   {"id": "saltstair", "pos": [1840, -800], "kind": "village", "layout": "hamlet_coast", "flat": 22, "yard": "g_dirt"},

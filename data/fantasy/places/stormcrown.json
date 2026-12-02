@@ -5,7 +5,7 @@
   {"id": "the_glacier", "pos": [930, -400], "kind": "ice_lake", "layout": "glacier", "flat": 80, "level": 90, "trod": 0.85, "yard": "g_ice", "tongue": [[1005, -485, 75, 97], [855, -320, 75, 83], [780, -240, 70, 77]]},
   {"id": "north_glacier", "pos": [-420, -1430], "kind": "ice_lake", "layout": "glacier", "flat": 75, "level": 86, "trod": 0.85, "yard": "g_ice", "tongue": [[-360, -1510, 70, 92], [-480, -1350, 70, 80], [-560, -1275, 62, 75]]},
   {"id": "skyrest", "pos": [250, 150], "kind": "town_open", "flat": 50, "yard": "g_cobble"},
-  {"id": "roc_aerie", "pos": [150, 1875], "kind": "arena", "flat": 30, "level": 380, "reach": 150, "boss": "tempest_roc", "yard": "g_cobble"},
+  {"id": "roc_aerie", "pos": [150, 1875], "kind": "arena", "flat": 30, "level": 380, "reach": 150, "boss": "tempest_roc", "yard": "g_highland", "layout": "arena_aerie"},
   {"id": "high_cairn", "pos": [-775, 375], "kind": "village", "flat": 30, "yard": "g_dirt"},
   {"id": "eastgate", "pos": [1350, -550], "kind": "camp", "layout": "pass_watch", "flat": 22, "yard": "g_dirt"},
   {"id": "bellpass", "pos": [1050, -150], "kind": "camp", "layout": "watch_post", "flat": 20, "yard": "g_dirt"},

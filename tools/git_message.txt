@@ -1,8 +1,9 @@
-Aurelind buildings at the houses' detail
+Themed dressing for the seven plain boss arenas
 
-- tools/blender/fantasy_buildings.py (new): granary, shed, watchtower, windmill, well, market stall, palisade, log cabin, tents, ruin wall and arch rebuilt with timber framing, shingles, stonework and dressing, each with a plain variant. The windmill's sail cloth turns with the sails.
-- Palisade gate detailed (lashings, braces, iron bands, footing stones); shop signs got brackets, chains and painted boards.
-- Checked in game at Kettlewick, Hale farm, Millbrook, Oakshaw, Ashby lodge, Rimegate, the Moot stones and the red camp: 750 to 1340 draws, 9 to 14 ms on the 1080.
+- tools/blender/arena_props.py (new): 35 models. Rootmother Hollow: root floor, root arches, root knots, moss, shelf fungus. Tidal Flats: wreck ribs, mooring stakes, net poles, kelp, tide pools. Glassmaw Pit: fused glass floor, glass spires, giant ribcage, sunk columns, shards. Colossus Steps: giant steps, fallen hand and head, ice spikes, rime floor. Caldera: crust floor with glowing seams, basalt columns, obsidian spires, steam vents, charred stumps. Roc's Aerie: nest rim, giant feathers, prey skull, eggshell, wind cairns. Pale Throne: throne on a dais, pale columns, empty frames, canvas banners, ivory floor.
+- data/fantasy/layouts.json: arena_roots, arena_tidal, arena_glass, arena_colossus, arena_caldera, arena_aerie, arena_throne; the floors and small litter are walked over. Each arena names its layout and a natural yard in its country file.
+- core/fantasy_terrain.gd: only dirt, cobble and ice yards tint the trodden ground, so sand, snow, forest and pale yards show their own ground.
+- Checked on the 1080 in every arena: 560 to 1100 draws, 9 to 11 ms.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

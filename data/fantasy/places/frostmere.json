@@ -6,7 +6,7 @@
   {"id": "rimegate", "pos": [-275, -525], "kind": "town_palisade", "flat": 50, "yard": "g_cobble"},
   {"id": "unthawed_lake", "pos": [325, 525], "kind": "ice_lake", "flat": 260, "level": 52, "trod": 0.75, "yard": "g_ice"},
   {"id": "hollin", "pos": [-25, -75], "kind": "village", "flat": 30, "yard": "g_dirt"},
-  {"id": "colossus_steps", "pos": [-325, -1250], "kind": "arena", "flat": 32, "boss": "rime_colossus", "yard": "g_cobble"},
+  {"id": "colossus_steps", "pos": [-325, -1250], "kind": "arena", "flat": 32, "boss": "rime_colossus", "yard": "g_snow", "layout": "arena_colossus"},
   {"id": "moot_stones", "pos": [-125, 150], "kind": "camp", "layout": "ruins", "flat": 28, "yard": "g_dirt"},
   {"id": "ness_hold", "pos": [0, 800], "kind": "farm", "flat": 34, "yard": "g_dirt"},
   {"id": "brekka", "pos": [775, 675], "kind": "farm", "flat": 34, "yard": "g_dirt"},

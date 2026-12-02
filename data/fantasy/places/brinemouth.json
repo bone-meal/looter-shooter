@@ -5,7 +5,7 @@
   {"id": "brinemouth_town", "pos": [325, -1125], "kind": "town", "flat": 52, "yard": "g_cobble"},
   {"id": "sweetwater", "pos": [-150, -425], "kind": "town_open", "flat": 40, "yard": "g_cobble"},
   {"id": "saltmarsh", "pos": [700, -500], "kind": "village", "layout": "salt_works", "flat": 30, "yard": "g_dirt"},
-  {"id": "tidal_flats", "pos": [975, -550], "kind": "arena", "flat": 30, "boss": "tidewarden", "yard": "g_cobble"},
+  {"id": "tidal_flats", "pos": [975, -550], "kind": "arena", "flat": 30, "boss": "tidewarden", "yard": "g_coast", "layout": "arena_tidal"},
   {"id": "northlanding", "pos": [-550, -1275], "kind": "village", "layout": "hamlet_coast", "flat": 22, "yard": "g_dirt"},
   {"id": "lantern_cove", "pos": [125, 1475], "kind": "camp", "layout": "smugglers_cove", "flat": 24, "reach": 60, "yard": "g_dirt"},
   {"id": "painted_coast", "pos": [1100, 75], "kind": "village", "layout": "village_fishing", "flat": 28, "reach": 80, "yard": "g_dirt"},
