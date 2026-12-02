@@ -348,9 +348,15 @@
     ]
    },
    "trees": {
-    "tree_palm": 6.0,
-    "tree_oak": 2.5
+    "tree_jungle": 4.5,
+    "tree_palm": 3.5,
+    "tree_oak": 0.5
    },
+   "shore_trees": {
+    "tree_mangrove": 7.0,
+    "tree_palm": 1.5
+   },
+   "shore_m": 8.0,
    "nodes": {
     "palm_tree": 0.8,
     "iron_rock": 0.25,

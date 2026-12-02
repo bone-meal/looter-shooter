@@ -493,7 +493,10 @@ func trees(key: Vector2i) -> Array:
 	for slot in TREE_SLOTS:
 		var x := (float(key.x) + FantasyTerrain.hash01(key.x, key.y, slot * 3 + 1)) * _chunk
 		var z := (float(key.y) + FantasyTerrain.hash01(key.x, key.y, slot * 3 + 2)) * _chunk
-		var kinds: Dictionary = terrain.region_at(x, z)["trees"]
+		var region: Dictionary = terrain.region_at(x, z)
+		var kinds: Dictionary = region["trees"]
+		if region.has("shore_trees") and terrain.height(x, z) < terrain.sea + float(region.get("shore_m", 4.0)):  # (polish pass) mangroves on the low ground by the water
+			kinds = region["shore_trees"]
 		var total := 0.0
 		for id: String in kinds:
 			total += float(kinds[id])
