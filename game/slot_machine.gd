@@ -1,6 +1,6 @@
 # Purpose: one 3D slot machine: cabinet, three real cylinder drums (20 symbol facets each, one mesh per drum) that spin and stop one after another with a bounce, jackpot marquee with the pot, chase bulbs that flash on wins, a lever that pulls. Draws only; the result is decided by core/slot_math.gd and passed in.
 # Dependencies: game/symbol_art.gd, data/slots.json (strip order), core/data_store.gd, game/static_fold.gd (the cabinet's
-# still boxes folded into one mesh; the drums, bulbs and lever stay their own).
+# still boxes folded into one mesh; the drums and lever stay their own, the bulbs are one MultiMesh).
 extends Node3D
 
 const SymbolArt = preload("res://game/symbol_art.gd")
@@ -29,7 +29,7 @@ var _stops: Array[int] = [0, 0, 0]
 var _stop_at: Array[float] = [0.0, 0.0, 0.0]
 var _t_spin := 0.0
 var _spinning := false
-var _bulbs: Array[StandardMaterial3D] = []
+var _bulbs: MultiMesh  # (polish pass) the chase bulbs: one MultiMesh, each bulb's colour per instance (was 14 materials = 14 draw calls)
 var _flash_t := 0.0
 var _flash_jackpot := false
 var _t := 0.0
@@ -48,7 +48,7 @@ func _ready() -> void:
 		_drums.append(_make_drum(k))
 	_lights_and_labels()
 	_lever_build()
-	StaticFold.fold(self, _bulbs)  # (polish pass) ~25 boxes -> 2 draw calls
+	StaticFold.fold(self)  # (polish pass) ~25 boxes -> 2 draw calls
 	for k in 3:
 		_drums[k].rotation.x = _angle_for_stop(k * 7 % FACETS)
 
@@ -187,13 +187,26 @@ func _make_drum(k: int) -> MeshInstance3D:
 
 func _lights_and_labels() -> void:
 	# chase bulbs around the window and marquee
+	var bulb := BoxMesh.new()
+	bulb.size = Vector3(0.07, 0.07, 0.06)
+	var lit := _mat(Color.WHITE, true)
+	lit.vertex_color_use_as_albedo = true  # an instance's colour reaches the shader as the vertex colour
+	lit.vertex_color_is_srgb = true
+	bulb.material = lit
+	_bulbs = MultiMesh.new()
+	_bulbs.transform_format = MultiMesh.TRANSFORM_3D
+	_bulbs.use_colors = true
+	_bulbs.mesh = bulb
+	_bulbs.instance_count = BULBS
 	for i in BULBS:
-		var mat := _mat(GOLD, true)
-		_bulbs.append(mat)
 		var side := i % 2 == 0
 		var row := floori(float(i) / 2.0)
 		var y := WINDOW_Y - 0.42 + float(row) * 0.14
-		_box(self, Vector3(0.07, 0.07, 0.06), Vector3(-0.73 if side else 0.73, y, 0.1), mat)
+		_bulbs.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3(-0.73 if side else 0.73, y, 0.1)))
+		_bulbs.set_instance_color(i, GOLD)
+	var bulbs := MultiMeshInstance3D.new()
+	bulbs.multimesh = _bulbs
+	add_child(bulbs)
 	var jp := Label3D.new()
 	jp.text = "JACKPOT"
 	jp.font_size = 56
@@ -295,7 +308,7 @@ func _animate_bulbs() -> void:
 	if step == _bulb_step:
 		return
 	_bulb_step = step
-	for i in _bulbs.size():
+	for i in BULBS:
 		var lit := (i + step) % 3 == 0 if _flash_t <= 0.0 else (step % 2 == 0) == (i % 2 == 0)
 		var color := PINK if (_spinning or _flash_t > 0.0) else GOLD
-		_bulbs[i].albedo_color = color if lit else color.darkened(0.8)
+		_bulbs.set_instance_color(i, color if lit else color.darkened(0.8))

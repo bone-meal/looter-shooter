@@ -1,9 +1,8 @@
-Faster country entry (lake fishing spots found once), casino staff costumes folded
+Lighter island rocks and plants, club folded, slot bulbs in one MultiMesh
 
-- core/fantasy_layout.gd: the fishing spots round every lake are found once and kept by chunk; before, every chunk dressed walked every lake bank again with water_at (Sunscar: 1.4 s of 9 chunks at arrival, ~160 ms a chunk while streaming). Sunscar entry trees and grass 5056 -> 1037 ms, first frames 2077 -> 528 ms, no more 0.5 s hitches while walking; Amberfield 1425 -> 580 ms. Same spots and slots as before.
-- game/npc_body.gd: bunny ears, band, tail and bow fold into one mesh each (game/static_fold.gd, now with correct normals on squashed pieces): 15 -> 9 draw calls a staff body. Casino corner 2080 -> 2006 draws.
-- The 26 s Sunscar compile was not seen again (shader cache on); with the cache off, the club and casino build took 41.9 s instead of 8.3 s (compiles on a first visit).
-- tools/retire_list.txt: the test override.cfg moved to _to_delete.
+- game/mesh_lite.gd (new): a lighter copy of a mesh from its own generated detail levels, under a triangle budget, with coarser levels again for distance. The waterline boulder model had 59 000 triangles (13 of them on the islands: 0.77 M) -> 1 844; rock_09 12 416 -> 3 104; island plants at most 2 500 (anthurium 15 800 -> 1 976). Whole archipelago 2.2 M -> 1.1 M triangles; the wreck treetop view 1.21 M -> about 1.0 M.
+- Club shell and inside built into their own holders and folded (game/static_fold.gd); the dance floor tiles stay their own. Club view 970 draws.
+- Slot machine chase bulbs: one MultiMesh with per-bulb colours (was 14 materials). Casino corner 2006 -> 1793 draws.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

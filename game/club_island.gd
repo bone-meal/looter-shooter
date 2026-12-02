@@ -1,11 +1,12 @@
 # Purpose: builds the second island: a neon dance club (dance floor with color-cycling tiles, stage with performers, DJ booth, bar with bartender, tables, crowd), a disco ball and a glowing sign; neon strips and moving spotlights inside (polish1 item 71).
 # In two steps: build_shell (what is seen from afar, at session start) and build_inside (the rest, on the first trip there).
-# Dependencies: game/party_people.gd (characters and all animation), game/casino_room.gd (the casino annex). Walls, floor and bar have colliders; the rest is visual.
+# Dependencies: game/party_people.gd (characters and all animation), game/casino_room.gd (the casino annex), game/static_fold.gd (still boxes folded). Walls, floor and bar have colliders; the rest is visual.
 extends RefCounted
 
 const PartyPeople = preload("res://game/party_people.gd")
 const CasinoRoom = preload("res://game/casino_room.gd")
 const StaffCrew = preload("res://game/staff_crew.gd")
+const StaticFold = preload("res://game/static_fold.gd")
 
 const CENTER := Vector3(1000, 0, 0)
 const RADIUS := 40.0  # (polish1 item 72, D3) was 26: room for the games room and the bigger casino
@@ -24,8 +25,12 @@ static var _sign: Label3D  # made with the shell, flickered by the inside's anim
 # What is seen from the main island and stood on after any teleport: sea, sand, the club's walls, roof and sign.
 # Built at session start. Everything else (build_inside) waits until the player travels there.
 static func build_shell(parent: Node3D) -> void:
-	_island(parent)
-	_building(parent)
+	var shell := Node3D.new()  # (polish pass) its own holder, so its still boxes fold into one mesh
+	shell.name = "ClubShell"
+	parent.add_child(shell)
+	_island(shell)
+	_building(shell)
+	StaticFold.fold(shell)
 
 
 # The club's inside, its people and the casino: built the first time the player travels to the club.
@@ -39,15 +44,20 @@ static func build_inside(parent: Node3D) -> Dictionary:
 # (polish1 item 70) The club's inside in pieces, one call each, so a crow flight can build it a piece a frame while it
 # takes off (no loading picture); the casino (CasinoRoom.build) is the last piece, made by the caller.
 static func inside_steps(parent: Node3D) -> Array[Callable]:
+	var inside := Node3D.new()  # (polish pass) the inside's own holder: its still boxes fold into one mesh at the end
+	inside.name = "ClubInside"
 	var steps: Array[Callable] = [func() -> void:
+		parent.add_child(inside)
 		_anim = PartyPeople.new()
 		parent.add_child(_anim)
 		_anim.sign_label = _sign
-		_dance_floor(parent),
-		func() -> void: _stage(parent),
-		func() -> void: _bar(parent),
-		func() -> void: _tables(parent),
-		func() -> void: _lights(parent)]
+		_dance_floor(inside),
+		func() -> void: _stage(inside),
+		func() -> void: _bar(inside),
+		func() -> void: _tables(inside),
+		func() -> void:
+			_lights(inside)
+			StaticFold.fold(inside, _anim.tiles)]  # (the dance floor's tiles change colour: they stay their own)
 	steps.append_array(_people_steps())  # (polish1 item 162) one person a step: each is a model build
 	steps.append(func() -> void: CasinoRoom.no_sun_shadows(_anim))  # (polish pass) the people indoors: the roof shades them already
 	return steps

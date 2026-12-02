@@ -4,7 +4,7 @@
 # that stands on an island keeps y = 0.
 # Dependencies: core/archipelago.gd (where everything is; the session passes its own so both agree), core/data_store.gd,
 # game/debris_pile.gd, game/painting_art.gd, game/surface_library.gd, game/ground_blend.gd, game/water_surface.gd,
-# game/palm_builder.gd, game/model_library.gd, game/look_props.gd, game/island_terrain.gd (polish1 D4a: hills are in
+# game/palm_builder.gd, game/model_library.gd, game/look_props.gd, game/mesh_lite.gd (lighter plants), game/island_terrain.gd (polish1 D4a: hills are in
 # the ground mesh, ridges / ruins / boulders are built there). Static and batched (MultiMeshes, shared materials).
 extends RefCounted
 
@@ -18,6 +18,8 @@ const WaterSurface = preload("res://game/water_surface.gd")
 const PalmBuilder = preload("res://game/palm_builder.gd")
 const ModelLibrary = preload("res://game/model_library.gd")
 const LookProps = preload("res://game/look_props.gd")
+const MeshLite = preload("res://game/mesh_lite.gd")
+const PLANT_TRIS := 2500  # (polish pass) the most triangles one island plant may have (some models had 15 800)
 const IslandTerrain = preload("res://game/island_terrain.gd")
 const GiantTrees = preload("res://game/giant_trees.gd")
 const TreetopRules = preload("res://core/treetop_rules.gd")
@@ -243,11 +245,12 @@ static func _rocks(parent: Node3D, land: Archipelago, clear: Array[Vector2]) -> 
 	body.position = CENTER
 	parent.add_child(body)
 	LookProps.add(body, true)
-	# [model, node, how many at scatter 1, smallest size, largest size, real radius of the model in metres]
-	for kind: Array in [["namaqualand_boulder_04", "boulder_04", 3, 0.45, 0.9, 1.25], ["rock_09", "rock_09_LOD0", 8, 5.0, 16.0, 0.07]]:
+	# [model, node, how many at scatter 1, smallest size, largest size, real radius of the model in metres, most triangles]
+	for kind: Array in [["namaqualand_boulder_04", "boulder_04", 3, 0.45, 0.9, 1.25, 2000], ["rock_09", "rock_09_LOD0", 8, 5.0, 16.0, 0.07, 6000]]:
 		var rock := ModelLibrary.mesh(String(kind[0]), String(kind[1]))
 		if rock == null:
 			continue
+		rock = MeshLite.lighter(rock, int(kind[6]))  # (polish pass) the boulder model alone had 59 000 triangles (13 of them: 0.77 M)
 		var reach := float(kind[5])
 		for index in land.islands.size():
 			var isle: Dictionary = land.islands[index]
@@ -298,7 +301,7 @@ static func _plants(parent: Node3D, land: Archipelago, clear: Array[Vector2]) ->
 					xforms.append(Transform3D(turn, _world(at)))
 				if xforms.is_empty():
 					continue
-				var field := _field(parent, entry[1] as Mesh, xforms, null)
+				var field := _field(parent, MeshLite.lighter(entry[1] as Mesh, PLANT_TRIS), xforms, null)  # (polish pass) no plant over PLANT_TRIS triangles
 				field.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				_near_only(field, land, index)
 				LookProps.add_scatter(field)
