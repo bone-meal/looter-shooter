@@ -1,4 +1,4 @@
-Polish1 low tier: in Aurelind the sun casts shadows from buildings only (render layer 11, shadow caster mask): Anvilgate 664 -> 486 draws
+Polish1: Skerholm ferries land in its cove (places crossings_at moves a landing), roads cut 11 m and 2 m instead of 40 and 28
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

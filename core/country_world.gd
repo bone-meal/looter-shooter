@@ -2,7 +2,8 @@
 # land runs on (the same keys as data/fantasy/world.json): its shape, size, level band and spawn; the looks of
 # world.json's regions as its regions (ground, sky, trees, gatherables), each at the country's level band; its
 # CROSSINGS as places (flat ground, a name "To <country>") with what they lead to; (polish1 F3) the country's own
-# places, people, roads, named areas and lake names placed by hand in data/fantasy/places/<id>.json (none yet = an empty land).
+# places, people, roads, named areas and lake names placed by hand in data/fantasy/places/<id>.json (none yet = an empty land);
+# (polish1) that file's "crossings_at" may move a crossing's landing (Skerholm's ferries stand in its cove, not on a cliff).
 # Dependencies: none. Data: a country file, its places file + the loaded world.json (for the looks, names and folk).
 extends RefCounted
 
@@ -46,12 +47,17 @@ static func build(country: Dictionary, old_world: Dictionary) -> Dictionary:
 		var look := template.duplicate(true)
 		look["level"] = level
 		regions.append(look)
+	var own: Dictionary = {}  # (polish1 F3) the hand-placed places, roads, areas and lake names
+	if FileAccess.file_exists(PLACES + id + ".json"):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PLACES + id + ".json"))
+		own = parsed if parsed is Dictionary else {}
+	var moved: Dictionary = own.get("crossings_at", {})  # (polish1) a landing moved by hand ({crossing id: [x, z]}): only where it stands, the land keeps its wall cut
 	var places: Array = []
 	for c: Dictionary in country.get("crossings", []):
 		var to := String(c["to"])
 		var harder := int(String(load_country(to).get("levels", "0")).split("-")[0]) > int(band[0])  # "hard country" only on the way into the harder one
 		var way := {"ferry": "Ferry to %s", "voyage": "Ship to %s"}.get(String(c["kind"]), "To %s") as String
-		places.append({"id": String(c["id"]), "region": id, "pos": c["pos"], "kind": "crossing", "flat": CROSSING_FLAT, "reach": CROSSING_REACH, "layout": "crossing_" + String(c["kind"]), "yard": "g_dirt",
+		places.append({"id": String(c["id"]), "region": id, "pos": moved.get(String(c["id"]), c["pos"]), "kind": "crossing", "flat": CROSSING_FLAT, "reach": CROSSING_REACH, "layout": "crossing_" + String(c["kind"]), "yard": "g_dirt",
 			"name": way % country_name(to, old_world), "to": to, "crossing": String(c["kind"]), "hard": bool(c.get("hard", false)) and harder})
 	var spawn: Array = country["spawn"]
 	var exit := [float(spawn[0]) + EXIT_FROM_SPAWN.x, float(spawn[1]) + EXIT_FROM_SPAWN.y]
@@ -65,11 +71,7 @@ static func build(country: Dictionary, old_world: Dictionary) -> Dictionary:
 		var from := int(String(next.get("levels", "99")).split("-")[0])
 		if from < easiest:
 			easiest = from
-			low_at = c["pos"]
-	var own: Dictionary = {}  # (polish1 F3) the hand-placed places, roads, areas and lake names
-	if FileAccess.file_exists(PLACES + id + ".json"):
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PLACES + id + ".json"))
-		own = parsed if parsed is Dictionary else {}
+			low_at = moved.get(String(c["id"]), c["pos"])
 	for p: Dictionary in own.get("places", []):
 		var placed := p.duplicate(true)
 		placed["region"] = id
