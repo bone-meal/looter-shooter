@@ -221,7 +221,13 @@ func _dress(key: Vector2i, with_tufts: bool) -> void:
 	for thing: Array in layout.clutter(key):  # boulders, logs, bushes: [model, x, z, grow, turn, radius, (tilt, sink: a country's rock)]
 		_clutter_add(key, String(thing[0]), _on_ground(float(thing[1]), float(thing[2]), float(thing[4]), float(thing[3]), float(thing[5]) if thing.size() > 5 else 0.6,
 			float(thing[6]) if thing.size() > 6 else 1.0, float(thing[7]) if thing.size() > 7 else 0.0))
-		if not layout.walked_over(String(thing[0])):  # bushes and stumps are walked through; boulders, spires and logs stay solid
+		var walls: Array = (layout.props.get(String(thing[0]), {}) as Dictionary).get("walls", [])
+		if not walls.is_empty():  # (polish pass) a natural arch: only its feet stop people
+			var turned := Basis(Vector3.UP, float(thing[4]))
+			for wall: Array in walls:
+				var foot := turned * Vector3(float(wall[0]), 0.0, float(wall[1])) * float(thing[3])
+				_trunk(trunks, float(thing[1]) + foot.x, float(thing[2]) + foot.z, 0.5 * maxf(float(wall[2]), float(wall[3])) * float(thing[3]))
+		elif not layout.walked_over(String(thing[0])):  # bushes and stumps are walked through; boulders, spires and logs stay solid
 			_trunk(trunks, float(thing[1]), float(thing[2]), float(thing[5]))
 	for node: Array in layout.nodes(key):  # things to work on: [slot, node id, x, y, z, turn]
 		var def: Dictionary = _node_data[String(node[1])]

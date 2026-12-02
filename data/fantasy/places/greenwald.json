@@ -1,4 +1,5 @@
 {
+ "crossings_at": {"amberfield_greenwald_1": [-1523, -24]},
  "version": 1,
  "_about": "Polish1 F3: Greenwald's own places, roads, people and named areas, placed by hand on its land (same keys as data/fantasy/places/amberfield.json: see its note; data/fantasy/countries/greenwald.json is rewritten by tools/worldgen/export_countries.py, this file is not). Read by core/country_world.gd. Names in data/fantasy/writing/2_greenwald.txt. Story: diary/DESIGN_GREENWALD.md. Director 2026-11-27: 26 places, more in the east, Harrowmouth a cliff village. Greenwald's land is rough: every place sits on carved ground (flat, reach).",
  "places": [

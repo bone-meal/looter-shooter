@@ -1,9 +1,9 @@
-Themed dressing for the seven plain boss arenas
+Cave mouths, natural arches and fords that cross their rivers
 
-- tools/blender/arena_props.py (new): 35 models. Rootmother Hollow: root floor, root arches, root knots, moss, shelf fungus. Tidal Flats: wreck ribs, mooring stakes, net poles, kelp, tide pools. Glassmaw Pit: fused glass floor, glass spires, giant ribcage, sunk columns, shards. Colossus Steps: giant steps, fallen hand and head, ice spikes, rime floor. Caldera: crust floor with glowing seams, basalt columns, obsidian spires, steam vents, charred stumps. Roc's Aerie: nest rim, giant feathers, prey skull, eggshell, wind cairns. Pale Throne: throne on a dais, pale columns, empty frames, canvas banners, ivory floor.
-- data/fantasy/layouts.json: arena_roots, arena_tidal, arena_glass, arena_colossus, arena_caldera, arena_aerie, arena_throne; the floors and small litter are walked over. Each arena names its layout and a natural yard in its country file.
-- core/fantasy_terrain.gd: only dirt, cobble and ice yards tint the trodden ground, so sand, snow, forest and pale yards show their own ground.
-- Checked on the 1080 in every arena: 560 to 1100 draws, 9 to 11 ms.
+- tools/blender/rock_features.py (new): a cave mouth and a natural arch in each country stone (12 models). About 4 percent of crags become cave mouths facing downhill and 1.5 percent of boulders become arches (data/fantasy/country_rocks.json); an arch stops people only at its feet (game/fantasy_scatter.gd).
+- Fix: every boulder came out grey because the stone-to-boulder map shared its key with the boulder settings; the map is now boulder_models, so moss, sand, ice, basalt and pale boulders show where they belong.
+- Fords: the stepping stones now find a river that runs beside the ford, not only straight out of the country (4 of 6 ford sides had none); the Amberfield-Greenwald north ford moved onto its river on both sides (it stood 130 m away).
+- Checked on the 1080: caves in Amberfield and Sunscar hillsides, an arch in Sunscar, stones across the moved fords.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

@@ -1,4 +1,5 @@
 {
+ "crossings_at": {"amberfield_greenwald_1": [234, -588]},
  "_about": "Polish1 F3: Amberfield's own places, people (npcs: as in world.json: id, place, offset from its middle in metres, look, indoors = stands in the place's walk-in house), roads (a road may also name the point it bends through, [x, z] (or several in order for a winding climb), and the steepest it climbs, a number, default 0.26: [from, to, [x, z], 0.42]; tools/road_router.gd suggests bends) and named areas, placed by hand on its land (data/fantasy/countries/amberfield.json is rewritten by tools/worldgen/export_countries.py; this file is not). Read by core/country_world.gd. Names in data/fantasy/writing/1_amberfield.txt ([place id], [area id], [lake id]). Story: diary/DESIGN_AMBERFIELD.md.",
  "places": [
   {"id": "hale_farm", "pos": [-40, 270], "kind": "farm", "flat": 34, "yard": "g_dirt"},

@@ -282,17 +282,26 @@ func _crossing_extras(out: Array, place: Dictionary, facing: float) -> void:
 				"y": terrain.sea - (1.1 if ship else 0.35), "deck_h": 2.55 if ship else 0.95})
 		"ford":
 			var river := _water_along(cx, cz, dir, "fresh", FORD_LOOK_M)
+			var way := dir
+			if river == INF:  # (polish pass) the river may run beside the ford, not straight out of the country: the nearest way to it
+				for n in 16:
+					var try_way := Vector2.from_angle(TAU * float(n) / 16.0)
+					var m := _water_along(cx, cz, try_way, "fresh", FORD_LOOK_M)
+					if m < river:
+						river = m
+						way = try_way
 			if river == INF:
 				return
-			var x0 := cx + dir.x * river
-			var z0 := cz + dir.y * river
+			var turn := atan2(-way.x, -way.y)
+			var x0 := cx + way.x * river
+			var z0 := cz + way.y * river
 			var near: Vector3 = terrain.country_shape.river_near(x0, z0) if terrain.country_shape != null else Vector3(INF, 0.0, 0.0)
 			var level := near.z if near.x < INF else terrain.height(x0, z0)
 			var across := maxf(near.y * 2.0 + 4.0, 6.0) if near.x < INF else 8.0
 			var k := 0.0
 			while k < across:  # stones of 3.8 m end to end from bank to bank
-				var at := Vector2(x0, z0) + dir * (k - 2.0 + 1.9)
-				out.append({"model": "path_stones", "x": at.x, "z": at.y, "turn": facing, "solid": false, "station": "", "y": maxf(level + 0.04, terrain.height(at.x, at.y) + 0.02)})
+				var at := Vector2(x0, z0) + way * (k - 2.0 + 1.9)
+				out.append({"model": "path_stones", "x": at.x, "z": at.y, "turn": turn, "solid": false, "station": "", "y": maxf(level + 0.04, terrain.height(at.x, at.y) + 0.02)})
 				k += 3.8
 
 
@@ -493,13 +502,20 @@ func _country_rocks(key: Vector2i) -> Array:
 			model = "scree_" + stone
 		elif steep < float(lump["steep_most"]) and roll < lerpf(float(lump["chance_low"]), float(lump["chance_high"]), smoothstep(float(lump["low"]), float(lump["high"]), h)):
 			pick = lump
-			model = String((rocks["boulder"] as Dictionary).get(stone, "boulder_grey"))
+			model = String((rocks["boulder_models"] as Dictionary).get(stone, "boulder_grey"))  # (polish pass) was read from the parameters' key of the same name: every boulder came out grey
 			downhill = roll * 977.0
+		var rare := FantasyTerrain.hash01(key.x, key.y, slot * 5 + 605)  # (polish pass) a few crags are cave mouths, a few boulders natural arches
+		if pick == crag and rare < float(crag.get("cave", 0.0)):
+			model = "cave_" + stone
+		elif pick == lump and rare < float(lump.get("arch", 0.0)):
+			model = "arch_" + stone
 		if model == "" or not props.has(model):
 			continue
 		var grow := lerpf(float(pick["grow"][0]), float(pick["grow"][1]), grow_t)
 		if pick == crag:  # high mountain faces carry bigger outcrops
 			grow *= 1.0 + float(crag.get("mountain_grow", 0.0)) * smoothstep(float(crag.get("high", 90.0)), float(crag.get("high", 90.0)) * 2.0, h)
+		if model.begins_with("cave_") or model.begins_with("arch_"):  # already big: kept near their modelled size
+			grow = lerpf(0.85, 1.2, grow_t)
 		var size: Dictionary = props[model]
 		out.append([model, x, z, grow, downhill, 0.21 * (float(size.get("w", 1.0)) + float(size.get("d", 1.0))) * grow, float(pick["tilt"]), float(pick["sink"]) * grow])
 	return out
