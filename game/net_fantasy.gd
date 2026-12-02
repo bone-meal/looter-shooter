@@ -7,6 +7,7 @@
 # Dependencies: game/net_session.gd (parent; `net`), game/fantasy_world.gd (`world`), game/wave_director.gd, game/enemy.gd.
 extends Node
 
+const CountryWorld = preload("res://core/country_world.gd")  # (polish1, item 126) coach towns over the border
 const WORLD_X := 15000.0  # bodies beyond this x are in the fantasy world (it lies at x = 20000)
 const EVENT_TYPES := ["talk", "reach", "cast", "fire", "track"]  # kills are never taken from a client; track = tracks followed (Hunting)
 const EFFECTS := ["slow", "burn", "freeze", "weaken", "push"]
@@ -233,7 +234,12 @@ func _host_cross(to: String, crossing: String) -> void:
 	if world == null:
 		return
 	var p: Dictionary = world.terrain.place(crossing)
-	if p.is_empty() or String(p.get("kind", "")) != "crossing" or String(p.get("to", "")) != to:
+	var coach := false  # (polish1, item 126) a coach to a town of another country (the rider paid the fare on his own machine)
+	if p.is_empty():
+		for town: Dictionary in CountryWorld.coach_towns(world.data["coaches"].get("kinds", ["town", "town_palisade"])):
+			if String(town["id"]) == crossing and String(town["country"]) == to:
+				coach = true
+	if not coach and (p.is_empty() or String(p.get("kind", "")) != "crossing" or String(p.get("to", "")) != to):
 		return
 	if net.can_send():
 		_cross.rpc(to, crossing)

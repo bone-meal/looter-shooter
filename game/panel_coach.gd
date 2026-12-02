@@ -1,6 +1,6 @@
 # Purpose: the COACH page of the fantasy window (polish1 E5, item 126), opened by talking to a coachman at a walled
 # town's coach house: his line, then every other walled town as a row (its name, its country, the distance and the
-# fare in GIL with the gil coin); towns of countries not visited yet are faded with "not visited yet". Picking one
+# fare in GIL with the gil coin; (polish1) towns in other countries say "across the border"); towns of countries not visited yet are faded with "not visited yet". Picking one
 # shows it on the right with the gil you have and one button: ride there. Real fantasy-window UI.
 # Dependencies: game/fantasy_panel.gd (the window and its helpers), game/fantasy_world.gd (coach_towns, coach_here,
 # coach_fare, coach_ride, gil), game/currency_art.gd (the gil coin), data/fantasy/coaches.json.
@@ -38,7 +38,7 @@ static func draw(p: Variant, body: Rect2, side: Rect2) -> void:
 		p.draw_rect(row, Style.GOLD if picked else (Style.PARCHMENT if over else Style.GOLD_DIM), false, 2.0 if picked else 1.0)
 		var tone := Style.PARCHMENT if open else Style.FADED
 		Style.text(p, row.position + Vector2(14.0, 25.0), String(town["name"]), 19, tone)
-		Style.text(p, row.position + Vector2(14.0, 46.0), "%s   %.1f km" % [String(town["region_name"]), float(town["km"])] if open else "%s   not visited yet" % String(town["region_name"]), 13, Style.FADED)
+		Style.text(p, row.position + Vector2(14.0, 46.0), ("%s   across the border" % String(town["region_name"]) if bool(town.get("abroad", false)) else "%s   %.1f km" % [String(town["region_name"]), float(town["km"])]) if open else "%s   not visited yet" % String(town["region_name"]), 13, Style.FADED)
 		if open:
 			CurrencyArt.draw(p, "gil", Vector2(row.end.x - 120.0, row.position.y + ROW * 0.5), 11.0)
 			Style.text(p, Vector2(row.end.x - 104.0, row.position.y + ROW * 0.5 + 6.0), "%d gil" % int(town["fare"]), 17, Style.GOLD)
@@ -57,7 +57,7 @@ static func _card(p: Variant, side: Rect2, town: Dictionary) -> void:
 	if not bool(town["visited"]):
 		top = p.card_row(side, top, "lock", Style.FADED, "Go there once on foot first", Style.FADED)
 		return
-	top = p.card_row(side, top, "map", Style.GOLD, "%.1f km by road" % float(town["km"]))
+	top = p.card_row(side, top, "map", Style.GOLD, "Over the border, the whole party rides" if bool(town.get("abroad", false)) else "%.1f km by road" % float(town["km"]))
 	top = p.card_row(side, top, "coin", Style.GOLD, "Fare: %d gil" % int(town["fare"]), Style.PARCHMENT if gil >= int(town["fare"]) else Color(0.9, 0.45, 0.4))
 	var id := String(town["id"])
 	p.card_button(side, "arrow", "Ride to %s" % String(town["name"]), func() -> void: p.note = String(p.world.call("coach_ride", id)))

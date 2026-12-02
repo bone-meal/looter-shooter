@@ -31,6 +31,37 @@ static func load_country(id: String) -> Dictionary:
 	return parsed if parsed is Dictionary else {}
 
 
+# (polish1, item 126) Every coach town of every country (the coach's roads across borders): [{"id", "country", "pos"}].
+static func coach_towns(kinds: Array) -> Array:
+	var out: Array = []
+	for id in ids():
+		if not FileAccess.file_exists(PLACES + id + ".json"):
+			continue
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PLACES + id + ".json"))
+		if not parsed is Dictionary:
+			continue
+		for p: Dictionary in (parsed as Dictionary).get("places", []):
+			if String(p.get("kind", "")) in kinds:
+				out.append({"id": String(p["id"]), "country": id, "pos": p["pos"]})
+	return out
+
+
+# (polish1, item 126) How many borders lie between two countries by their crossings (0 = the same, -1 = no way there).
+static func hops(from: String, to: String) -> int:
+	var seen := {from: 0}
+	var queue: Array = [from]
+	while not queue.is_empty():
+		var at := String(queue.pop_front())
+		if at == to:
+			return int(seen[at])
+		for c: Dictionary in load_country(at).get("crossings", []):
+			var next := String(c["to"])
+			if not seen.has(next):
+				seen[next] = int(seen[at]) + 1
+				queue.append(next)
+	return -1
+
+
 static func country_name(id: String, old_world: Dictionary) -> String:
 	for region: Dictionary in old_world.get("regions", []):
 		if String(region["id"]) == id:

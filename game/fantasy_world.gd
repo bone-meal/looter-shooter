@@ -116,6 +116,7 @@ var far_forest := FarForest.new()
 var _forest_key := Vector2i(99999, 99999)
 var inside := false
 var _casters := 0xFFFFFFFF  # (polish1) render layers that throw the sun's shadows here (data/graphics.json fantasy "shadow_casters": "buildings" = FantasyPlaces.CASTS_LAYER)
+var _abroad: Array = []  # (polish1, item 126) the coach towns of the other countries (_coach_abroad)
 var _horizon_m := 0.0  # (polish1 looks) how far the camera sees here (data/graphics.json fantasy "horizon_m", 0 = the tier's view distance)
 var hud_node: Control  # game/fantasy_hud.gd (its compass)
 var mana := 0.0
@@ -358,6 +359,18 @@ func arrival_world(crossing: String, slot: int = 0) -> Vector3:
 	var p := terrain.place(crossing)
 	if p.is_empty():
 		return spawn_world()
+	if String(p.get("kind", "")) != "crossing":  # (polish1, item 126) a coach from another country: an open spot near the town's middle, never in a house
+		var x := float(p["pos"][0])
+		var z := float(p["pos"][1])
+		layout.prepare(x, z)
+		var free := layout.push_out(x, z + float(p["flat"]) * 0.5, 1.2)
+		for i in 24:
+			var a := TAU * float(i % 8) / 8.0 + float(slot) * 0.35
+			var r := 9.0 if i < 8 else (14.0 if i < 16 else 5.0)
+			if not layout.blocked(x + cos(a) * r, z + sin(a) * r, 2.5):
+				free = Vector2(x + cos(a) * r, z + sin(a) * r)
+				break
+		return ground_world(free.x, free.y)
 	var gate := Vector2(float(p["pos"][0]), float(p["pos"][1]))
 	var spawn: Array = terrain.data["spawn"]
 	var inward := (Vector2(float(spawn[0]), float(spawn[1])) - gate).normalized()
@@ -543,6 +556,8 @@ func exit_world() -> Vector3:
 # Loads the land around a point (behind the fade) and switches the sky and light to this world's.
 func enter(world_pos: Vector3) -> void:
 	inside = true
+	if terrain.country_shape != null:
+		_find(country)  # (polish1, item 126) the coach goes to the countries you have been to
 	_style.call("set_horizon", _horizon_m)
 	_style.call("set_shadow_casters", _casters)
 	rooms.reset()
@@ -785,6 +800,11 @@ func coach_towns() -> Array:
 	var out: Array = []
 	var cfg: Dictionary = data["coaches"]
 	var me := player_local()
+	var step_a := maxf(float(cfg.get("round", 5)), 1.0)
+	for far: Dictionary in _coach_abroad():  # (polish1, item 126) towns in the other countries: the whole party rides over the border
+		var fare_a := roundi((float(cfg.get("base", 25)) + float(cfg.get("per_border", 100)) * float(far["hops"])) / step_a) * int(step_a)
+		out.append({"id": String(far["id"]), "name": String(far["name"]), "region": String(far["country"]), "region_name": String(far["country_name"]),
+			"at": Vector2.ZERO, "visited": found.has(String(far["country"])), "km": 0.0, "fare": fare_a, "abroad": true})
 	for place: Dictionary in terrain.places:
 		if not String(place["kind"]) in cfg.get("kinds", ["town", "town_palisade"]):
 			continue
@@ -798,10 +818,25 @@ func coach_towns() -> Array:
 	return out
 
 
+# (polish1, item 126) The coach towns of the other countries, read once: [{"id", "name", "country", "country_name", "hops"}].
+func _coach_abroad() -> Array:
+	if _abroad.is_empty() and terrain.country_shape != null:
+		var text: Dictionary = data.get("text", {})
+		for town: Dictionary in CountryWorldRef.coach_towns(data["coaches"].get("kinds", ["town", "town_palisade"])):
+			var other := String(town["country"])
+			var hops := CountryWorldRef.hops(country, other)
+			if other != country and hops > 0:
+				_abroad.append({"id": String(town["id"]), "country": other, "hops": hops, "country_name": country_title(other),
+					"name": String(text.get("place", {}).get(String(town["id"]), {}).get("name", String(town["id"])))})
+	return _abroad
+
+
 # The walled town whose coachman the player stands by ({} = none within its flat ring).
 func coach_here() -> Dictionary:
 	var me := player_local()
 	for town: Dictionary in coach_towns():
+		if bool(town.get("abroad", false)):
+			continue
 		if (town["at"] as Vector2).distance_to(Vector2(me.x, me.z)) < float(terrain.place(String(town["id"])).get("flat", 50)) + 20.0:
 			return town
 	return {}
@@ -820,6 +855,10 @@ func coach_ride(target: String) -> String:
 		panel.close_panel()
 		coach_left.emit(String(town["name"]))
 		sound("ui_map")
+		if bool(town.get("abroad", false)):  # (polish1, item 126) over the border: the party goes, as at a crossing, and arrives at that town
+			var other := String(town["region"])
+			get_tree().create_timer(0.7).timeout.connect(func() -> void: cross.emit(other, target))
+			return ""
 		get_tree().create_timer(0.7).timeout.connect(func() -> void: travel(target))  # behind the travel card
 		return ""
 	return ""

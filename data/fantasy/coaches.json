@@ -4,6 +4,7 @@
  "kinds": ["town", "town_palisade", "town_open"],
  "base": 25,
  "per_km": 20,
+ "per_border": 100,
  "round": 5,
  "ride_s": 3.0,
  "coachman": {
