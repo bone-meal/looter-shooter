@@ -27,6 +27,7 @@ static func fold(holder: Node3D, live: Array = []) -> MeshInstance3D:
 			groups[key] = {"v": PackedVector3Array(), "n": PackedVector3Array(), "c": PackedColorArray(), "i": PackedInt32Array(), "mat": _look(unshaded, mat.roughness, mat.metallic)}
 		var g: Dictionary = groups[key]
 		var xf := piece.transform
+		var turn := xf.basis.inverse().transposed()  # normals of a squashed piece (a scaled sphere) bend the right way
 		var colour := mat.albedo_color
 		var all_v: PackedVector3Array = g["v"]  # (packed arrays are values: filled here, put back below)
 		var all_n: PackedVector3Array = g["n"]
@@ -40,7 +41,7 @@ static func fold(holder: Node3D, live: Array = []) -> MeshInstance3D:
 			var base := all_v.size()
 			for k in verts.size():
 				all_v.append(xf * verts[k])
-				all_n.append((xf.basis * (normals[k] if k < normals.size() else Vector3.UP)).normalized())
+				all_n.append((turn * (normals[k] if k < normals.size() else Vector3.UP)).normalized())
 				all_c.append(colour)
 			if index.is_empty():
 				for k in verts.size():

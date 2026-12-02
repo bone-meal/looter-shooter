@@ -1,10 +1,2 @@
-# sea step 13b: region 1's three TEST islands gave way to Turtleback, Saltpan Key, Smuggler's Hook, Palm Ring Atoll and ten islets (tools/blender/sea_isle_region1.py)
-assets/models/sea/isle_tiny.glb
-assets/models/sea/isle_tiny.glb.import
-assets/models/sea/isle_medium.glb
-assets/models/sea/isle_medium.glb.import
-assets/models/sea/isle_large.glb
-assets/models/sea/isle_large.glb.import
-data/sea/isles/isle_tiny.json
-data/sea/isles/isle_medium.json
-data/sea/isles/isle_large.json
+# polish pass 2026-12-02: a test override.cfg (shader cache off, to time a first compile) taken back out
+override.cfg

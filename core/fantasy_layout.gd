@@ -39,6 +39,7 @@ var _walk_over := {}  # models nobody bumps into (rugs, crop rows ...): rules "w
 var rocks := {}  # (polish1 F1a) data/fantasy/country_rocks.json: a country's crags, scree and boulders
 var _plugs := {}  # place or site id -> Array of [x, z, radius]
 var _chunk: float
+var _lake_spots := {}  # (polish pass) chunk key -> the lakes' fishing spots in it (_find_lake_spots, once)
 var lava_pools: Array = []  # (polish pass) Vector3(x, z, radius): the story's lava pools shown now (game/fantasy_places.gd), kept out of like deep water
 
 
@@ -534,7 +535,27 @@ func nodes(key: Vector2i) -> Array:
 			if floori(x / _chunk) == key.x and floori(z / _chunk) == key.y and _free_ground(x, z):
 				out.append([900 + pi * 20 + k, String(patch["node"]), x, terrain.height(x, z), z, FantasyTerrain.hash01(pi, k, 403) * TAU])
 	var slot := NODE_SLOTS
-	for lake: Dictionary in terrain.lakes:  # spots around each lake, three metres in from the bank
+	if _lake_spots.is_empty() and not terrain.lakes.is_empty():
+		_find_lake_spots()
+	for spot: Array in _lake_spots.get(key, []):  # (polish pass) found once for all chunks (it walked every lake's bank again for each chunk: 1.4 s at Sunscar's arrival)
+		var id := String(terrain.region_at(float(spot[0]), float(spot[1]))["fish"]["fresh"])
+		out.append([slot, id, float(spot[0]), float(spot[2]), float(spot[1]), 0.0])
+		slot += 1
+	for k in 3:  # and along the sea shore: where the water starts
+		var x := (float(key.x) + FantasyTerrain.hash01(key.x, key.y, 300 + k)) * _chunk
+		var z := (float(key.y) + FantasyTerrain.hash01(key.x, key.y, 310 + k)) * _chunk
+		var h := terrain.height(x, z)
+		if h < terrain.sea - 0.25 and h > terrain.sea - 1.6 and terrain.water_near(x, z, 6.0) != "" and _shore_near(x, z):
+			out.append([slot, String(terrain.region_at(x, z)["fish"]["salt"]), x, terrain.sea + 0.02, z, 0.0])
+			slot += 1
+	return out
+
+
+# The fishing spots round every lake, three metres in from the bank, by chunk: _lake_spots[key] = [[x, z, y], ...] in
+# the lakes' order (the slots count up in that order, as before).
+func _find_lake_spots() -> void:
+	_lake_spots[Vector2i(1 << 30, 1 << 30)] = []  # (found: never empty again)
+	for lake: Dictionary in terrain.lakes:
 		var spots := maxi(int(float(lake["r"]) / 5.0), 3)
 		for k in spots:
 			var a := float(k) * TAU / float(spots) + 0.4
@@ -546,18 +567,11 @@ func nodes(key: Vector2i) -> Array:
 				r -= 3.0
 			var x := float(lake["x"]) + cos(a) * r
 			var z := float(lake["z"]) + sin(a) * r
-			if r > 0.0 and floori(x / _chunk) == key.x and floori(z / _chunk) == key.y:
-				var id := String(terrain.region_at(x, z)["fish"]["fresh"])
-				out.append([slot, id, x, float(lake["level"]) + 0.02, z, 0.0])
-				slot += 1
-	for k in 3:  # and along the sea shore: where the water starts
-		var x := (float(key.x) + FantasyTerrain.hash01(key.x, key.y, 300 + k)) * _chunk
-		var z := (float(key.y) + FantasyTerrain.hash01(key.x, key.y, 310 + k)) * _chunk
-		var h := terrain.height(x, z)
-		if h < terrain.sea - 0.25 and h > terrain.sea - 1.6 and terrain.water_near(x, z, 6.0) != "" and _shore_near(x, z):
-			out.append([slot, String(terrain.region_at(x, z)["fish"]["salt"]), x, terrain.sea + 0.02, z, 0.0])
-			slot += 1
-	return out
+			if r > 0.0:
+				var key := Vector2i(floori(x / _chunk), floori(z / _chunk))
+				if not _lake_spots.has(key):
+					_lake_spots[key] = []
+				(_lake_spots[key] as Array).append([x, z, float(lake["level"]) + 0.02])
 
 
 func _shore_near(x: float, z: float) -> bool:

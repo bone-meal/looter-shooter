@@ -1,8 +1,9 @@
-Lava burns, cheaper camo on Low and Potato
+Faster country entry (lake fishing spots found once), casino staff costumes folded
 
-- Lava (director: burns over time): standing in a lava lake or a story lava pool takes fire damage, 15 a second (placeholder, data/fantasy/combat.json lava), checked by the host twice a second (core/lava_rules.gd, game/fantasy_spawner.gd); creatures keep out of the story pools as out of deep water. Seen on the 1080: 100 -> 51 health in 4 s in a Cinderreach lava pool.
-- Camo: Potato and Low use two layers of noise instead of four (data/graphics.json cheap_camo; game/camo_skin.gd CHEAP). GPU with a gun filling a 1954x1080 picture: galaxy 3.13 -> 1.96 ms, coral 3.28 -> 2.27, woodland 2.41 -> 1.51, oni 2.00 -> 1.23. tools/camo_shot --measure --both.
-- Dev: !hp note.
+- core/fantasy_layout.gd: the fishing spots round every lake are found once and kept by chunk; before, every chunk dressed walked every lake bank again with water_at (Sunscar: 1.4 s of 9 chunks at arrival, ~160 ms a chunk while streaming). Sunscar entry trees and grass 5056 -> 1037 ms, first frames 2077 -> 528 ms, no more 0.5 s hitches while walking; Amberfield 1425 -> 580 ms. Same spots and slots as before.
+- game/npc_body.gd: bunny ears, band, tail and bow fold into one mesh each (game/static_fold.gd, now with correct normals on squashed pieces): 15 -> 9 draw calls a staff body. Casino corner 2080 -> 2006 draws.
+- The 26 s Sunscar compile was not seen again (shader cache on); with the cache off, the club and casino build took 41.9 s instead of 8.3 s (compiles on a first visit).
+- tools/retire_list.txt: the test override.cfg moved to _to_delete.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
