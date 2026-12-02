@@ -1,4 +1,4 @@
-Polish1 coaches (director): ride at most one border away, the host checks it too
+Polish1 roads: new bends for six deep cuttings (Frostmere x3, Cinderreach caldera, Stormcrown bellpass, Hollow Crown eastrim)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

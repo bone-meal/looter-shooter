@@ -23,10 +23,10 @@
   {"id": "skaldhaven", "pos": [-750, 850], "kind": "village", "layout": "village_fishing", "flat": 28, "reach": 80, "yard": "g_dirt"}
  ],
  "roads": [
-  ["frostmere_heart", "rimegate", [-51, -514]],
+  ["frostmere_heart", "rimegate", [27, -542]],
   ["rimegate", "rimefield"],
   ["rimefield", "frostfall_mine", [-595, -187], 0.42],
-  ["rimegate", "hakons_hollow", [-277, -692]],
+  ["rimegate", "hakons_hollow", [-230, -510]],
   ["hakons_hollow", "colossus_steps"],
   ["frostmere_heart", "wolfstair", [390, -522]],
   ["wolfstair", "stormroad", [587, -602]],
@@ -41,7 +41,7 @@
   ["moot_stones", "ness_hold"],
   ["ness_hold", "southgate", [275, 910]],
   ["southgate", "greenwald_frostmere_3", [262, 1170]],
-  ["southgate", "amberfield_frostmere_2", [0, 1191]],
+  ["southgate", "amberfield_frostmere_2", [78, 1131]],
   ["iceward", "brekka"],
   ["brekka", "fordwick"],
   ["fordwick", "greenwald_frostmere_4", [633, 905]],

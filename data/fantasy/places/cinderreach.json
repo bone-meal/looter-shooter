@@ -21,7 +21,7 @@
   ["cinderreach_heart", "anvilgate"],
   ["anvilgate", "slagside"],
   ["slagside", "bladewalk"],
-  ["bladewalk", "caldera", [202, -897], 0.42],
+  ["bladewalk", "caldera", [-25, -881], 0.42],
   ["anvilgate", "blackbeach", [595, -1015]],
   ["anvilgate", "cinder_cape", [920, -435]],
   ["slagside", "steamwell"],

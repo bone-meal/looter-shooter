@@ -24,7 +24,7 @@
  "roads": [
   ["stormcrown_heart", "skyrest", [459, 300]],
   ["skyrest", "bellpass"],
-  ["bellpass", "the_glacier", [1103, -360]],
+  ["bellpass", "the_glacier", [1064, -249]],
   ["the_glacier", "stormcrown_hollow_crown_14", [980, -493]],
   ["bellpass", "eastgate"],
   ["eastgate", "cinderreach_stormcrown_11"],

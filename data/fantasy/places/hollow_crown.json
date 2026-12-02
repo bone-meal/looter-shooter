@@ -21,7 +21,7 @@
   ["pale_gate", "smiths_camp"],
   ["pale_gate", "holders_camp", [735, 1130]],
   ["smiths_camp", "eastrim", [1382, 447]],
-  ["eastrim", "cinderreach_hollow_crown_12", [1500, -24], 0.45],
+  ["eastrim", "cinderreach_hollow_crown_12", [1538, -39], 0.45],
   ["the_unpainted", "westrim", [-832, 390], 0.45],
   ["westrim", "stormcrown_hollow_crown_13"],
   ["westrim", "the_faded", [-837, 132], 0.45],
