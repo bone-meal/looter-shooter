@@ -1,4 +1,4 @@
-Polish1 item 126: coaches ride across borders to the coach towns of visited countries (whole party, base + 100 gil a border); Sunscar, Cinderreach, Frostmere and Stormcrown get rides
+Dev: !fat stands at a place or named area middle; !fdone left lists unfinished quests (all 155 side quests played in one save)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

@@ -3000,10 +3000,36 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 		"procoff", "procon":  # "!procoff <script name>": (low-end pass) stop that script's per-frame work everywhere ("!procon" starts it again), to time it
 			var hits := _proc_set(session, words[1], words[0] == "procon")
 			_lines.append("%s %s: %d nodes" % [words[0], words[1], hits])
-		"fdone":  # "!fdone": (polish1 play-through) the party's finished quests, how many and the last few, and the country here
+		"fdone":  # "!fdone": (polish1 play-through) the party's finished quests, how many and the last few, and the country here; "!fdone left <prefix> [<prefix> ...]": quests of those id prefixes (as, gs ...) NOT finished, with their state
 			var fwd: Node = session.get("_fantasy")
 			var done_d: Array = fwd.get("quests").get("done")
-			_lines.append("FDONE in %s: %d done, last %s" % [String(fwd.get("country")), done_d.size(), str(done_d.slice(maxi(done_d.size() - 6, 0)))])
+			if words.size() > 2 and words[1] == "left":
+				var left_d := PackedStringArray()
+				var active_d: Dictionary = fwd.get("quests").get("active")
+				for qid_v: Variant in fwd.get("quests").call("ids"):
+					var qid_d := String(qid_v)
+					for pre_d in words.slice(2):
+						if qid_d.begins_with(pre_d) and not done_d.has(qid_d):
+							left_d.append("%s(%s)" % [qid_d, "active step %s" % str(active_d[qid_d]) if active_d.has(qid_d) else "not taken"])
+				_lines.append("FDONE LEFT %s in %s: %d: %s" % [" ".join(words.slice(2)), String(fwd.get("country")), left_d.size(), ", ".join(left_d)])
+			else:
+				_lines.append("FDONE in %s: %d done, last %s" % [String(fwd.get("country")), done_d.size(), str(done_d.slice(maxi(done_d.size() - 6, 0)))])
+		"fat":  # "!fat <place or area id>": (polish1 side run) stand at the very middle of that place or named area of this country (a reach step counts there, kills count in the area)
+			var fwa: Node = session.get("_fantasy")
+			var ter_a: RefCounted = fwa.get("terrain")
+			var pl_a: Dictionary = ter_a.call("place", words[1])
+			var at_a := Vector2.INF
+			if not pl_a.is_empty():
+				at_a = Vector2(float(pl_a["pos"][0]), float(pl_a["pos"][1]))
+			else:
+				for ar_a: Dictionary in ter_a.get("areas"):
+					if String(ar_a["id"]) == words[1]:
+						at_a = Vector2(float(ar_a["x"]), float(ar_a["z"]))
+			if at_a == Vector2.INF:
+				_lines.append("FAT %s: no such place or area here" % words[1])
+			else:
+				player.call("teleport", fwa.call("ground_world", at_a.x, at_a.y), 0.0)
+				fwa.get("land").call("load_now", fwa.call("player_local"))
 		"ftalk":  # "!ftalk <npc id>": (polish1 A6) stand 1 m from that person of Aurelind (inside their room if they live indoors) and talk; "!ftalk marks <note>": every person's mark over the head and the map's quest marks
 			var fw: Node = session.get("_fantasy")
 			if words[1] == "marks":
