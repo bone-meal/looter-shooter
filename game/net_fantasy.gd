@@ -237,7 +237,7 @@ func _host_cross(to: String, crossing: String) -> void:
 	var coach := false  # (polish1, item 126) a coach to a town of another country (the rider paid the fare on his own machine)
 	if p.is_empty():
 		for town: Dictionary in CountryWorld.coach_towns(world.data["coaches"].get("kinds", ["town", "town_palisade"])):
-			if String(town["id"]) == crossing and String(town["country"]) == to:
+			if String(town["id"]) == crossing and String(town["country"]) == to and CountryWorld.hops(String(world.get("country")), to) == 1:  # (director 2026-12-02) neighbours only
 				coach = true
 	if not coach and (p.is_empty() or String(p.get("kind", "")) != "crossing" or String(p.get("to", "")) != to):
 		return

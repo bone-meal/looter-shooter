@@ -818,14 +818,14 @@ func coach_towns() -> Array:
 	return out
 
 
-# (polish1, item 126) The coach towns of the other countries, read once: [{"id", "name", "country", "country_name", "hops"}].
+# (polish1, item 126; director 2026-12-02: NEIGHBOURS ONLY) The coach towns of the countries one border away, read once: [{"id", "name", "country", "country_name", "hops"}].
 func _coach_abroad() -> Array:
 	if _abroad.is_empty() and terrain.country_shape != null:
 		var text: Dictionary = data.get("text", {})
 		for town: Dictionary in CountryWorldRef.coach_towns(data["coaches"].get("kinds", ["town", "town_palisade"])):
 			var other := String(town["country"])
 			var hops := CountryWorldRef.hops(country, other)
-			if other != country and hops > 0:
+			if other != country and hops == 1:  # (director 2026-12-02) a coach rides at most one border away
 				_abroad.append({"id": String(town["id"]), "country": other, "hops": hops, "country_name": country_title(other),
 					"name": String(text.get("place", {}).get(String(town["id"]), {}).get("name", String(town["id"])))})
 	return _abroad

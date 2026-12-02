@@ -1,4 +1,4 @@
-Dev: !fat stands at a place or named area middle; !fdone left lists unfinished quests (all 155 side quests played in one save)
+Polish1 coaches (director): ride at most one border away, the host checks it too
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
