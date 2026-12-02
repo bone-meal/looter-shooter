@@ -1,8 +1,8 @@
-Lighter island rocks and plants, club folded, slot bulbs in one MultiMesh
+Aurelind buildings at the houses' detail
 
-- game/mesh_lite.gd (new): a lighter copy of a mesh from its own generated detail levels, under a triangle budget, with coarser levels again for distance. The waterline boulder model had 59 000 triangles (13 of them on the islands: 0.77 M) -> 1 844; rock_09 12 416 -> 3 104; island plants at most 2 500 (anthurium 15 800 -> 1 976). Whole archipelago 2.2 M -> 1.1 M triangles; the wreck treetop view 1.21 M -> about 1.0 M.
-- Club shell and inside built into their own holders and folded (game/static_fold.gd); the dance floor tiles stay their own. Club view 970 draws.
-- Slot machine chase bulbs: one MultiMesh with per-bulb colours (was 14 materials). Casino corner 2006 -> 1793 draws.
+- tools/blender/fantasy_buildings.py (new): granary, shed, watchtower, windmill, well, market stall, palisade, log cabin, tents, ruin wall and arch rebuilt with timber framing, shingles, stonework and dressing, each with a plain variant. The windmill's sail cloth turns with the sails.
+- Palisade gate detailed (lashings, braces, iron bands, footing stones); shop signs got brackets, chains and painted boards.
+- Checked in game at Kettlewick, Hale farm, Millbrook, Oakshaw, Ashby lodge, Rimegate, the Moot stones and the red camp: 750 to 1340 draws, 9 to 14 ms on the 1080.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

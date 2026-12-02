@@ -13,6 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import fantasy_house
 import fantasy_kit
+import fantasy_buildings as fb  # (polish pass) the detailed village buildings
 import fantasy_walls
 from fantasy_kit import K, S, c, SCHEMES, house, init, Maker, blob, WOOD, DARK, IRON, GREY, CLOTH, STRAW, ROPE
 
@@ -68,6 +69,21 @@ def build_all():
         m.rod(K("metal", IRON), 0.03, (-3.4, 4.6, 3.15), (-3.4, 4.6, 4.15), segs=4)  # sign bracket
         m.box(S(s, "trim"), (0.08, 0.7, 0.9), (-3.4, 4.15, 3.7), bevel=0.0)
         m.box(K("paint", (0.95, 0.85, 0.5)), (0.1, 0.4, 0.5), (-3.4, 4.15, 3.7), bevel=0.0)
+        if not fantasy_house.PLAIN:  # (polish pass: "shop signs are plain boards") a brace and scroll, chains, a framed board, a painted mark
+            m.rod(K("metal", IRON), 0.02, (-3.4, 4.1, 3.15), (-3.4, 4.58, 3.85), segs=4)
+            for k in range(6):
+                a0, a1 = k * 0.9, (k + 1) * 0.9
+                r0, r1 = 0.16 - 0.02 * k, 0.16 - 0.02 * (k + 1)
+                m.rod(K("metal", IRON), 0.012, (-3.4, 4.42 + math.sin(a0) * r0, 3.5 + math.cos(a0) * r0), (-3.4, 4.42 + math.sin(a1) * r1, 3.5 + math.cos(a1) * r1), segs=3)
+            for f in (3.33, 4.07):
+                m.rod(K("metal", IRON), 0.008, (-3.4, 4.6, f), (-3.4, 4.5, f), segs=3)
+            for y, h in ((4.5, 0.06), (3.8, 0.06)):
+                m.box(S(s, "timber"), (0.12, h, 0.96), (-3.4, y, 3.7), bevel=0.0)
+            for f in (3.22, 4.18):
+                m.box(S(s, "timber"), (0.12, 0.76, 0.06), (-3.4, 4.15, f), bevel=0.0)
+            for side in (-1, 1):  # the mark, both faces: a ring and a bar (a trade sign without words)
+                m.lathe(K("paint", (0.35, 0.18, 0.1)), [(0.12, 0.0), (0.12, 0.02), (0.08, 0.02), (0.08, 0.0)], (-3.4 + side * 0.055, 4.18, 3.7), segs=12, axis="x")
+                m.box(K("paint", (0.35, 0.18, 0.1)), (0.02, 0.05, 0.36), (-3.4 + side * 0.056, 4.03, 3.7), bevel=0.0)
         if not fantasy_house.PLAIN:  # the plain model keeps the counter and awning, not the goods
             barrel_at(m, 3.3, 3.5)
             crate_at(m, 0.5, 4.0, s=0.6)
@@ -101,39 +117,16 @@ def build_all():
         m.walls = [[0.0, 0.0, 9.2, 12.2]]
     model("barn", barn, plain=True)
 
-    def granary(m):
-        m.lathe(K("stone", GREY), [(2.3, 0.0), (2.2, 1.0)], (0, 0, 0), segs=12)
-        m.lathe(K("plaster", (0.9, 0.86, 0.74)), [(2.1, 1.0), (2.1, 4.6)], (0, 0, 0), segs=12)
-        m.lathe(K("thatch", (0.7, 0.58, 0.3)), [(2.7, 4.3), (1.6, 5.8), (0.1, 7.2)], (0, 0, 0), segs=12)
-        m.box(K("wood", DARK), (1.0, 1.8, 0.2), (0, 1.9, 2.1), bevel=0.03)
-        for k in range(5):
-            m.box(K("wood", WOOD), (1.0, 0.08, 0.5), (0, 0.2 + k * 0.2, 2.5 + (4 - k) * 0.25), bevel=0.01)  # steps
-    model("granary", granary)
+    granary = fb.granary  # (polish pass) tools/blender/fantasy_buildings.py
+    model("granary", granary, plain=True)
 
     model("chapel", fantasy_walls.chapel, plain=True)
 
-    def shed(m):  # open-sided: smithy, stable, market cover
-        for sx in (-1, 1):
-            for sf in (-1, 1):
-                post(m, K("timber", DARK), sx * 2.6, sf * 1.9, 2.6 + (0.6 if sf < 0 else 0.0), 0.11)
-        m.prof(K("slate", (0.4, 0.38, 0.4)), 6.2, [(-2.4, 3.3), (2.4, 2.6), (2.45, 2.5), (-2.4, 3.2)], x=0, bevel=0.01)
-        m.box(K("timber", DARK), (5.6, 0.16, 0.16), (0, 2.55, 1.9), bevel=0.02)
-        m.box(K("wood", WOOD), (5.4, 1.2, 0.08), (0, 0.7, -1.9), bevel=0.01)
-    model("shed", shed)
+    shed = fb.shed  # (polish pass) tools/blender/fantasy_buildings.py
+    model("shed", shed, plain=True)
 
-    def watchtower(m):
-        for x, f in ring(4, 2.0, math.pi / 4):
-            m.rod(K("timber", DARK), 0.16, (x, 0, f), (x * 0.75, 7.0, f * 0.75), segs=6)
-        m.box(K("wood", WOOD), (3.6, 0.16, 3.6), (0, 7.0, 0), bevel=0.02)
-        for x, f in ring(4, 1.7, math.pi / 4):
-            post(m, K("timber", DARK), x, f, 2.2, 0.08, y0=7.0)
-        for a in (0, 1, 2, 3):
-            dx, df = math.cos(a * math.pi / 2), math.sin(a * math.pi / 2)
-            m.box(K("wood", WOOD), (3.4 if df else 0.08, 0.9, 0.08 if df else 3.4), (dx * 1.7, 7.5, df * 1.7), bevel=0.01)
-        m.lathe(K("thatch", (0.66, 0.55, 0.3)), [(2.9, 9.0), (0.1, 10.8)], (0, 0, 0), segs=4)
-        for k in range(8):  # ladder
-            m.box(K("wood", WOOD), (0.6, 0.05, 0.05), (0, 0.5 + k * 0.8, 1.8 - k * 0.06), bevel=0)
-    model("watchtower", watchtower)
+    watchtower = fb.watchtower  # (polish pass) tools/blender/fantasy_buildings.py
+    model("watchtower", watchtower, plain=True)
 
     model("town_wall", fantasy_walls.town_wall, plain=True)  # one 6 m stretch with a walk and teeth along the top
     if "town_wall" in maker.sizes:  # (absent when ONLY= builds other models)
@@ -427,14 +420,9 @@ def build_all():
     model("anchor", anchor)
 
     # ---------- the desert tribes ----------
-    def tent(m, band):
-        m.lathe(K("leather", (0.62, 0.48, 0.32)), [(2.4, 0.0), (0.25, 3.2)], (0, 0, 0), segs=9)
-        m.lathe(K("cloth", band), [(1.75, 0.9), (1.35, 1.45)], (0, 0, 0), segs=9)
-        for x, f in ring(3, 0.2):
-            m.rod(K("wood", DARK), 0.035, (x * 3, 2.9, f * 3), (-x * 2, 3.8, -f * 2), segs=4)
-        m.prof(K("paint", (0.05, 0.04, 0.03)), 0.9, [(2.0, 0.0), (1.2, 1.7), (2.05, 0.0)], x=0, bevel=0)  # the opening
-    model("tent_red", lambda m: tent(m, (0.7, 0.16, 0.1)))
-    model("tent_blue", lambda m: tent(m, (0.12, 0.3, 0.62)))
+    tent = fb.tent  # (polish pass) tools/blender/fantasy_buildings.py
+    model("tent_red", lambda m: tent(m, (0.7, 0.16, 0.1)), plain=True)
+    model("tent_blue", lambda m: tent(m, (0.12, 0.3, 0.62)), plain=True)
 
     def banner(m, col):
         post(m, K("wood", DARK), 0, 0, 4.2, 0.05)
@@ -444,13 +432,8 @@ def build_all():
     model("banner_red", lambda m: banner(m, (0.72, 0.14, 0.1)))
     model("banner_blue", lambda m: banner(m, (0.12, 0.28, 0.65)))
 
-    def palisade(m):
-        for k in range(7):
-            h = 2.2 + 0.25 * ((k * 3) % 4)
-            m.rod(K("bark", (0.42, 0.32, 0.22)), 0.16, (-1.5 + k * 0.5, 0, 0.04 * (k % 2)), (-1.5 + k * 0.5, h, 0), r2=0.13, segs=6)
-            m.rod(K("wood", (0.75, 0.62, 0.42)), 0.13, (-1.5 + k * 0.5, h, 0), (-1.5 + k * 0.5, h + 0.4, 0), r2=0.01, segs=6)
-        m.rod(K("cloth", ROPE), 0.025, (-1.6, 1.5, 0.17), (1.6, 1.5, 0.17), segs=4)
-    model("palisade", palisade)
+    palisade = fb.palisade  # (polish pass) tools/blender/fantasy_buildings.py
+    model("palisade", palisade, plain=True)
 
     def weapon_rack(m):
         for sx in (-0.8, 0.8):
@@ -494,19 +477,8 @@ def build_all():
     model("totem", totem)
 
     # ---------- the north ----------
-    def log_cabin(m):
-        for k in range(9):
-            y = 0.25 + k * 0.34
-            for sf in (-1, 1):
-                m.cylx(K("pinebark", (0.45, 0.33, 0.22)), 0.18, -3.4, 3.4, sf * 2.4, y, segs=7)
-            for sx in (-1, 1):
-                m.cyl(K("pinebark", (0.45, 0.33, 0.22)), 0.18, -2.8, 2.8, y=y + 0.17, x=sx * 3.0, segs=7)
-        m.prof(K("slate", (0.9, 0.93, 0.97)), 7.4, [(-3.1, 3.2), (0, 5.2), (3.1, 3.2)], x=0, bevel=0.05)  # snow on the roof
-        m.prof(K("wood", DARK), 6.0, [(-2.4, 3.2), (0, 4.75), (2.4, 3.2)], x=0, bevel=0.0)
-        m.box(K("wood", DARK), (1.0, 1.9, 0.2), (-1.0, 1.1, 2.5), bevel=0.02)
-        m.box(glow, (0.8, 0.7, 0.1), (1.3, 1.8, 2.55), bevel=0.02)
-        m.box(K("stone", GREY), (0.9, 5.6, 0.9), (2.2, 2.8, -1.4), bevel=0.04)
-    model("log_cabin", log_cabin)
+    log_cabin = fb.log_cabin  # (polish pass) tools/blender/fantasy_buildings.py
+    model("log_cabin", log_cabin, plain=True)
 
     def sled(m):
         for sx in (-0.4, 0.4):
@@ -568,18 +540,11 @@ def build_all():
     model("cairn", cairn)
 
     # ---------- the colourless court ----------
-    def ruin_wall(m):
-        m.prof(K("stone", (0.8, 0.8, 0.82)), 0.9, [(-3.0, 0.0), (3.0, 0.0), (3.0, 1.2), (1.8, 1.5), (1.2, 2.9), (0.2, 3.3), (-0.8, 2.2), (-2.0, 2.6), (-3.0, 1.4)], x=0, bevel=0.04, across="f")
-        for k in range(4):
-            blob(m, K("stone", (0.78, 0.78, 0.8)), (0.4, 0.3, 0.35), (-2.0 + k * 1.3, 0.2, 1.0 + 0.3 * (k % 2)), seed=k + 60, rough=0.2, cuts=1)
-    model("ruin_wall", ruin_wall)
+    ruin_wall = fb.ruin_wall  # (polish pass) tools/blender/fantasy_buildings.py
+    model("ruin_wall", ruin_wall, plain=True)
 
-    def ruin_arch(m):
-        for sx in (-1.6, 1.6):
-            m.lathe(K("stone", (0.82, 0.82, 0.84)), [(0.5, 0.0), (0.42, 0.4), (0.4, 3.6), (0.5, 3.9)], (sx, 0, 0), segs=8)
-        m.loft(K("stone", (0.82, 0.82, 0.84)), [(-1.6, 3.9, 0, 0.35, 0.35), (-0.9, 5.0, 0, 0.33, 0.33), (0.2, 5.3, 0, 0.33, 0.33)], segs=6, steps=3)
-        blob(m, K("stone", (0.8, 0.8, 0.82)), (0.6, 0.4, 0.5), (1.9, 0.3, 1.0), seed=71, cuts=1)
-    model("ruin_arch", ruin_arch)
+    ruin_arch = fb.ruin_arch  # (polish pass) tools/blender/fantasy_buildings.py
+    model("ruin_arch", ruin_arch, plain=True)
 
     def statue(m):  # a figure with no face on a plinth: the court erased it
         m.box(K("stone", (0.8, 0.8, 0.82)), (1.4, 1.0, 1.4), (0, 0.5, 0), bevel=0.05)

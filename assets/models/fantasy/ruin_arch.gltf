@@ -30,7 +30,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Body.070",
+			"name":"Body.016",
 			"primitives":[
 				{
 					"attributes":{
@@ -49,80 +49,80 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":366,
+			"count":1320,
 			"max":[
-				2.4208216667175293,
-				5.62583065032959,
+				3.2197699546813965,
+				5.731169700622559,
 				0.5
 			],
 			"min":[
 				-2.0999999046325684,
-				-0.07180052995681763,
-				-1.4801281690597534
+				-0.07112421095371246,
+				-1.290112018585205
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":366,
+			"count":1320,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":366,
+			"count":1320,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":366,
+			"count":1320,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":804,
+			"count":3276,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":4392,
+			"byteLength":15840,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4392,
-			"byteOffset":4392,
+			"byteLength":15840,
+			"byteOffset":15840,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2928,
-			"byteOffset":8784,
+			"byteLength":10560,
+			"byteOffset":31680,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2928,
-			"byteOffset":11712,
+			"byteLength":10560,
+			"byteOffset":42240,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1608,
-			"byteOffset":14640,
+			"byteLength":6552,
+			"byteOffset":52800,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":16248,
+			"byteLength":59352,
 			"uri":"ruin_arch.bin"
 		}
 	]

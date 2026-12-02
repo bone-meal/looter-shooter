@@ -26,11 +26,19 @@
 				"metallicFactor":0.6000000238418579,
 				"roughnessFactor":0.07999999821186066
 			}
+		},
+		{
+			"doubleSided":true,
+			"name":"paint",
+			"pbrMetallicRoughness":{
+				"metallicFactor":0.6000000238418579,
+				"roughnessFactor":0.07999999821186066
+			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"Body.069",
+			"name":"Body.015",
 			"primitives":[
 				{
 					"attributes":{
@@ -41,6 +49,16 @@
 					},
 					"indices":4,
 					"material":0
+				},
+				{
+					"attributes":{
+						"POSITION":5,
+						"NORMAL":6,
+						"TEXCOORD_0":7,
+						"COLOR_0":8
+					},
+					"indices":9,
+					"material":1
 				}
 			]
 		}
@@ -49,80 +67,151 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":390,
+			"count":1566,
 			"max":[
-				3,
-				3.28760027885437,
-				0.44999998807907104
+				3.093717098236084,
+				3.2249999046325684,
+				0.48676419258117676
 			],
 			"min":[
 				-3,
-				-0.1513589769601822,
-				-1.6129921674728394
+				-0.04447828233242035,
+				-1.6224943399429321
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":390,
+			"count":1566,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":390,
+			"count":1566,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":390,
+			"count":1566,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":984,
+			"count":2364,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":5,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.42500001192092896,
+				2.3499999046325684,
+				0.4749999940395355
+			],
+			"min":[
+				0.17500001192092896,
+				1.4500000476837158,
+				-0.4749999940395355
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":6,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":7,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":8,
+			"componentType":5123,
+			"count":24,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":9,
+			"componentType":5123,
+			"count":36,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":4680,
+			"byteLength":18792,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4680,
-			"byteOffset":4680,
+			"byteLength":18792,
+			"byteOffset":18792,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3120,
-			"byteOffset":9360,
+			"byteLength":12528,
+			"byteOffset":37584,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3120,
-			"byteOffset":12480,
+			"byteLength":12528,
+			"byteOffset":50112,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1968,
-			"byteOffset":15600,
+			"byteLength":4728,
+			"byteOffset":62640,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":67368,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":67656,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":67944,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":68136,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":68328,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":17568,
+			"byteLength":68400,
 			"uri":"ruin_wall.bin"
 		}
 	]

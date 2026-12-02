@@ -55,6 +55,16 @@ def palisade_gate(m):
     m.rod(K("bark", (0.4, 0.3, 0.2)), 0.2, (-2.7, 3.9, 0), (2.7, 3.9, 0), segs=8)
     for sx in (-1, 1):
         m.rod(K("cloth", (0.7, 0.62, 0.45)), 0.03, (sx * 2.0, 3.9, 0.1), (sx * 2.3, 3.2, 0.1), segs=4)  # lashings
+    if not fh.PLAIN:  # (polish pass) bound joints, braces under the beam, a rail behind the stakes, stones at the feet
+        for sx in (-1, 1):
+            for y in (3.75, 4.05):
+                m.lathe(K("cloth", (0.7, 0.62, 0.45)), [(0.27, y - 0.04), (0.29, y), (0.27, y + 0.04)], (sx * 2.3, 0, 0), segs=9)
+            m.rod(K("bark", (0.4, 0.3, 0.2)), 0.1, (sx * 2.25, 2.5, 0.0), (sx * 1.55, 3.75, 0.0), segs=7)
+            m.rod(K("bark", (0.38, 0.29, 0.2)), 0.08, (sx * 2.5, 1.6, -0.22), (sx * 3.4, 1.6, -0.22), segs=6)
+            for k in range(3):
+                fk.blob(m, K("rock", (0.5, 0.48, 0.45)), (0.22, 0.13, 0.2), (sx * (2.3 + 0.35 * (k - 1)), 0.08, 0.32 * (1 if k % 2 else -1)), seed=k + 30 + (sx > 0) * 5, rough=0.25, cuts=1)
+        for sx in (-2.7, 2.7):
+            m.lathe(K("metal", IRON), [(0.215, -0.08), (0.22, 0.0), (0.215, 0.08)], (sx * 0.92, 3.9, 0), segs=9, axis="x")
 
 
 def loot_barrel(m):
@@ -225,7 +235,7 @@ def build_all():
     fk.init()
     mk = fk.Maker()
     mk.model("staff_orb", staff, solid=False)
-    mk.model("palisade_gate", palisade_gate)
+    mk.model("palisade_gate", palisade_gate, plain=True)
     mk.sizes["palisade_gate"].update({"walls": [[2.75, 0, 1.5, 0.7], [-2.75, 0, 1.5, 0.7]], "wall_h": 4.3})  # the way through stays open
     extra = {}
     for scheme_name, scheme in fk.SCHEMES.items():

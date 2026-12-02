@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import kit
 import fantasy_kit
+import fantasy_buildings as fb  # (polish pass) the detailed village buildings
 import fantasy_house as fh
 from fantasy_kit import K, S, c, SCHEMES, house, init, Maker
 
@@ -96,52 +97,18 @@ def build_all():
         m.cyl(S(amber, "timber"), 0.5, 3.9, 4.8, y=0.5, x=3.2, segs=10)  # rain barrel on its side... a trough
     model("farmhouse", farmhouse, plain=True)
 
-    def windmill(m):
-        m.lathe(S(amber, "stone"), [(2.6, 0.0), (2.5, 1.2)], (0, 0, 0), segs=12)
-        m.lathe(S(amber, "wall"), [(2.4, 1.2), (1.7, 8.0)], (0, 0, 0), segs=12)
-        m.lathe(S(amber, "roof"), [(2.0, 8.0), (1.2, 9.2), (0.05, 10.2)], (0, 0, 0), segs=12)
-        m.box(S(amber, "trim"), (0.9, 1.9, 0.2), (0, 1.5, 2.45), bevel=0.03)
-        for y in (4.0, 6.4):
-            m.box(c((0.35, 0.5, 0.65)), (0.6, 0.8, 0.2), (0, y, 2.12 - (y - 1.2) * 0.103), bevel=0.02)
-        m.cyl(S(amber, "timber"), 0.22, 1.2, 2.6, y=8.3, x=0, segs=8)
-        m.node("Sails", (0, 8.3, 2.5))
-        m.cyl(S(amber, "timber"), 0.35, 2.4, 2.7, y=8.3, x=0, segs=8, node="Sails")
-        for k in range(4):
-            a = k * math.pi / 2
-            dx, dy = math.cos(a), math.sin(a)
-            m.rod(S(amber, "timber"), 0.09, (0, 8.3, 2.6), (dx * 6.2, 8.3 + dy * 6.2, 2.6), node="Sails", segs=4)
-            for j in range(1, 6):
-                t = 1.0 + j
-                px, py = dx * t, dy * t
-                m.rod(c((0.92, 0.9, 0.82)), 0.5, (px - dy * 0.0, 8.3 + py, 2.62), (px - dy * 1.2, 8.3 + py + dx * 1.2, 2.62), node="Sails", segs=4)
-    model("windmill", windmill)
+    windmill = fb.windmill  # (polish pass) the detailed tower mill: tools/blender/fantasy_buildings.py
+    model("windmill", windmill, plain=True)
 
     for scheme, s in SCHEMES.items():
         model("cottage_" + scheme, lambda m, s=s: house(m, s, 6.0, 5.0, 1, 2.6), plain=True)
         model("hall_" + scheme, lambda m, s=s: house(m, s, 10.0, 6.5, 2, 3.2, door_x=1.5), plain=True)
 
-    def well(m):
-        m.lathe(S(amber, "stone"), [(1.0, 0.0), (1.0, 0.9), (0.8, 0.9), (0.8, 0.1)], (0, 0, 0), segs=10)
-        m.ball(c((0.2, 0.4, 0.6)), (0.78, 0.05, 0.78), (0, 0.5, 0), u=10, v=4)
-        for sx in (-1, 1):
-            m.box(S(amber, "timber"), (0.14, 2.2, 0.14), (sx * 0.95, 1.1, 0), bevel=0.02)
-        m.prof(S(amber, "roof"), 2.4, [(-0.9, 2.1), (0, 2.8), (0.9, 2.1)], x=0, bevel=0.04)
-        m.cylx(S(amber, "timber"), 0.1, -0.95, 0.95, 0, 1.8, segs=6)
-    model("well", well)
+    well = fb.well
+    model("well", well, plain=True)
 
-    def stall(m):
-        for sx in (-1, 1):
-            for sf in (-1, 1):
-                m.box(S(amber, "timber"), (0.1, 2.3 + 0.3 * (sf < 0), 0.1), (sx * 1.3, 1.15 + 0.15 * (sf < 0), sf * 0.8), bevel=0.015)
-        m.box(S(amber, "timber"), (2.8, 0.1, 1.8), (0, 0.95, 0), bevel=0.02)
-        for k in range(6):  # striped awning
-            col = (0.85, 0.3, 0.3) if k % 2 else (0.95, 0.92, 0.85)
-            m.box(K("cloth", col), (0.47, 0.06, 2.0), (-1.18 + k * 0.47, 2.42, 0.0), tilt=-9, bevel=0.01)
-        for k, col in enumerate(((0.9, 0.3, 0.2), (0.95, 0.75, 0.2), (0.4, 0.7, 0.3), (0.85, 0.5, 0.2))):
-            m.box(S(amber, "timber"), (0.55, 0.3, 0.5), (-0.95 + k * 0.63, 1.15, 0.2), bevel=0.02)
-            for j in range(4):
-                m.ball(c(col), 0.1, (-1.1 + k * 0.63 + 0.14 * (j % 2), 1.36, 0.1 + 0.16 * (j // 2)), u=6, v=4)
-    model("stall", stall)
+    stall = fb.stall
+    model("stall", stall, plain=True)
 
     def forge(m):
         m.box(S(amber, "stone"), (2.2, 1.0, 1.6), (0, 0.5, 0), bevel=0.05)
