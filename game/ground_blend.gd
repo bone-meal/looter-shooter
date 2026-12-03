@@ -1,5 +1,6 @@
 # Purpose: the material of the island ground. Blends three surfaces of data/surfaces.json per pixel: beach sand, a grass
-# patch with a ragged edge around each island's middle (up to four islands), and darker wet sand at the waterline. Flat look = one sand colour.
+# patch with a ragged edge around each island's middle (up to four islands), and darker wet sand at the waterline. Flat look = one sand colour
+# with each island's grass patch in one green over it, hills and all (polish pass: was a flat green disc the hills stood up through).
 # One shader source compiled with #defines, valid in Compatibility and Forward+.
 # Dependencies: game/surface_library.gd (texture sets and current quality). Configured by game/render_style.gd after it.
 extends RefCounted
@@ -18,8 +19,9 @@ render_mode cull_back;
 #endif
 
 uniform vec3 flat_color : source_color = vec3(0.9, 0.8, 0.55);
-#ifdef TEXTURED
+uniform vec3 flat_grass : source_color = vec3(0.35, 0.65, 0.3);
 uniform vec3 patches[6];  // each island's grass patch: world x, world z, radius (0 = none)
+#ifdef TEXTURED
 uniform float water_level = -0.4;
 uniform vec3 tiles = vec3(1.5, 2.0, 7.5);
 uniform vec3 sand_tint : source_color = vec3(1.0);
@@ -82,7 +84,11 @@ void fragment() {
 	ROUGHNESS = mix(rough, 0.3, wet);
 	SPECULAR = 0.4;
 #else
-	ALBEDO = flat_color;
+	float grass = 0.0;
+	for (int i = 0; i < 6; i++) {
+		grass = max(grass, (1.0 - smoothstep(patches[i].z - 0.15, patches[i].z + 0.15, distance(world_pos.xz, patches[i].xy))) * step(0.5, patches[i].z));
+	}
+	ALBEDO = mix(flat_color, flat_grass, grass);
 	ROUGHNESS = 1.0;
 #endif
 }

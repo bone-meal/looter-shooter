@@ -156,11 +156,8 @@ static func _ground(parent: Node3D, land: Archipelago, index: int, blend: Materi
 				_ground_tri(st, land, index, at, p00, p11, p01)
 	var ground := st.commit()
 	_place(parent, ground, blend, _world(at))
-	var grass := CylinderMesh.new()
-	grass.top_radius = float(isle["grass"])
-	grass.bottom_radius = grass.top_radius
-	grass.height = 0.04
-	LookProps.add(_place(parent, grass, _flat(Color(0.35, 0.65, 0.3)), _world(at) + Vector3(0, 0.02, 0)), false)
+	# (polish pass) the flat look's grass patch is drawn by the ground's own material now (game/ground_blend.gd), so it
+	# covers the hills too (a flat green disc used to lie here with the hills standing up through it in sand)
 	var body := StaticBody3D.new()
 	body.position = _world(at)
 	var shape := CollisionShape3D.new()
