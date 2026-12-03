@@ -1,8 +1,8 @@
-Iron Lung mask in the game (elite 26)
+Pale Visitor mask in the game (elite 27, the last named mask)
 
-Riveted iron respirator: furnace-glow lenses, finned intake drum, a piston up each cheek,
-armoured hoses to an upright boiler on the back (14000 / 4500 tris).
-Piston rods pump (fx flick), steam puffs from the drum, lens glow pulses.
+A tall alien visitor in old white felt: long skull swept back in two lobes, face narrowing
+to a small chin, two short slits in almond hollows on a long thin neck (14000 / 4500 tris).
+A faint cold light in the slits blinks shut now and then.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

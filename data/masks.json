@@ -414,6 +414,20 @@
 				"flick": {"by": [0.0, -0.012, -0.0015], "every": 3.0},
 				"mist": {"at": [0.0, 0.082, -0.15], "radius": 0.02, "amount": 10, "dir": [0.0, 0.3, -1.0], "rise": 0.04, "life": 1.6, "size": 0.05, "color": [0.85, 0.85, 0.85, 0.35]}
 			}
+		},
+		"pale_visitor": {
+			"name": "Pale Visitor",
+			"source": "elite",
+			"base": "mascot",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "An oversized head of old white felt shaped like a visitor from somewhere else: a long skull swept back, a face narrowing to a small chin, and nothing on it but two thin slits in deep almond hollows. A faint cold light lives in the slits and blinks shut now and then.",
+			"fx": {
+				"glow": [0.82, 0.9, 1.0],
+				"glow_strength": 4.0,
+				"blink_every": 5.0
+			}
 		}
 	}
 }
