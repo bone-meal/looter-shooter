@@ -398,6 +398,22 @@
 				"pulse_hz": 0.25,
 				"sparks": {"at": [[0.06, 0.33, -0.02], [-0.06, 0.33, -0.02], [0.0, 0.24, 0.04]], "radius": 0.03, "amount": 3, "dir": [0.0, -1.0, 0.0], "gravity": 0.06, "life": 2.6, "glow": 1.5, "color": [1.0, 0.82, 0.4]}
 			}
+		},
+		"iron_lung": {
+			"name": "Iron Lung",
+			"source": "elite",
+			"base": "gas",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A furnace-room respirator of riveted black iron that breathes by machine: two lenses glowing like a stoked firebox, a finned intake drum over the mouth, a piston up each cheek and armoured hoses running back to a boiler strapped to the back of the head. The pistons pump and steam puffs from the drum.",
+			"fx": {
+				"glow": [1.0, 0.3, 0.04],
+				"glow_strength": 2.5,
+				"pulse_hz": 0.33,
+				"flick": {"by": [0.0, -0.012, -0.0015], "every": 3.0},
+				"mist": {"at": [0.0, 0.082, -0.15], "radius": 0.02, "amount": 10, "dir": [0.0, 0.3, -1.0], "rise": 0.04, "life": 1.6, "size": 0.05, "color": [0.85, 0.85, 0.85, 0.35]}
+			}
 		}
 	}
 }

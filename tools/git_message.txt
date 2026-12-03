@@ -1,9 +1,8 @@
-Golden Jackal mask in the game (elite 25)
+Iron Lung mask in the game (elite 26)
 
-Gold plate hood (director pick), enamel slots in the lame joints, black hood lining.
-Game mesh is one solid stand-in with the hood baked into its maps (14000 / 4500 tris).
-mask_bake: masks can list BAKE_ONLY and LOW_ONLY parts.
-Amber eyes pulse, faint gold glints drift from the ears.
+Riveted iron respirator: furnace-glow lenses, finned intake drum, a piston up each cheek,
+armoured hoses to an upright boiler on the back (14000 / 4500 tris).
+Piston rods pump (fx flick), steam puffs from the drum, lens glow pulses.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
