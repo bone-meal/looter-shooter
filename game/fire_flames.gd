@@ -2,8 +2,9 @@
 # three crossed upright sheets drawn by one shader (a flame shape torn by scrolling noise, white-yellow at its heart,
 # orange, then red at its tips, added onto what is behind it), all of a fire's sheets in ONE mesh (one draw call),
 # plus a few embers rising from it. Nothing casts shadows; no light (a light costs a redraw on Compatibility).
-# `build(parent, spots)`: spots = [[Vector3 foot, width, height], ...]; returns the embers so they can be switched.
-# Dependencies: none (used by game/traps.gd for the islands' FIRE PIT).
+# `build(parent, spots, embers)`: spots = [[Vector3 foot, width, height], ...]; returns the embers so they can be switched
+# (null with embers = false: torches in a row, game/club_beach.gd).
+# Dependencies: none (used by game/traps.gd for the islands' FIRE PIT and game/club_beach.gd for the tiki torches).
 extends RefCounted
 
 const FLAME_CODE := """shader_type spatial;
@@ -39,7 +40,7 @@ void fragment() {
 static var _material: ShaderMaterial
 
 
-static func build(parent: Node3D, spots: Array) -> CPUParticles3D:
+static func build(parent: Node3D, spots: Array, with_embers: bool = true) -> CPUParticles3D:
 	if _material == null:
 		var shader := Shader.new()
 		shader.code = FLAME_CODE
@@ -73,6 +74,8 @@ static func build(parent: Node3D, spots: Array) -> CPUParticles3D:
 	sheets.material_override = _material
 	sheets.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(sheets)
+	if not with_embers:
+		return null
 	var embers := CPUParticles3D.new()  # sparks drifting up out of the fire
 	embers.amount = 28
 	embers.lifetime = 1.8

@@ -1,12 +1,13 @@
 # Purpose: builds the second island: a neon dance club (dance floor with color-cycling tiles, stage with performers, DJ booth, bar with bartender, tables, crowd), a disco ball and a glowing sign; neon strips and moving spotlights inside (polish1 item 71).
 # In two steps: build_shell (what is seen from afar, at session start) and build_inside (the rest, on the first trip there).
-# Dependencies: game/party_people.gd (characters and all animation), game/casino_room.gd (the casino annex), game/static_fold.gd (still boxes folded). Walls, floor and bar have colliders; the rest is visual.
+# Dependencies: game/party_people.gd (characters and all animation), game/casino_room.gd (the casino annex), game/static_fold.gd (still boxes folded), game/club_beach.gd (the beach club outside). Walls, floor and bar have colliders; the rest is visual.
 extends RefCounted
 
 const PartyPeople = preload("res://game/party_people.gd")
 const CasinoRoom = preload("res://game/casino_room.gd")
 const StaffCrew = preload("res://game/staff_crew.gd")
 const StaticFold = preload("res://game/static_fold.gd")
+const ClubBeach = preload("res://game/club_beach.gd")
 
 const CENTER := Vector3(1000, 0, 0)
 const RADIUS := 40.0  # (polish1 item 72, D3) was 26: room for the games room and the bigger casino
@@ -57,7 +58,8 @@ static func inside_steps(parent: Node3D) -> Array[Callable]:
 		func() -> void: _tables(inside),
 		func() -> void:
 			_lights(inside)
-			StaticFold.fold(inside, _anim.tiles)]  # (the dance floor's tiles change colour: they stay their own)
+			StaticFold.fold(inside, _anim.tiles),  # (the dance floor's tiles change colour: they stay their own)
+		func() -> void: ClubBeach.build(parent, CENTER)]  # (polish pass) the beach club round the buildings
 	steps.append_array(_people_steps())  # (polish1 item 162) one person a step: each is a model build
 	steps.append(func() -> void: CasinoRoom.no_sun_shadows(_anim))  # (polish pass) the people indoors: the roof shades them already
 	return steps
