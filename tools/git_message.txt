@@ -1,9 +1,9 @@
-Club island: a beach club round the club and casino
+Golden Jackal mask in the game (elite 25)
 
-- game/club_beach.gd (new), built with the club's inside: a plank boardwalk from the landing to the club's door with a spur to the casino's door, 15 tiki torches along it (all their flames one mesh, no embers), 8 lounger sets under striped parasols facing the sea on the two beaches, a round tiki bar facing the boardwalk, and 18 palms round the shore (frond palms in the textured look, pole and ball in the flat look, like the islands).
-- tools/blender/beach_club.py (new): beach_set, tiki_bar, tiki_torch, boardwalk. Each kind is one MultiMesh; colliders are plain boxes and posts (the bar's counter ring keeps the barman's gap).
-- game/fire_flames.gd: build() can leave out the embers.
-- Checked on the 1080 from the landing, both beaches and the bar: the whole club front in view 1436 draws, 16.8 ms; the bar view 886 draws, 11.8 ms.
+Gold plate hood (director pick), enamel slots in the lame joints, black hood lining.
+Game mesh is one solid stand-in with the hood baked into its maps (14000 / 4500 tris).
+mask_bake: masks can list BAKE_ONLY and LOW_ONLY parts.
+Amber eyes pulse, faint gold glints drift from the ears.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

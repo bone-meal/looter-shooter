@@ -67,8 +67,12 @@ for o in list(SC.objects):
         continue
     co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
     dims = co.max(0) - co.min(0)
+    if o.name.startswith(tuple(NS.get("LOW_ONLY", ()))):  # a mask's own low-poly stand-in: in the game mesh, not baked from
+        low_parts.append(me)
+        continue
     high_parts.append(me)
     keep = o.name.startswith("glow_") or (dims.max() >= SMALL and dims.min() >= THIN and not o.name.startswith("stitch"))
+    keep = keep and not o.name.startswith(tuple(NS.get("BAKE_ONLY", ())))  # a mask's own maps-only parts (sunk strips, linings)
     if keep:  # the low poly is one sheet where the sculpt has thickness (the game draws both sides): no hidden inner shells
         solid = [m for m in o.modifiers if m.type == "SOLIDIFY"]
         for m in solid:

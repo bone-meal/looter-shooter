@@ -383,6 +383,21 @@
 				"mist": {"at": [0.0, 0.1312, -0.15], "radius": 0.04, "amount": 26, "dir": [0.0, 0.4, -1.0], "rise": 0.03, "life": 2.4, "size": 0.075, "color": [0.02, 0.02, 0.025, 0.8]},
 				"haze": {"at": [0.0, 0.0714, -0.155], "radius": 0.035, "amount": 18, "dir": [0.0, 0.2, -1.0], "rise": 0.03, "life": 2.2, "size": 0.075, "color": [0.02, 0.02, 0.025, 0.8]}
 			}
+		},
+		"golden_jackal": {
+			"name": "Golden Jackal",
+			"source": "elite",
+			"base": "animal",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A sleek jackal's head beaten from polished gold, like an old tomb guardian: a long faceted muzzle closed to a fine point, almond eyes lined in black enamel with amber light deep inside, tall cupped ears, and a hood of overlapping gold plates down to a beaded collar. Its eyes pulse slowly and faint gold glints drift down.",
+			"fx": {
+				"glow": [1.0, 0.5, 0.08],
+				"glow_strength": 3.0,
+				"pulse_hz": 0.25,
+				"sparks": {"at": [[0.06, 0.33, -0.02], [-0.06, 0.33, -0.02], [0.0, 0.24, 0.04]], "radius": 0.03, "amount": 3, "dir": [0.0, -1.0, 0.0], "gravity": 0.06, "life": 2.6, "glow": 1.5, "color": [1.0, 0.82, 0.4]}
+			}
 		}
 	}
 }
