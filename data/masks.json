@@ -428,6 +428,16 @@
 				"glow_strength": 7.0,
 				"blink_every": 5.0
 			}
+		},
+		"vagabond": {
+			"name": "Vagabond",
+			"source": "loot",
+			"base": "hockey",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A goalie mask a wanderer sewed for himself out of worn leather and kept mending: patches stitched on with coarse thread, a split laced shut with a thong, buckled over a faded scarf wound round the head and knotted at the nape.",
+			"fx": {"glow_strength": 0.0}
 		}
 	}
 }

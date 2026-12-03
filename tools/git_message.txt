@@ -1,9 +1,8 @@
-Pale Visitor fixes: a neck that fits the wearer
+Vagabond loot mask in the game (loot 28, the first loot mask)
 
-The neck is now wide enough for a real neck, in soft folds, flaring over the shirt collar
-and joined to the head (no rim). The head sits lower on it.
-Slit light: cold blue at 7.0, slits a little taller (read in daylight).
-Back of the skull: deeper furrow between two lobes and an occipital ridge.
+A goalie mask sewn from worn leather: stitched centre seam, two sewn-on patches, a split
+laced with a thong, wide leather straps over a loose olive scarf with a hooded edge and a
+knot at the nape (14000 / 4500 tris). Drops from chests (loot source).
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
