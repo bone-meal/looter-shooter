@@ -1,17 +1,19 @@
 # Purpose: the islands' traps as things in the world: a coil on a hut's roof or a fire pit, each with a lever post
 # where it is switched on; a running trap flickers. Draws only: core/trap_state.gd keeps the time and the session
 # does the hurting.
-# Dependencies: game/surface_library.gd, game/fantasy_models.gd (the fire pit model, polish1 item 32). `add(kind, centre, lever)` per trap, `show_running(index, on)`.
+# Dependencies: game/surface_library.gd, game/fantasy_models.gd (the fire pit model, polish1 item 32), game/fire_flames.gd (its flames). `add(kind, centre, lever)` per trap, `show_running(index, on)`.
 extends Node3D
 
 const SurfaceLibrary = preload("res://game/surface_library.gd")
 const FantasyModels = preload("res://game/fantasy_models.gd")
+const FireFlames = preload("res://game/fire_flames.gd")
 
 var _glows: Array[StandardMaterial3D] = []
 var _flames: Array[Node3D] = []
 var _running: Array[bool] = []
 var _fire_at := PackedVector3Array()  # a fire pit's centre (electric coils: never fire)
 var _fire_reach := PackedFloat32Array()  # its radius, -1 for a coil
+var _embers: Array = []  # a fire pit's rising embers (game/fire_flames.gd), null for the others
 var _t := 0.0
 
 
@@ -60,21 +62,15 @@ func add(kind: String, centre: Vector3, lever: Vector3, radius: float) -> void:
 		add_child(pit)
 		for found in pit.find_children("Glow*", "MeshInstance3D", true, false):
 			(found as MeshInstance3D).material_override = glow
-		var flame := CylinderMesh.new()
-		flame.top_radius = 0.0
-		flame.bottom_radius = 0.4
-		flame.height = 1.6
-		flame.radial_segments = 6
-		var heaps := [Vector2.ZERO]
-		for k in 3:
+		var size := radius / 6.0
+		var spots := [[centre + Vector3(0, 0.2 * size, 0), 2.6 * size, 3.4 * size]]  # (polish pass) the big pyre in the middle
+		for k in 3:  # and the three charred heaps round it (the model's forward is the game's -z)
 			var a := TAU * (float(k) + 0.3) / 3.0
-			heaps.append(Vector2(cos(a), sin(a)) * 3.2 * (radius / 6.0))
-		for h: Vector2 in heaps:  # flames on the pyres, and licking the ash between them
-			for n in 3:
-				var o := Vector2(cos(TAU * float(n) / 3.0), sin(TAU * float(n) / 3.0)) * 0.35
-				var lick := _piece(flames, flame, glow, centre + Vector3(h.x + o.x, 0.85, h.y + o.y))
-				lick.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				lick.set_meta("base", centre.y + 0.05)
+			spots.append([centre + Vector3(cos(a) * 3.2 * size, 0.1 * size, -sin(a) * 3.2 * size), 1.7 * size, 2.3 * size])
+		var embers := FireFlames.build(flames, spots)
+		embers.emitting = false
+		_embers.resize(_running.size())
+		_embers[_running.size() - 1] = embers
 		var board := Label3D.new()  # the lever says what it is
 		board.text = "FIRE PIT"
 		board.font_size = 48
@@ -110,6 +106,8 @@ func add(kind: String, centre: Vector3, lever: Vector3, radius: float) -> void:
 func show_running(index: int, on: bool) -> void:
 	_running[index] = on
 	_flames[index].visible = on
+	if index < _embers.size() and _embers[index] != null:
+		(_embers[index] as CPUParticles3D).emitting = on
 	var embers := _fire_reach[index] > 0.0  # (polish1 item 32) a cold fire pit's embers still glow a little: it reads as a fire pit
 	_glows[index].emission_enabled = on or embers
 	if embers and not on:
@@ -124,6 +122,8 @@ func _process(delta: float) -> void:
 			if _fire_reach[i] > 0.0:  # (polish1 item 32) the flames lick up and down, each on its own beat
 				var k := 0
 				for flame: Node3D in _flames[i].get_children():
+					if not flame.has_meta("base"):  # (polish pass) the shader-drawn flames move by themselves
+						continue
 					var tall := 0.6 + 0.55 * absf(sin(_t * (5.0 + float(k % 4)) + float(k) * 1.7))
 					flame.scale = Vector3(1.0, tall, 1.0)
 					if flame.has_meta("base"):  # grows from its foot, not its middle

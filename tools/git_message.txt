@@ -1,9 +1,8 @@
-Brinemouth jungle and mangrove trees
+Fire pit: real flames instead of solid cones
 
-- tools/blender/jungle_trees.py (new): tree_jungle, a tall buttressed rainforest tree with a wide flat crown, a lower layer of leaves and lianas to the ground; tree_mangrove, a low dense crown on arched stilt roots with dangling aerial roots. Both about the triangle count of the oak.
-- data/fantasy/world.json: Brinemouth's trees are now mostly jungle trees with palms and a few oaks; below 8 m over the sea (shore_trees, shore_m) mangroves and palms grow instead.
-- core/fantasy_layout.gd trees: a region's shore_trees replace its trees on low ground by the water.
-- Checked on the 1080 against the old trees in the same views (three runs): about 4 percent more triangles, the same draw calls, GPU up about 0.5 ms; frame times within the noise.
+- game/fire_flames.gd (new): a fire's flames as three crossed upright sheets per tongue, all in one mesh, drawn by a flame shader (shape torn by scrolling noise, yellow heart, orange body, red tips, added light, no shadows), plus embers drifting up.
+- game/traps.gd: the FIRE PIT burns on its big middle pyre and its three charred heaps (the side flames now stand on the heaps); the embers stop when the pit goes out. The old licking cones are gone.
+- Checked on the 1080 at the pit's lever: flames on all four pyres, gone when switched off; 773 draws, 7.9 ms.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
