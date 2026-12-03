@@ -1,8 +1,9 @@
-Pale Visitor mask in the game (elite 27, the last named mask)
+Pale Visitor fixes: a neck that fits the wearer
 
-A tall alien visitor in old white felt: long skull swept back in two lobes, face narrowing
-to a small chin, two short slits in almond hollows on a long thin neck (14000 / 4500 tris).
-A faint cold light in the slits blinks shut now and then.
+The neck is now wide enough for a real neck, in soft folds, flaring over the shirt collar
+and joined to the head (no rim). The head sits lower on it.
+Slit light: cold blue at 7.0, slits a little taller (read in daylight).
+Back of the skull: deeper furrow between two lobes and an occipital ridge.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

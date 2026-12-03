@@ -56,7 +56,7 @@ def felt_white(name, col=(0.8, 0.79, 0.75), nap=0.3, dingy=0.35):
 
 WHITE = felt_white("felt_white")
 JERSEY = felt_white("jersey_white", (0.74, 0.73, 0.7), 0.15, 0.45)
-SLIT_LIGHT = K.glow("fxR_slit_light", (0.82, 0.9, 1.0), 2.2, base=(0.01, 0.01, 0.012))  # (director: "It also needs an effect" -> card: a faint cold light deep in the slits that blinks shut now and then (fx blink_every))
+SLIT_LIGHT = K.glow("fxR_slit_light", (0.82, 0.9, 1.0), 3.5, base=(0.01, 0.01, 0.012))  # (director: "It also needs an effect" -> card: a faint cold light deep in the slits that blinks shut now and then (fx blink_every))
 
 # (v4, director card 2026-12-03 "Tall alien visitor" after v2 "a white ball, no definition" and a hard-planes try that
 # read as a helmet): the outline does the work. A very long cranium swept far up and back over a narrow face (wide at
@@ -79,11 +79,11 @@ def sd_ell(P, c, r):
 CRAN_C = np.array([0.0, 0.18, 0.55])  # (v4c) the skull: wide at the temples, long, swept up and back
 CRAN_R = (0.66, 0.92, 0.72)
 CRAN_TILT = math.radians(26.0)
-LIFT = np.array([0.0, 0.0, 0.2])  # the head stands up on the long neck
+LIFT = np.array([0.0, 0.0, 0.05])  # (v6) the head sits low on the wide neck (the neck must fit a real one, so it is kept short)
 FACE_Y = -0.62  # (the slits' depth reference)
 EYE_Z = 0.12
 SLIT_X = 0.25
-SLIT_HALF = (0.1, 0.017)
+SLIT_HALF = (0.1, 0.021)  # (v6) a little taller so the light reads in daylight
 SLIT_TILT = math.radians(14.0)  # outer ends a little up
 
 
@@ -118,9 +118,25 @@ def ridge_dist(P, s):
     return out
 
 
+def neck(P):
+    """(v6, director: "The neck would be too thin for a model") a neck wide enough for the wearer's own (radius 0.48
+    round the body's neck line, y 0.1) in soft stacked folds, flaring at the collar to close over the shirt's
+    opening (v5's thin neck showed it from 3/4)."""
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    cy = 0.08
+    r = np.hypot(x, y - cy)
+    th = np.arctan2(x, y - cy)
+    folds = 0.016 * np.sin(z * 24.0 + 1.2 * np.sin(th * 2.0 + 0.5) + 0.7 * np.sin(th * 5.0)) * (0.65 + 0.35 * np.sin(th * 3.0 + z * 7.0))
+    flare = 0.09 * np.clip((-0.75 - z) / 0.22, 0, 1) ** 2  # out over the shirt's collar
+    rad = 0.5 + folds + flare
+    top = -0.15 - 0.4 * np.clip((0.1 - y) / 0.5, 0, 1)  # low in front, so the chin stands clear of it
+    return np.maximum(r - rad, np.maximum(z - top, -(z + 0.97)))
+
+
 def head(P):
     """(v4d) a grey's head in white felt: an inverted egg from the front (wide temples, the face narrowing under the
     eyes to a small chin), the long skull swept up and back, big shallow almond hollows holding the slits."""
+    P0 = P
     P = P - LIFT
     x, y, z = P[..., 0], P[..., 1], P[..., 2]
     d = smin(cranium(P), sd_ell(P, (0, -0.3, -0.02), (0.44, 0.36, 0.55)), 0.28)  # the lower face, narrower
@@ -134,13 +150,16 @@ def head(P):
         d = smax(d, -(np.sqrt((u / 0.25) ** 2 + (q[..., 1] / 0.16) ** 2 + (v / 0.12) ** 2) - 1.0) * 0.12, 0.03)  # big almond hollows (they read as the eyes in shadow; only the slits are black)
         d = smax(d, plane(P, (s * 0.9, -0.35, -0.3), (s * 0.31, -0.6, -0.2)), 0.05)  # cheek planes: a crisp turn from face to side
         d = d - 0.032 * np.exp(-(ridge_dist(P, s) / 0.04) ** 2)  # the twin ridges back over the skull (v5: stronger)
-    d = d + 0.035 * np.exp(-(x / 0.07) ** 2) * np.clip((y - 0.05) / 0.3, 0, 1) * (z > 0.2)  # (v5) a furrow down the middle of the skull's back: two lobes
+    d = d + 0.05 * np.exp(-(x / 0.09) ** 2) * np.clip((y - 0.05) / 0.3, 0, 1) * (z > 0.2)  # a furrow down the middle of the skull's back: two lobes (v6 deeper)
+    occ = np.abs((P - np.array([0, 0.25, 0.3])) @ np.array([0.0, -0.5, 0.866])) * (y > 0.1)  # (v6) an occipital ledge: a ridge curving round the back of the skull
+    d = d - 0.03 * np.exp(-(np.where(y > 0.1, occ, 9.0) / 0.03) ** 2)
     d = smax(d, plane(P, (0, 0.55, -0.83), (0, 0.45, -0.05)), 0.1)  # (v5) the nape: a plane under the skull's back
     d = smax(d, -np.maximum(slit_box(P), y + 0.34), 0.004)  # the two slits, cut deep
-    return smax(d, -(z + 0.45), 0.12)  # the underside rounds into the neck
+    d = smax(d, -(z + 0.45), 0.12)  # the underside rounds into the neck
+    return smin(d, neck(P0), 0.07)  # (v6) the neck is part of the head: no rim where they meet
 
 
-K.sdf_mesh("head", head, (-0.7, -0.85, -0.6), (0.7, 1.6, 2.05), 0.01, WHITE)
+K.sdf_mesh("head", head, (-0.72, -0.85, -1.0), (0.72, 1.6, 2.05), 0.01, WHITE)
 
 
 def slit_void(P):
@@ -149,28 +168,13 @@ def slit_void(P):
     return np.maximum(slit_box(P, 0.05), np.abs(P[..., 1] + 0.36) - 0.04)
 
 
-K.sdf_mesh("slit_void", slit_void, (-0.5, -0.6, 0.12), (0.5, -0.3, 0.57), 0.006, SLIT_LIGHT)
+K.sdf_mesh("slit_void", slit_void, (-0.5, -0.6, -0.03), (0.5, -0.3, 0.42), 0.006, SLIT_LIGHT)
 
 
-def neck(P):
-    """(v4f) a long thin neck in soft folds under the skull, widening smoothly like a throat into shoulders at the
-    collar (wide enough there to close over the body's shirt collar). v4e's stiff funnel collar read as a flower pot."""
-    x, y, z = P[..., 0], P[..., 1], P[..., 2]
-    t = np.clip((-0.3 - z) / 0.67, 0, 1)
-    cy = 0.06 + 0.04 * t
-    r = np.hypot(x, y - cy)
-    th = np.arctan2(x, y - cy)
-    folds = 0.012 * np.sin(z * 26.0 + 1.4 * np.sin(th * 2.0 + 0.5) + 0.8 * np.sin(th * 5.0)) * (0.6 + 0.4 * np.sin(th * 3.0 + z * 7.0))
-    rad = 0.24 + 0.24 * t ** 2.4 + folds * (1.0 - t)
-    return np.maximum(r - rad, np.maximum(z - 0.1, -(z + 0.97)))
-
-
-K.sdf_mesh("neck", neck, (-0.6, -0.56, -1.0), (0.6, 0.66, 0.15), 0.007, JERSEY)
 
 if K.GAME:
     raise SystemExit(0)
 
 K.stage(head=False)
-K.bpy.data.objects["stand_neck"].hide_render = True  # (v4f) the stand's thick neck would show round the thin neck
 K.shoot_views("pale_visitor")
 print("ok")

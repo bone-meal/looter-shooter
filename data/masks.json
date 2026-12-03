@@ -424,8 +424,8 @@
 			"trade": true,
 			"text": "An oversized head of old white felt shaped like a visitor from somewhere else: a long skull swept back, a face narrowing to a small chin, and nothing on it but two thin slits in deep almond hollows. A faint cold light lives in the slits and blinks shut now and then.",
 			"fx": {
-				"glow": [0.82, 0.9, 1.0],
-				"glow_strength": 4.0,
+				"glow": [0.45, 0.75, 1.0],
+				"glow_strength": 7.0,
 				"blink_every": 5.0
 			}
 		}
