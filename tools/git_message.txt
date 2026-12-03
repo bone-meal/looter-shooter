@@ -1,8 +1,9 @@
-Vagabond loot mask in the game (loot 28, the first loot mask)
+Loot masks batch 1: Night Operator, Joker's Debt, Mascot of Ruin
 
-A goalie mask sewn from worn leather: stitched centre seam, two sewn-on patches, a split
-laced with a thong, wide leather straps over a loose olive scarf with a hooded edge and a
-knot at the nape (14000 / 4500 tris). Drops from chests (loot source).
+Three loot masks from the colosseum chest, sculpted, baked and listed in data/masks.json.
+Night Operator: matte black helmet and shield lifted so its shapes read, IR strips, strobe double-flash.
+Joker's Debt: arched brows, suits glow in drifting bands, solid stand-ins for the cards and hood in the game mesh.
+Mascot of Ruin: thin broken embers, deep caramel fur, embers and soot baked onto the crater walls, smoke and sparks.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

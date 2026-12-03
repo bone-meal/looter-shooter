@@ -438,6 +438,36 @@
 			"trade": true,
 			"text": "A goalie mask a wanderer sewed for himself out of worn leather and kept mending: patches stitched on with coarse thread, a split laced shut with a thong, buckled over a faded scarf wound round the head and knotted at the nape.",
 			"fx": {"glow_strength": 0.0}
+		},
+		"night_operator": {
+			"name": "Night Operator",
+			"source": "loot",
+			"base": "ballistic",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "Night-raid kit in flat matte black: a high-cut ballistic helmet with accessory rails and a night-vision mount, an angular face shield with smoked eye ports and a slotted grille, and a black balaclava to the collar. Strips of IR tape catch the light, and a strobe on the back of the helmet double-flashes.",
+			"fx": {"glow": [0.7, 0.85, 1.0], "glow_strength": 4.0, "morse": ["I"], "morse_unit": 0.1}
+		},
+		"jokers_debt": {
+			"name": "Joker's Debt",
+			"source": "loot",
+			"base": "payday",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "An ivory lacquer face with arched brows and a thin, knowing smile, red and gold card suits inlaid across its brow and cheeks, a fan of five cards standing up behind it and a red velvet hood. The suits light up in slow bands that drift across the face.",
+			"fx": {"glow": [1.0, 0.7, 0.2], "glow_from_col": true, "glow_strength": 2.0, "pulse_hz": 0.2, "drift": [0.08, 25.0]}
+		},
+		"mascot_of_ruin": {
+			"name": "Mascot of Ruin",
+			"source": "loot",
+			"base": "mascot",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "The big plush head of an amusement-park mascot that came through a fire: one eye still round and cheerful, the other melted down the cheek, a grin missing a tooth, one ear burnt to a stub of wire, and the fur charred black up one side. Embers still smoulder in the burn holes and a thin dark smoke rises off them.",
+			"fx": {"glow": [1.0, 0.25, 0.03], "glow_strength": 2.5, "pulse_hz": 0.4, "mist": {"at": [-0.02, 0.285, 0.0], "radius": 0.04, "amount": 6, "dir": [0.0, 1.0, 0.0], "rise": 0.05, "life": 2.2, "size": 0.04, "color": [0.08, 0.07, 0.06, 0.3]}, "sparks": {"at": [[-0.078, 0.217, -0.082]], "radius": 0.02, "amount": 2, "dir": [0.0, 1.0, 0.0], "gravity": -0.04, "life": 1.6, "glow": 2.0, "color": [1.0, 0.45, 0.1]}}
 		}
 	}
 }

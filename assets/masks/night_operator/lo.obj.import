@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dj1c3snupm3wa"
+path="res://.godot/imported/lo.obj-5bbca6c8a02acdcd5e46d6b41e3b8bbe.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lo.obj-5bbca6c8a02acdcd5e46d6b41e3b8bbe.mesh"]
+
+source_file="res://assets/masks/night_operator/lo.obj"
+dest_files=["res://.godot/imported/lo.obj-5bbca6c8a02acdcd5e46d6b41e3b8bbe.mesh", "res://.godot/imported/lo.obj-5bbca6c8a02acdcd5e46d6b41e3b8bbe.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
