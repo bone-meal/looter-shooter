@@ -468,6 +468,36 @@
 			"trade": true,
 			"text": "The big plush head of an amusement-park mascot that came through a fire: one eye still round and cheerful, the other melted down the cheek, a grin missing a tooth, one ear burnt to a stub of wire, and the fur charred black up one side. Embers still smoulder in the burn holes and a thin dark smoke rises off them.",
 			"fx": {"glow": [1.0, 0.25, 0.03], "glow_strength": 2.5, "pulse_hz": 0.4, "mist": {"at": [-0.02, 0.285, 0.0], "radius": 0.04, "amount": 6, "dir": [0.0, 1.0, 0.0], "rise": 0.05, "life": 2.2, "size": 0.04, "color": [0.08, 0.07, 0.06, 0.3]}, "sparks": {"at": [[-0.078, 0.217, -0.082]], "radius": 0.02, "amount": 2, "dir": [0.0, 1.0, 0.0], "gravity": -0.04, "life": 1.6, "glow": 2.0, "color": [1.0, 0.45, 0.1]}}
+		},
+		"breath_of_the_deep": {
+			"name": "Breath of the Deep",
+			"source": "loot",
+			"base": "gas",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A diver's rubber gas mask hauled up off the sea floor: both lenses in their green brass rims are half full of seawater that still bubbles, barnacles crust the brass and the chin, a hose runs to a dented canister at the cheek, and kelp trails from the harness with a starfish clinging on behind.",
+			"fx": {"glow": [0.2, 0.9, 0.8], "glow_strength": 1.5, "pulse_hz": 0.25, "drift": [0.25, 30.0], "sparks": {"at": [[0.035, 0.13, -0.135], [-0.035, 0.13, -0.135]], "radius": 0.012, "amount": 3, "dir": [0.0, 1.0, 0.0], "gravity": -0.03, "life": 0.7, "glow": 0.4, "color": [0.7, 0.95, 0.95]}}
+		},
+		"ivory_wraith": {
+			"name": "Ivory Wraith",
+			"source": "loot",
+			"base": "featureless",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A smooth ivory face with no eyes and no mouth, only faint blue veins under its glaze that beat like a slow heart, set in a grey shroud torn into strips, with a crown of curved tusks rising up and back from above the face.",
+			"fx": {"glow": [0.3, 0.6, 1.0], "glow_strength": 2.5, "morse": ["I"], "morse_unit": 0.18}
+		},
+		"razor_maw": {
+			"name": "Razor Maw",
+			"source": "loot",
+			"base": "animal",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A scarred, hairless scavenger's head with its lips cut away and a bolted steel jaw of serrated teeth in their place. Small red eyes sit under a heavy brow, crude stitches close old wounds, steel studs run down the crest, and every few seconds the lower jaw grinds and throws a spark.",
+			"fx": {"glow": [1.0, 0.15, 0.05], "glow_strength": 2.5, "pulse_hz": 0.15, "flick": {"by": [0.005, 0.0, 0.0], "every": 3.0}, "sparks": {"at": [[0.0, 0.068, -0.19], [0.03, 0.07, -0.17], [-0.03, 0.07, -0.17]], "radius": 0.01, "amount": 1, "dir": [0.0, -0.3, -1.0], "gravity": 0.6, "life": 0.5, "glow": 2.0, "color": [1.0, 0.6, 0.2]}}
 		}
 	}
 }

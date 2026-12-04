@@ -1,9 +1,9 @@
-Loot masks batch 1: Night Operator, Joker's Debt, Mascot of Ruin
+Loot masks batch 2: Breath of the Deep, Ivory Wraith, Razor Maw
 
 Three loot masks from the colosseum chest, sculpted, baked and listed in data/masks.json.
-Night Operator: matte black helmet and shield lifted so its shapes read, IR strips, strobe double-flash.
-Joker's Debt: arched brows, suits glow in drifting bands, solid stand-ins for the cards and hood in the game mesh.
-Mascot of Ruin: thin broken embers, deep caramel fur, embers and soot baked onto the crater walls, smoke and sparks.
+Breath of the Deep: diver's gas mask, lenses half full of teal water with rising bubbles, barnacles, kelp, a starfish.
+Ivory Wraith: featureless ivory face, blue veins beating like a slow heart, a crown of tusks over a torn grey shroud.
+Razor Maw: hairless scavenger head with a bolted steel jaw that grinds and throws sparks, red eyes, studs and stitches.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
