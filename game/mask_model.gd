@@ -7,7 +7,7 @@
 # its hinge in the vertex shader; masks without Morse can pulse their glow. Per wearer `moving` (0 still .. 1 running,
 # an instance uniform set by game/rigged_body.gd) quickens the pulse (move_pulse) or dims the glow (stillness); cracks
 # in glow group G can open and heal (heal_every) or surface and sink in drifting bands (drift), a rim glow fakes translucency (rim), and brighten while the wearer has a weapon out (combat); ash puffs (fx ash) rise off the mask; the moving part can instead
-# turn round an axis (fx spin); runes orbiting (fx runes: a glyph ring turned by its shader); glow hues from the colour map (fx glow_from_col); haze puffs (fx haze); frost puffs only on the move / a quick turn (fx frost: MoveFx).
+# turn round an axis (fx spin; "mirror": both sides, counter-rotating); swap between baked looks (fx forms: The Final Form); runes orbiting (fx runes: a glyph ring turned by its shader); glow hues from the colour map (fx glow_from_col); haze puffs (fx haze); frost puffs only on the move / a quick turn (fx frost: MoveFx).
 # Dependencies: core/mask_db.gd, core/data_store.gd, data/masks.json, assets/masks/<id>/.
 extends RefCounted
 
@@ -45,6 +45,7 @@ uniform float heal_every = 0.0;  // glow group G = cracks that open and heal, al
 uniform vec3 spin_at = vec3(0.0);  // the moving part turns round spin_axis through spin_at, spin_hz turns a second
 uniform vec3 spin_axis = vec3(0.0, 0.0, 1.0);  // (Blood Eclipse: its forehead disc, the eclipse travelling round)
 uniform float spin_hz = 0.0;
+uniform float spin_mirror = 0.0;  // 1: the moving part on the other side turns round the mirrored centre the other way (Time Thief's lens gears)
 uniform vec4 mane = vec4(0.0);  // xyz = middle of a sunburst behind the head, w = how far its plates swell out and back (breathing)
 uniform float glow_from_col = 0.0;  // 1 = glow group G takes each spot's own hue from the colour map (Gilded Tyrant's emeralds + sapphires; R keeps glow_color)
 uniform vec4 rim = vec4(0.0);  // faked translucency: rgb glow at grazing angles x a (Riot Ghost's milky shell)
@@ -74,9 +75,15 @@ void vertex() {
 	if (spin_hz > 0.0 && jaw > 0.5) {
 		vec3 k = normalize(spin_axis);
 		float a = TIME * 6.2832 * spin_hz;
+		vec3 at = spin_at;
+		if (spin_mirror > 0.5 && VERTEX.x * spin_at.x < 0.0) {  // the mirror image of the turn
+			at.x = -at.x;
+			k.x = -k.x;
+			a = -a;
+		}
 		float c = cos(a), s = sin(a);
-		vec3 q = VERTEX - spin_at;
-		VERTEX = spin_at + q * c + cross(k, q) * s + k * dot(k, q) * (1.0 - c);
+		vec3 q = VERTEX - at;
+		VERTEX = at + q * c + cross(k, q) * s + k * dot(k, q) * (1.0 - c);
 		NORMAL = NORMAL * c + cross(k, NORMAL) * s + k * dot(k, NORMAL) * (1.0 - c);
 		TANGENT = TANGENT * c + cross(k, TANGENT) * s + k * dot(k, TANGENT) * (1.0 - c);
 		BINORMAL = BINORMAL * c + cross(k, BINORMAL) * s + k * dot(k, BINORMAL) * (1.0 - c);
@@ -259,7 +266,43 @@ static func build(id: String) -> Node3D:
 	if fx.get("sparks") is Dictionary and share > 0.0:
 		for at: Variant in (fx["sparks"] as Dictionary).get("at", []):
 			root.add_child(_sparks(fx["sparks"], _vec(at, Vector3.ZERO), share))
+	if fx.get("forms") is Dictionary:
+		_forms(root, mi, id, fx["forms"], detail, share)
 	return root
+
+
+# (The Final Form) the mask's other looks: their own baked meshes (assets/masks/<form id>/), swapped into the one
+# MaskMesh every `every` seconds (one draw at any time; the wearer's instance uniforms stay on it), a burst of
+# particles hiding each swap.
+static func _forms(root: Node3D, mi: MeshInstance3D, id: String, cfg: Dictionary, detail: Dictionary, share: float) -> void:
+	var looks: Array = [[mi.mesh, mi.material_override]]
+	for f: Variant in cfg.get("ids", []):
+		var m := _mesh(String(f), String(detail.get("mesh", "hi")))
+		if m != null:
+			looks.append([m, _material(String(f), String(detail.get("tex", "full")), id)])
+	if looks.size() < 2:
+		return
+	var burst: CPUParticles3D = null
+	if cfg.get("sparks") is Dictionary and share > 0.0:
+		var sc: Dictionary = cfg["sparks"]
+		burst = _sparks(sc, _vec(sc.get("at"), Vector3.ZERO), share)
+		burst.name = "FormBurst"
+		burst.one_shot = true
+		burst.explosiveness = float(sc.get("burst", 0.7))
+		burst.emitting = false
+		root.add_child(burst)
+	var t := Timer.new()
+	t.name = "FormSwap"
+	t.wait_time = float(cfg.get("every", 20.0))
+	t.autostart = true
+	var at := {"i": 0}
+	t.timeout.connect(func() -> void:
+		at["i"] = (int(at["i"]) + 1) % looks.size()
+		mi.mesh = looks[int(at["i"])][0]
+		mi.material_override = looks[int(at["i"])][1]
+		if burst != null:
+			burst.restart())
+	root.add_child(t)
 
 
 static func _mesh(id: String, level: String) -> Mesh:
@@ -279,7 +322,7 @@ static func _tex(id: String, name: String, size: String) -> Texture2D:
 	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 
 
-static func _material(id: String, size: String) -> ShaderMaterial:
+static func _material(id: String, size: String, fx_of := "") -> ShaderMaterial:  # fx_of: whose fx (a form's textures, its mask's fx)
 	var key := id + "|" + size
 	if _materials.has(key):
 		return _materials[key]
@@ -292,8 +335,9 @@ static func _material(id: String, size: String) -> ShaderMaterial:
 	m.set_shader_parameter("nrm_tex", _tex(id, "nrm", size))
 	m.set_shader_parameter("orm_tex", _tex(id, "orm", size))
 	m.set_shader_parameter("fx_tex", _tex(id, "fx", size))
-	var fx: Dictionary = db().mask(id).get("fx", {})
-	var units: Array = db().morse_loop(id)
+	var fx_id := fx_of if fx_of != "" else id
+	var fx: Dictionary = db().mask(fx_id).get("fx", {})
+	var units: Array = db().morse_loop(fx_id)
 	if units.is_empty():
 		units = [false]
 	var img := Image.create(units.size(), 1, false, Image.FORMAT_L8)
@@ -329,6 +373,7 @@ static func _material(id: String, size: String) -> ShaderMaterial:
 		m.set_shader_parameter("spin_at", _vec(spin.get("at"), Vector3.ZERO))
 		m.set_shader_parameter("spin_axis", _vec(spin.get("axis"), Vector3(0, 0, 1)))
 		m.set_shader_parameter("spin_hz", float(spin.get("hz", 0.05)))
+		m.set_shader_parameter("spin_mirror", 1.0 if bool(spin.get("mirror", false)) else 0.0)
 	var flick: Dictionary = fx.get("flick", {})
 	if not flick.is_empty():
 		m.set_shader_parameter("slide", _vec(flick.get("by"), Vector3.ZERO))

@@ -58,8 +58,18 @@ func _init() -> void:
 			if not FileAccess.file_exists("res://assets/masks/%s/%s" % [id, f]):
 				missing.append(f)
 		say("%s game files %s" % [id, "all there" if missing.is_empty() else str(missing)], missing.is_empty())
+		var forms: Variant = (db.mask(id).get("fx", {}) as Dictionary).get("forms")
+		if forms is Dictionary:  # (The Final Form) every other look's game files too
+			for fid: Variant in (forms as Dictionary).get("ids", []):
+				var gone := []
+				for f in ["hi.obj", "lo.obj", "col.png", "nrm.png", "orm.png", "fx.png", "col_half.png", "nrm_half.png", "orm_half.png", "fx_half.png"]:
+					if not FileAccess.file_exists("res://assets/masks/%s/%s" % [fid, f]):
+						gone.append(f)
+				say("%s form %s files %s" % [id, fid, "all there" if gone.is_empty() else str(gone)], gone.is_empty())
 		var made := MaskModel.build(id)
 		say("%s builds" % id, made != null)
+		if made != null and forms is Dictionary:
+			say("%s swaps forms" % id, made.get_node_or_null("FormSwap") != null)
 		if made != null:
 			made.free()
 	print("MASK_CHECK_DONE problems=%d" % problems)

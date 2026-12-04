@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b5axqxd0wu4p5"
+path="res://.godot/imported/hi.obj-81e2c239d2b4018924220e1e7c7a56ab.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hi.obj-81e2c239d2b4018924220e1e7c7a56ab.mesh"]
+
+source_file="res://assets/masks/final_form_ballistic/hi.obj"
+dest_files=["res://.godot/imported/hi.obj-81e2c239d2b4018924220e1e7c7a56ab.mesh", "res://.godot/imported/hi.obj-81e2c239d2b4018924220e1e7c7a56ab.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

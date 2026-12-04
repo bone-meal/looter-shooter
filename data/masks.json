@@ -558,6 +558,36 @@
 			"trade": true,
 			"text": "A close-fitting black hood with two faces. The front is a lifelike silicone man, lined and stubbled, his jaw a separate piece; the back is a white porcelain face with its lips wired shut and pale eyes that glow and blink.",
 			"fx": {"glow": [0.75, 0.9, 1.0], "glow_strength": 6.0, "pulse_hz": 0.15, "blink_every": 5.0}
+		},
+		"time_thief": {
+			"name": "Time Thief",
+			"source": "playtime",
+			"base": "plague",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "A clockmaker's plague mask in dark oxblood leather and brass. The long beak opens into a brass cage of turning gears, gear trains turn behind both clear lenses, a clock dial ticks on the brow, a toothed brass ring circles the crown, and a big winding key stands out of the back. Brass sparks fall from the eyes.",
+			"fx": {"glow": [1.0, 0.75, 0.35], "glow_strength": 1.5, "pulse_hz": 1.0, "spin": {"at": [-0.0426, 0.1554, -0.116], "axis": [-0.6924, 0.1466, -0.7064], "hz": 0.15, "mirror": true}, "sparks": {"at": [[0.0425, 0.1293, -0.124], [-0.0426, 0.1294, -0.124]], "radius": 0.006, "amount": 2, "dir": [0.0, -1.0, -0.2], "gravity": 1.0, "life": 1.0, "glow": 2.0, "color": [1.0, 0.72, 0.3]}}
+		},
+		"endless_shift": {
+			"name": "Endless Shift",
+			"source": "playtime",
+			"base": "mascot",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "A theme-park bunny mascot head at the end of a shift that never ends. Heavy lids droop over dark lenses, the face has slumped and runs down past the jaw in glossy drips like warm wax, one ear stands bent over and the other has melted down the side. Steam rises off the crown.",
+			"fx": {"glow_strength": 0.0, "breathe": 0.002, "mist": {"at": [0.0, 0.269, 0.0125], "radius": 0.05, "amount": 6, "dir": [0.0, 1.0, 0.0], "rise": 0.04, "life": 2.5, "size": 0.05, "color": [0.92, 0.95, 0.95, 0.22]}, "sparks": {"at": [[0.0684, -0.0105, -0.0671], [-0.0091, 0.0116, -0.0976], [-0.0741, -0.0144, -0.06]], "amount": 1, "drip": 0.005, "life": 1.4, "gravity": 0.8, "glow": 0.2, "color": [0.3, 0.6, 0.5]}}
+		},
+		"final_form": {
+			"name": "The Final Form",
+			"source": "playtime",
+			"base": "hockey",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "A prestige helmet that rebuilds itself: a gunmetal core with a crest of three glowing gold chevrons, and a face that changes every so often in a burst of gold, from a white goalie plate with gold ridges to angled armour with a glowing visor to a bone skull over a steel jaw.",
+			"fx": {"glow": [1.0, 0.72, 0.25], "glow_strength": 2.5, "pulse_hz": 0.3, "forms": {"ids": ["final_form_ballistic", "final_form_skull"], "every": 20.0, "sparks": {"at": [0.0, 0.14, -0.03], "radius": 0.1, "amount": 30, "dir": [0.0, 1.0, 0.0], "gravity": -0.4, "life": 1.3, "glow": 3.0, "color": [1.0, 0.75, 0.3], "burst": 0.6}}}
 		}
 	}
 }
