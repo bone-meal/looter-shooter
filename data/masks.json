@@ -528,6 +528,36 @@
 			"trade": true,
 			"text": "A smooth black glass face with circuitry under its surface: cyan traces run from the brow over the cheeks and jaw, data pulses race along them, the eye rims glow, and now and then a band across the eyes glitches sideways. A ribbed data cable is plugged into the back of the hood.",
 			"fx": {"glow": [0.3, 0.9, 1.0], "glow_strength": 2.0, "pulse_hz": 0.3, "drift": [0.6, 40.0], "flick": {"by": [0.004, 0.0, 0.0], "every": 4.0}}
+		},
+		"bone_collector": {
+			"name": "Bone Collector",
+			"source": "loot",
+			"base": "skull",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A bleached skull worn over a rag-wrapped neck, a beast's jaw lashed on beneath its own and a fan of ribs rising from the crown. Strands of finger bones hang over the eyes and sway, two bird skulls peer from the temples, two long bones are wired crosswise over the back, and a necklace of teeth and knuckles rattles at the collar.",
+			"fx": {"glow_strength": 0.0, "flick": {"by": [0.003, 0.0, 0.0], "every": 3.0}, "sparks": {"at": [[0.0325, 0.1325, -0.1435], [-0.0325, 0.1325, -0.1435]], "radius": 0.02, "amount": 2, "dir": [0.0, -0.3, 0.0], "gravity": 0.3, "life": 1.6, "glow": 0.0, "color": [0.85, 0.8, 0.66]}}
+		},
+		"toxic_harlequin": {
+			"name": "Toxic Harlequin",
+			"source": "loot",
+			"base": "mascot",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A jester's head in purple and teal diamonds with a white face, glossy black eyes and a wide crooked smile stitched shut. Glowing goo in green, pink and yellow pools on the cap, runs from the eyes and mouth and stains the felt, drips off the bells on the three cap points, and gathers in the white ruff.",
+			"fx": {"glow": [0.5, 1.0, 0.2], "glow_from_col": true, "glow_strength": 2.0, "pulse_hz": 0.5, "sparks": {"at": [[0.057, 0.019, -0.135], [-0.057, 0.0376, -0.135], [0.04, 0.056, -0.13]], "amount": 2, "drip": 0.003, "life": 1.2, "gravity": 1.2, "glow": 3.0, "color": [0.5, 1.0, 0.2]}}
+		},
+		"silent_partner": {
+			"name": "Silent Partner",
+			"source": "loot",
+			"base": "half",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A close-fitting black hood with two faces. The front is a lifelike silicone man, lined and stubbled, his jaw a separate piece; the back is a white porcelain face with its lips wired shut and pale eyes that glow and blink.",
+			"fx": {"glow": [0.75, 0.9, 1.0], "glow_strength": 6.0, "pulse_hz": 0.15, "blink_every": 5.0}
 		}
 	}
 }

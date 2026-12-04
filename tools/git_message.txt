@@ -1,9 +1,9 @@
-Loot masks batch 3: Doctor's Remorse, Asphalt King, Phantom Protocol
+Loot masks batch 4: Bone Collector, Toxic Harlequin, Silent Partner
 
-Three loot masks from the colosseum chest, sculpted, baked and listed in data/masks.json.
-Doctor's Remorse: clean white plague doctor mask, red crosses that glow, mourning ribbon, lavender petals drifting.
-Asphalt King: goalie mask surfaced like cracked road, cat's eyes and hi-vis bands catching light, a crown of cones.
-Phantom Protocol: black glass face with cyan circuit traces, data pulses, a glitch band that jumps, a data cable.
+Bone Collector: bird skull beaks turned forward, longer finger-bone fringe, two long bones wired crosswise over the back; fringe sways, bone dust falls.
+Toxic Harlequin: felt stained round the goo, thicker goo with blobs, a goo puddle with runs on the cap, wider crooked stitched smile; glowing drips.
+Silent Partner: fine lines, stubble shading and hair-stroke brows on the front face; brighter blinking eyes on the back face.
+All 13 loot masks are now in.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
