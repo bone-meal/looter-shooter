@@ -261,6 +261,7 @@ var _camo_tab := CamoTab.new()  # the player card's Camos tab
 var _knife_locker := KnifeLocker.new(KnifeSkin.rules())  # (polish1 D5b) owned skinned knives (saved "knives")
 var _knife_tab := KnifeTab.new()  # the player card's Knives tab
 var _mask_locker := MaskLocker.new(MaskModel.db())  # (polish1 D5c) owned masks + the worn one (saved "masks")
+var _playtime_minute := -1  # (polish1 D5c) the minute of playtime last checked for playtime masks
 var _mask_tab := MaskTab.new()  # the player card's Masks tab
 var _trophies := BossTrophyKeeper.new()  # (polish1 E4) boss trophies owned + worn (saved "boss_trophies")
 var _trophy_tab := BossTrophyTab.new()  # the player card's Trophies tab
@@ -6597,6 +6598,11 @@ func _process(delta: float) -> void:
 	_player_hud.boss_ratio = _director.boss_ratio()
 	_player_hud.menu_keys = _menu_keys()
 	_progress.played = int(_stats.total("seconds_played"))  # (polish1 item 135) saved and sent with the card
+	if floori(_progress.played / 60.0) != _playtime_minute:  # (polish1 D5c) once a minute: a playtime mask earned?
+		_playtime_minute = floori(_progress.played / 60.0)
+		for pid: String in MaskModel.db().playtime_due(_progress.played):
+			if not _mask_locker.has(pid):
+				give_mask(pid, "for %d hours played" % int(MaskModel.db().mask(pid).get("hours", 0)))
 	var on_island := not _in_arena and not _in_fantasy and _on_island(_player.global_position)
 	var watching: bool = net != null and net.rounds.is_client()  # the host runs the rounds: we show what it tells us
 	var island_round: int = net.rounds.round_number if watching else _rounds.rules.number

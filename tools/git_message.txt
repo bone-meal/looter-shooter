@@ -1,9 +1,6 @@
-Playtime masks: Time Thief, Endless Shift, The Final Form
+Playtime masks are earned at 10 / 50 / 200 hours played
 
-Time Thief: oxblood plague cowl with a caged brass beak, lens gear trains that turn (spin mirror: both sides counter-rotate), a brow clock, a toothed crown ring, temple clockwork and a winding key; brass sparks fall from the eyes.
-Endless Shift: a tired bunny mascot head melting into glossy drips, one ear bent and one melted down the side; steam off the crown, slow drips.
-The Final Form: a gunmetal prestige core with a gold chevron crest and three face shells (hockey, ballistic, skull) swapped every 20 s in a gold burst (fx forms: one MaskMesh, its mesh and material swapped by a timer).
-mask_check also checks each form's files and the swap.
+Data hours on each playtime mask (Time Thief 10, Endless Shift 50, The Final Form 200); core/mask_db.gd playtime_due(seconds); the session checks the character's saved playtime once a minute and gives each mask once with the usual notice; mask_check tests the thresholds.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

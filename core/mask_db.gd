@@ -47,6 +47,16 @@ func of_source(source: String) -> Array:
 	return out
 
 
+# The playtime masks earned by `seconds` played (data "hours" on each playtime mask; director 2026-12-04: 10 / 50 / 200).
+func playtime_due(seconds: int) -> Array:
+	var out: Array = []
+	for id: String in of_source("playtime"):
+		var h := float(mask(id).get("hours", -1.0))
+		if h >= 0.0 and float(seconds) >= h * 3600.0:
+			out.append(id)
+	return out
+
+
 # A drop roll: "" or the id of one mask of `source`, at the data's chance `drop_key` (boss / elite / chest).
 func roll_drop(drop_key: String, source: String, rng: RandomNumberGenerator) -> String:
 	var pool := of_source(source)
