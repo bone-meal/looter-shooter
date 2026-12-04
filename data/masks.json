@@ -498,6 +498,36 @@
 			"trade": true,
 			"text": "A scarred, hairless scavenger's head with its lips cut away and a bolted steel jaw of serrated teeth in their place. Small red eyes sit under a heavy brow, crude stitches close old wounds, steel studs run down the crest, and every few seconds the lower jaw grinds and throws a spark.",
 			"fx": {"glow": [1.0, 0.15, 0.05], "glow_strength": 2.5, "pulse_hz": 0.15, "flick": {"by": [0.005, 0.0, 0.0], "every": 3.0}, "sparks": {"at": [[0.0, 0.068, -0.19], [0.03, 0.07, -0.17], [-0.03, 0.07, -0.17]], "radius": 0.01, "amount": 1, "dir": [0.0, -0.3, -1.0], "gravity": 0.6, "life": 0.5, "glow": 2.0, "color": [1.0, 0.6, 0.2]}}
+		},
+		"doctors_remorse": {
+			"name": "Doctor's Remorse",
+			"source": "loot",
+			"base": "plague",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A plague doctor's mask kept spotless by a healer who could not save them: clean white leather and a long curved beak, red crosses on the brow, the temples, the beak and the mantle, one silver-rimmed lens cracked, a black mourning ribbon tied round the beak and dried lavender in its vents. The crosses glow softly and petals drift from the vents.",
+			"fx": {"glow": [1.0, 0.1, 0.08], "glow_strength": 1.8, "pulse_hz": 0.4, "sparks": {"at": [[0.036, 0.117, -0.144], [-0.036, 0.117, -0.144]], "radius": 0.01, "amount": 1, "dir": [0.0, -0.2, -0.3], "gravity": 0.02, "life": 2.5, "glow": 0.3, "color": [0.5, 0.35, 0.7]}}
+		},
+		"asphalt_king": {
+			"name": "Asphalt King",
+			"source": "loot",
+			"base": "hockey",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A goalie mask surfaced like an old road: a yellow centre line down the middle, a white edge line round the rim, cracks with weeds pushing through, a pothole in one cheek and two cat's-eye studs on the brow, worn over a work hood with hi-vis bands and crowned with five traffic cones. The cat's eyes and bands catch the light like passing headlights.",
+			"fx": {"glow": [1.0, 0.85, 0.55], "glow_strength": 1.5, "pulse_hz": 0.2, "drift": [0.3, 8.0]}
+		},
+		"phantom_protocol": {
+			"name": "Phantom Protocol",
+			"source": "loot",
+			"base": "payday",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": true,
+			"text": "A smooth black glass face with circuitry under its surface: cyan traces run from the brow over the cheeks and jaw, data pulses race along them, the eye rims glow, and now and then a band across the eyes glitches sideways. A ribbed data cable is plugged into the back of the hood.",
+			"fx": {"glow": [0.3, 0.9, 1.0], "glow_strength": 2.0, "pulse_hz": 0.3, "drift": [0.6, 40.0], "flick": {"by": [0.004, 0.0, 0.0], "every": 4.0}}
 		}
 	}
 }
