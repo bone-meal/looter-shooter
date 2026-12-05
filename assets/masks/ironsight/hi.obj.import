@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c8tgur16c12wy"
+path="res://.godot/imported/hi.obj-b538987b88162d2d33ce2682aef35aac.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hi.obj-b538987b88162d2d33ce2682aef35aac.mesh"]
+
+source_file="res://assets/masks/ironsight/hi.obj"
+dest_files=["res://.godot/imported/hi.obj-b538987b88162d2d33ce2682aef35aac.mesh", "res://.godot/imported/hi.obj-b538987b88162d2d33ce2682aef35aac.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

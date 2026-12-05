@@ -1295,6 +1295,7 @@ func _progress_notices(levels: int) -> void:
 		_sounds.call("play", "achievement_chime")
 		any = true
 	if any:
+		_achievement_masks()
 		_apply_progress()
 		save_profile()
 		card_changed.emit(_progress.to_dict())
@@ -2949,6 +2950,14 @@ func _wear_mask(id: String) -> void:
 	_sounds.call("play", "upgrade_done")
 	_player_hud.notice("Wearing the %s mask" % MaskModel.db().name_of(id) if id != "" else "Mask off")
 	save_profile()
+
+
+# (polish1 D5c) Every mask an unlocked achievement gives (the hero masks) that this player does not own yet.
+func _achievement_masks() -> void:
+	for mid: String in MaskModel.db().achievement_due(_progress.unlocked):
+		if not _mask_locker.has(mid):
+			var ach: Dictionary = _progress.achievement_defs().get(String(MaskModel.db().mask(mid).get("achievement", "")), {})
+			give_mask(mid, "for %s" % String(ach.get("name", "an achievement")))
 
 
 # (polish1 D5c) A mask comes to this player (boss drop, reward, trade): kept, told, and the tab redrawn.
@@ -6603,6 +6612,7 @@ func _process(delta: float) -> void:
 		for pid: String in MaskModel.db().playtime_due(_progress.played):
 			if not _mask_locker.has(pid):
 				give_mask(pid, "for %d hours played" % int(MaskModel.db().mask(pid).get("hours", 0)))
+		_achievement_masks()  # (also gives the masks of achievements unlocked before they had one)
 	var on_island := not _in_arena and not _in_fantasy and _on_island(_player.global_position)
 	var watching: bool = net != null and net.rounds.is_client()  # the host runs the rounds: we show what it tells us
 	var island_round: int = net.rounds.round_number if watching else _rounds.rules.number

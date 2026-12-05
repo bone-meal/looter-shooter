@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://4y3m4kear3t2"
+path="res://.godot/imported/hi.obj-8cc49d24888e9cdb114c88e4b2190e5b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hi.obj-8cc49d24888e9cdb114c88e4b2190e5b.mesh"]
+
+source_file="res://assets/masks/last_stand/hi.obj"
+dest_files=["res://.godot/imported/hi.obj-8cc49d24888e9cdb114c88e4b2190e5b.mesh", "res://.godot/imported/hi.obj-8cc49d24888e9cdb114c88e4b2190e5b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

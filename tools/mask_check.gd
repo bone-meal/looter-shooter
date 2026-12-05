@@ -46,6 +46,12 @@ func _init() -> void:
 	var due10: Array = db.playtime_due(10 * 3600)
 	var due200: Array = db.playtime_due(200 * 3600)
 	say("playtime masks: none at 0 h, Time Thief at 10 h, all three at 200 h", due0.is_empty() and due10 == ["time_thief"] and due200.size() == 3)
+	var achs: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://data/achievements.json")) as Dictionary).get("achievements", {})
+	for mid: String in db.of_source("achievement"):
+		var aid := String(db.mask(mid).get("achievement", ""))
+		say("%s is given by the achievement %s" % [mid, aid], achs.has(aid))
+	var hero: Array = db.achievement_due(["best_50"])
+	say("achievement masks: Round Fifty gives Last Stand, nothing for none", hero == ["last_stand"] and db.achievement_due([]).is_empty())
 	var lk := MaskLocker.new(db)
 	var ok := lk.add("plague_doctor") and lk.add("plague_doctor") and not lk.add("no_such_mask")
 	ok = ok and lk.wear("plague_doctor") and lk.remove("plague_doctor") and lk.worn == "plague_doctor" and lk.remove("plague_doctor") and lk.worn == ""

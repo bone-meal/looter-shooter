@@ -1,6 +1,9 @@
-Playtime masks are earned at 10 / 50 / 200 hours played
+Hero masks batch 1: Ironsight, Trophy Hunter, Last Stand
 
-Data hours on each playtime mask (Time Thief 10, Endless Shift 50, The Final Form 200); core/mask_db.gd playtime_due(seconds); the session checks the character's saved playtime once a minute and gives each mask once with the usual notice; mask_check tests the thresholds.
+Ironsight: a blued-steel plate with a long scope over the right eye, cartridge bands and tally notches over a knit balaclava and a cuffed watch cap; the lens glints, breath puffs from the knit.
+Trophy Hunter: a stag-head hood with big antlers, a shaggy neck ruff, bone charm strings that sway and a trophy cord down the back.
+Last Stand: a scavenged goalie mask with chalk tallies, nailed boards, a wired crack, a torn cloth strip and a swinging oil lantern that flickers.
+Achievement masks: a mask may name its achievement (data achievement); core/mask_db.gd achievement_due gives it when that achievement is unlocked (checked on unlock and once a minute, so earlier unlocks count). Each family's hardest achievement gives its hero mask (Ten Thousand Notches, Hunter of Giants, Round Fifty). mask_check tests the link and that each named achievement exists.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

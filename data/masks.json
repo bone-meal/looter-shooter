@@ -591,6 +591,39 @@
 			"hours": 200,
 			"text": "A prestige helmet that rebuilds itself: a gunmetal core with a crest of three glowing gold chevrons, and a face that changes every so often in a burst of gold, from a white goalie plate with gold ridges to angled armour with a glowing visor to a bone skull over a steel jaw.",
 			"fx": {"glow": [1.0, 0.72, 0.25], "glow_strength": 2.5, "pulse_hz": 0.3, "forms": {"ids": ["final_form_ballistic", "final_form_skull"], "every": 20.0, "sparks": {"at": [0.0, 0.14, -0.03], "radius": 0.1, "amount": 30, "dir": [0.0, 1.0, 0.0], "gravity": -0.4, "life": 1.3, "glow": 3.0, "color": [1.0, 0.75, 0.3], "burst": 0.6}}}
+		},
+		"ironsight": {
+			"name": "Ironsight",
+			"source": "achievement",
+			"achievement": "wkills_5000",
+			"base": "half",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "A marksman's riveted steel plate over a knit balaclava, a long scope over the right eye and a slit for the left. Brass cartridges ride in a band across the brow and round the back, and tally notches are filed into the cheek. A wool watch cap tops it off.",
+			"fx": {"glow": [1.0, 0.85, 0.6], "glow_strength": 2.0, "pulse_hz": 0.2, "mist": {"at": [0.0, 0.0766, -0.135], "radius": 0.01, "amount": 3, "dir": [0.0, -0.2, -1.0], "rise": 0.01, "life": 1.2, "size": 0.03, "color": [0.85, 0.88, 0.9, 0.16]}}
+		},
+		"trophy_hunter": {
+			"name": "Trophy Hunter",
+			"source": "achievement",
+			"achievement": "bosses_all",
+			"base": "animal",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "A hunter's hood made from a great stag's head, huge antlers branching over it and a shaggy ruff round the neck. Strings of beads and claws hang from both sides of the face and sway, and a cord of tin tags and teeth runs down the back.",
+			"fx": {"glow_strength": 0.0, "flick": {"by": [0.003, 0.0, 0.0], "every": 2.0}}
+		},
+		"last_stand": {
+			"name": "Last Stand",
+			"source": "achievement",
+			"achievement": "best_50",
+			"base": "hockey",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "A goalie mask scavenged and patched through a long siege: chalk tallies across the brow and cheeks, boards nailed over the chin and cheek, a crack wired shut and a torn red cloth tied round the brow. A small oil lantern hangs at the temple, flickering and swinging.",
+			"fx": {"glow": [1.0, 0.62, 0.22], "glow_strength": 3.0, "pulse_hz": 3.0, "flick": {"by": [0.004, 0.0, 0.0], "every": 2.5}}
 		}
 	}
 }

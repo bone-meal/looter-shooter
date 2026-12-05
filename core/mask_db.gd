@@ -47,6 +47,16 @@ func of_source(source: String) -> Array:
 	return out
 
 
+# The masks earned by the achievements in `unlocked` (data "achievement" = an achievement id; the hero masks, director
+# 2026-12-05: each family's hardest achievement gives its hero mask).
+func achievement_due(unlocked: Array) -> Array:
+	var out: Array = []
+	for id: String in of_source("achievement"):
+		if unlocked.has(String(mask(id).get("achievement", ""))):
+			out.append(id)
+	return out
+
+
 # The playtime masks earned by `seconds` played (data "hours" on each playtime mask; director 2026-12-04: 10 / 50 / 200).
 func playtime_due(seconds: int) -> Array:
 	var out: Array = []
