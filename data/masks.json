@@ -624,6 +624,39 @@
 			"trade": false,
 			"text": "A goalie mask scavenged and patched through a long siege: chalk tallies across the brow and cheeks, boards nailed over the chin and cheek, a crack wired shut and a torn red cloth tied round the brow. A small oil lantern hangs at the temple, flickering and swinging.",
 			"fx": {"glow": [1.0, 0.62, 0.22], "glow_strength": 3.0, "pulse_hz": 3.0, "flick": {"by": [0.004, 0.0, 0.0], "every": 2.5}}
+		},
+		"champion": {
+			"name": "Champion",
+			"source": "achievement",
+			"achievement": "col_won_50",
+			"base": "ballistic",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "An arena champion's helm of hammered bronze: a face guard pierced with a grille of round holes, a wide brim, ribs and temple bosses over a gold laurel band, and a flaring neck guard. A tall crest of crimson bristles runs from brow to nape and smoulders like an ember.",
+			"fx": {"glow": [1.0, 0.25, 0.1], "glow_strength": 0.7, "pulse_hz": 0.15}
+		},
+		"oathbound": {
+			"name": "Oathbound",
+			"source": "achievement",
+			"achievement": "f_kings",
+			"base": "featureless",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "A sworn knight's calm steel face in a mail coif, rimmed in gold that glows softly. A blue arming band studded with gold rings the brow, a small blue shield marks the forehead, a gold wyvern stands on a twisted torse on top, and a blue tabard tail hangs at the nape.",
+			"fx": {"glow": [1.0, 0.8, 0.45], "glow_strength": 1.5, "pulse_hz": 0.2}
+		},
+		"the_house": {
+			"name": "The House",
+			"source": "achievement",
+			"achievement": "tcg_full_binder",
+			"base": "mascot",
+			"covers": "full",
+			"neck_cut": -0.01,
+			"trade": false,
+			"text": "An oversized playing card for a head: a court-card king on the front with his crown, square beard and an upright sword, the same king upside down on the back, hearts on the sides striped like a deck's edge. Light runs slowly across its gold foil.",
+			"fx": {"glow": [1.0, 0.8, 0.35], "glow_strength": 1.2, "pulse_hz": 0.0, "drift": [0.08, 25.0]}
 		}
 	}
 }

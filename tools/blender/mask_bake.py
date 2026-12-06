@@ -108,6 +108,17 @@ def joined(name, meshes):
     return o
 
 
+# Many big parts joined first and then decimated stall the collapse (The House: 1.9M -> 39k tris, not 14k), so each
+# low part is thinned on its own first to its share of 4x TRIS_HI.
+_total = sum(tri_count(m) for m in low_parts)
+if _total > TRIS_HI * 4:
+    for _k, _me in enumerate(low_parts):
+        _o = bpy.data.objects.new("pre", _me); SC.collection.objects.link(_o)
+        _md = _o.modifiers.new("dec", "DECIMATE"); _md.ratio = TRIS_HI * 4 / _total; _md.use_collapse_triangulate = True
+        _deps = bpy.context.evaluated_depsgraph_get()
+        low_parts[_k] = bpy.data.meshes.new_from_object(_o.evaluated_get(_deps))
+        bpy.data.objects.remove(_o, do_unlink=True)
+
 high = joined("high", high_parts)
 low = joined("low", low_parts)
 print("MASK high %d tris, low before decimate %d tris" % (tri_count(high.data), tri_count(low.data)))
