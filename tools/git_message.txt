@@ -1,9 +1,9 @@
-Graphics depth pass, phase 1: renderer and lighting
+Graphics depth pass: scanned rocks, trees and grass
 
-Forward+ is the default (old settings files move to it once), Realistic lighting retuned: ambient light halved, stronger ambient occlusion that also shades sunlit corners, a lower sun, natural sky colour, lower exposure.
-Every textured surface: stronger relief, occlusion in direct light, broad light and dark variation that breaks up the tiling.
-Island ground: second turned texture scale against repeats, dry and dark patches, deeper grass colour.
-Ultimate: 8192 shadows to 160 m, full bounce light. Project: 16x anisotropic filtering, best soft shadows, full-size AO and SSIL.
+Rocks: seven Poly Haven scanned rock sets cut to game size (tools/blender/nature_rocks.py) on the island shores and in place of Aurelind's boulders and crags (data/fantasy/scans.json, fitted to each prop's own size).
+Trees: three scanned trees (island_tree_01, tree_small_02, jacaranda_tree) as a cut-down scanned trunk plus 1800 leaf-cluster cards rendered from the scan's own leaves (tools/blender/nature_cards.py); Aurelind's oak, ash, storm oak and jungle trees use them. The island's giant trees keep their limbs and village and wear the same leaf cards instead of the faceted blobs.
+Grass: scanned grass clumps as cut-out cards over the island's grass patches and in place of Aurelind's nine-triangle tufts.
+Raw scans download to assets/cc0/_zips/raw (not in git).
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

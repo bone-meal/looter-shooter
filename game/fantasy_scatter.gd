@@ -2,7 +2,7 @@
 # draw call per kind and chunk), blades of grass or wheat, tree trunks' colliders, and the things to gather (trees to
 # chop, ore, crops, herbs, fishing spots on the water), which it hands to game/gather_nodes.gd. Detail drops with
 # distance: far chunks keep only their ground.
-# Dependencies: core/fantasy_terrain.gd, core/fantasy_layout.gd, game/fantasy_land.gd (chunk signals),
+# Dependencies: core/fantasy_terrain.gd, core/fantasy_layout.gd, game/fantasy_land.gd (chunk signals), game/model_library.gd (scanned grass cards),
 # game/fantasy_models.gd, game/gather_nodes.gd.
 extends Node3D
 
@@ -32,6 +32,32 @@ void fragment() {
 }
 """
 
+# (depth pass 2026-12-17) grass as cut-out cards of the scanned CC0 grass (tools/blender/nature_cards.py grass): the
+# card's own colour, pulled toward the region's tuft colour, swaying like the old blades.
+const CARD_CODE := """shader_type spatial;
+render_mode cull_disabled;
+uniform float wind = 1.0;
+uniform sampler2D tex : source_color, filter_linear_mipmap_anisotropic;
+void vertex() {
+	vec3 at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float sway = wind * (sin(TIME * 1.6 + at.x * 0.31 + at.z * 0.23) + 0.5 * sin(TIME * 2.9 + at.x * 0.7));
+	VERTEX.x += sway * 0.05 * VERTEX.y;
+	VERTEX.z += sway * 0.03 * VERTEX.y;
+}
+void fragment() {
+	vec4 t = texture(tex, UV);
+	float top = max(COLOR.r, max(COLOR.g, COLOR.b));
+	ALBEDO = t.rgb * mix(vec3(1.0), COLOR.rgb / max(top, 0.05), 0.35) * 1.3;
+	ALPHA = t.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	NORMAL = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	ROUGHNESS = 0.9;
+	SPECULAR = 0.2;
+	BACKLIGHT = vec3(0.25, 0.3, 0.12);
+}
+"""
+const ModelLibrary = preload("res://game/model_library.gd")
+
 var terrain: FantasyTerrain
 var layout: FantasyLayout  # says where the trees and the things to gather stand
 var gather: Node3D  # game/gather_nodes.gd
@@ -46,6 +72,7 @@ var _meshes := {}
 var _clutter := {}  # model id -> {"many": MultiMesh, "at": Array of Transform3D, "of": Array of chunk keys}
 var _tuft_mesh: ArrayMesh
 var _wind := true
+var _cards := false  # (depth pass) the tufts are scanned grass cards
 var _center := Vector2i(9999, 9999)
 
 
@@ -56,7 +83,9 @@ func setup(land_terrain: FantasyTerrain, world_layout: FantasyLayout, land: Node
 	gather = gather_nodes
 	_node_data = skilling["nodes"]
 	land.chunk_unloaded.connect(_undress)
-	_tuft_mesh = _make_tuft()
+	_tuft_mesh = _make_card_tuft()
+	if _tuft_mesh == null:
+		_tuft_mesh = _make_tuft()  # the scanned grass is not imported: the old blades
 	set_wind(_wind)
 
 
@@ -311,7 +340,9 @@ func _add_tufts(holder: Node3D, key: Vector2i, x0: float, z0: float, size: float
 		if h < terrain.sea + 0.5 or here.y >= 0.3 or (lake_near and terrain.water_at(x, z) != ""):
 			continue
 		var vary := FantasyTerrain.hash01(key.x, key.y, 5000 + i)
-		many.set_instance_transform(shown, Transform3D(Basis(Vector3.UP, vary * TAU).scaled(Vector3(1.0, tall * (0.7 + 0.6 * vary), 1.0)), Vector3(x, h - 0.03, z)))
+		var wide := 1.0 if not _cards else 0.8 + 0.5 * vary  # (depth pass) a card patch grows evenly, a blade tuft only up
+		var up := tall * (0.7 + 0.6 * vary) * (1.6 if _cards else 1.0)  # the cards are 0.55 m tall: the data's height was for 1 m blades
+		many.set_instance_transform(shown, Transform3D(Basis(Vector3.UP, vary * TAU).scaled(Vector3(wide, up, wide)), Vector3(x, h - 0.03, z)))
 		many.set_instance_color(shown, FantasyGround.toned(base.lerp(tip, vary)))
 		shown += 1
 	many.visible_instance_count = shown
@@ -327,6 +358,54 @@ func set_wind(on: bool) -> void:
 	_wind = on
 	if _tuft_mesh != null:
 		(_tuft_mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("wind", 1.0 if on else 0.0)
+
+
+# (depth pass) A patch of three of the scanned grass clumps, side by side, in one mesh (one draw per chunk like the old
+# tuft); null when the scanned grass is not imported.
+func _make_card_tuft() -> ArrayMesh:
+	var clumps := ModelLibrary.meshes("grass_cards")
+	if clumps.size() < 3:
+		return null
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var colors := PackedColorArray()
+	var tex: Texture2D = null
+	var spots := [Vector3(0, 0, 0), Vector3(0.34, 0, 0.18), Vector3(-0.22, 0, 0.3)]
+	for k in 3:
+		var mesh := clumps[(k * 2) % clumps.size()][1] as Mesh
+		var arrays := mesh.surface_get_arrays(0)
+		var mat := mesh.surface_get_material(0) as BaseMaterial3D
+		if mat != null and tex == null:
+			tex = mat.albedo_texture
+		var turn := Basis(Vector3.UP, float(k) * 2.1)
+		var src_v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var src_uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		var order: Array = Array(index) if not index.is_empty() else range(src_v.size())
+		for v: int in order:
+			verts.append(turn * src_v[v] + spots[k])
+			normals.append(Vector3.UP)
+			uvs.append(src_uv[v])
+			colors.append(Color.WHITE)
+	if tex == null:
+		return null
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_COLOR] = colors
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var shader := Shader.new()
+	shader.code = CARD_CODE
+	var card := ShaderMaterial.new()
+	card.shader = shader
+	card.set_shader_parameter("tex", tex)
+	out.surface_set_material(0, card)
+	_cards = true
+	return out
 
 
 func _make_tuft() -> ArrayMesh:

@@ -3,10 +3,13 @@
 # timber, roof, bark, leaf ... see tools/blender/fantasy_kit.py) and carries the part's colour per corner; "paint" is
 # plain matte colour and "glow" unshaded warm light for windows, fire and crystals. `scene` = a model to place once (buildings), `mesh` = its main mesh for
 # drawing many copies in one call (trees, rocks, herbs), `creature` = an enemy's body (tools/blender/fantasy_creatures.py).
-# Dependencies: game/surface_library.gd (the textures behind each kind of part).
+# Dependencies: game/surface_library.gd (the textures behind each kind of part), game/model_library.gd + data/fantasy/scans.json (scanned rocks in place of some props).
 extends RefCounted
 
 const SurfaceLibrary = preload("res://game/surface_library.gd")
+const ModelLibrary = preload("res://game/model_library.gd")
+const SCANS_PATH := "res://data/fantasy/scans.json"
+const PROPS_PATH := "res://data/fantasy/props.json"
 
 const FOLDER := "res://assets/models/fantasy/"
 const KINDS := ["plaster", "adobe", "timber", "wood", "roof", "thatch", "slate", "stone", "sandstone", "cloth", "leather", "metal", "bark", "pinebark", "leaf", "rock", "fur", "scale", "ice", "bone", "feather"]
@@ -14,6 +17,9 @@ const KINDS := ["plaster", "adobe", "timber", "wood", "roof", "thatch", "slate",
 static var _paint: StandardMaterial3D
 static var _glow: StandardMaterial3D
 static var _fixed := {}  # mesh -> true once its materials were replaced
+static var _scans := {}  # (depth pass) prop id -> its fitted scan mesh (or null)
+static var _scan_defs := {}
+static var _prop_sizes := {}
 
 
 static func has_model(id: String) -> bool:
@@ -30,6 +36,9 @@ static func scene(id: String) -> Node3D:
 
 
 static func mesh(id: String) -> Mesh:
+	var scanned := _scan(id)  # (depth pass) a scanned CC0 model drawn in its place (data/fantasy/scans.json)
+	if scanned != null:
+		return scanned
 	if not has_model(id):
 		return null
 	var root := (load(FOLDER + id + ".gltf") as PackedScene).instantiate()
@@ -39,6 +48,71 @@ static func mesh(id: String) -> Mesh:
 	if out != null:
 		_fix(out)
 	return out
+
+
+# (depth pass 2026-12-17) The scan named for prop `id` in data/fantasy/scans.json, scaled to the prop's own size in
+# data/fantasy/props.json (so placing, colliders and gathering are unchanged) and tinted; null when there is none or
+# its model is not imported. Made once per prop.
+static func _scan(id: String) -> Mesh:
+	if _scans.is_empty():
+		_scans = {"": null}
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SCANS_PATH))
+		var props: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROPS_PATH))
+		if parsed is Dictionary and props is Dictionary:
+			_scan_defs = (parsed as Dictionary).get("props", {})
+			_prop_sizes = (props as Dictionary).get("props", {})
+	if _scans.has(id):
+		return _scans[id] as Mesh
+	var def: Dictionary = _scan_defs.get(id, {})
+	var size: Dictionary = _prop_sizes.get(id, {})
+	var made: Mesh = null
+	if not def.is_empty() and not size.is_empty():
+		var sources: Array = []  # node "" = the first mesh, "*" = every mesh of the model (a tree: trunk + leaf cards)
+		var node := String(def.get("node", ""))
+		for entry: Array in ModelLibrary.meshes(String(def["model"])):
+			if node == "*" or node == "" or String(entry[0]) == node:
+				sources.append(entry[1])
+				if node != "*":
+					break
+		if not sources.is_empty():
+			made = _fitted(sources, Vector3(float(size["w"]), float(size["h"]), float(size["d"])), Color.html(String(def.get("tint", "#ffffff"))))
+	_scans[id] = made
+	return made
+
+
+# One mesh of every surface of `sources`, scaled together to fill a box of `want` metres standing on the ground (its
+# foot at y 0, centred), every surface material tinted by `tint`.
+static func _fitted(sources: Array, want: Vector3, tint: Color) -> Mesh:
+	var box: AABB = (sources[0] as Mesh).get_aabb()
+	for m: Mesh in sources:
+		box = box.merge(m.get_aabb())
+	var k := Vector3(want.x / maxf(box.size.x, 0.001), want.y / maxf(box.size.y, 0.001), want.z / maxf(box.size.z, 0.001))
+	var centre := Vector3(box.position.x + box.size.x * 0.5, box.position.y, box.position.z + box.size.z * 0.5)
+	var out := ArrayMesh.new()
+	for src: Mesh in sources:
+		_fit_into(out, src, k, centre, tint)
+	return out
+
+
+static func _fit_into(out: ArrayMesh, src: Mesh, k: Vector3, centre: Vector3, tint: Color) -> void:
+	for i in src.get_surface_count():
+		var arrays := src.surface_get_arrays(i)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for v in verts.size():
+			verts[v] = (verts[v] - centre) * k
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		var normals: Variant = arrays[Mesh.ARRAY_NORMAL]
+		if normals is PackedVector3Array:  # a stretched shape bends its normals the other way
+			var n_list: PackedVector3Array = normals
+			for v in n_list.size():
+				n_list[v] = (n_list[v] / k).normalized()
+			arrays[Mesh.ARRAY_NORMAL] = n_list
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var mat := src.surface_get_material(i)
+		if mat is BaseMaterial3D and tint != Color.WHITE:
+			mat = (mat as BaseMaterial3D).duplicate()
+			(mat as BaseMaterial3D).albedo_color *= tint
+		out.surface_set_material(out.get_surface_count() - 1, mat)
 
 
 # Gives a mesh made by our model scripts the materials its surfaces are named after (clothes pieces of the rigged

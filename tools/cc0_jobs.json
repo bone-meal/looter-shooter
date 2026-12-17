@@ -1,59 +1,103 @@
 {
- "_about": "Jobs for tools/cc0_fetch.tscn. Already downloaded files are skipped. Done so far: textures sand_01 coast_sand_01 leafy_grass large_sandstone_blocks_01 sandstone_blocks_08 sandstone_cracks gravelly_sand weathered_brown_planks palm_tree_bark (1k+2k); hdri kloofendal_48d_partly_cloudy_puresky 2k; models rock_09 namaqualand_boulder_04 fern_02 calathea_orbifolia_01 anthurium_botany_01 large_iron_gate (1k); fantasy world 2026-11-10 (1k): withered_grass forest_floor snow_02 burned_ground_01 cliff_side aerial_grass_rock dry_ground_01 gravel_ground_01 cobblestone_floor_04 stony_dirt_path medieval_wood white_plaster_rough_01 clay_roof_tiles_02 thatch_roof_angled roof_slates_02 medieval_blocks_02 sandstone_brick_wall_01 hessian_230 brown_leather rusty_metal_02 pine_bark bark_brown_02 clay_plaster. Sea step 7b ground pass 2026-11-16: 2k for the island ground (cliff_side, stony_dirt_path, cobblestone_floor_04, forest_floor, sand_01, coast_sand_01) + patterned_paving_02 (1k + 2k, the town's flagstones).",
+ "_about": "Jobs for tools/cc0_fetch.tscn. Already downloaded files are skipped. Done so far: textures sand_01 coast_sand_01 leafy_grass large_sandstone_blocks_01 sandstone_blocks_08 sandstone_cracks gravelly_sand weathered_brown_planks palm_tree_bark (1k+2k); hdri kloofendal_48d_partly_cloudy_puresky 2k; models rock_09 namaqualand_boulder_04 fern_02 calathea_orbifolia_01 anthurium_botany_01 large_iron_gate (1k); fantasy world 2026-11-10 (1k): withered_grass forest_floor snow_02 burned_ground_01 cliff_side aerial_grass_rock dry_ground_01 gravel_ground_01 cobblestone_floor_04 stony_dirt_path medieval_wood white_plaster_rough_01 clay_roof_tiles_02 thatch_roof_angled roof_slates_02 medieval_blocks_02 sandstone_brick_wall_01 hessian_230 brown_leather rusty_metal_02 pine_bark bark_brown_02 clay_plaster. Sea step 7b ground pass 2026-11-16: 2k for the island ground (cliff_side, stony_dirt_path, cobblestone_floor_04, forest_floor, sand_01, coast_sand_01) + patterned_paving_02 (1k + 2k, the town's flagstones). Depth pass 2026-12-17: 2k of the 15 Aurelind town / farm sets that were 1k only (medieval_wood, white_plaster_rough_01, clay_roof_tiles_02, thatch_roof_angled, roof_slates_02, medieval_blocks_02, gravel_ground_01, withered_grass, dry_ground_01, hessian_230, rusty_metal_02, bark_brown_02, pine_bark, sandstone_brick_wall_01, clay_plaster). Depth pass nature 2026-12-17: raw scans (raw true -> assets/cc0/_zips/raw/, not in git) of trees island_tree_01, island_tree_02, tree_small_02, jacaranda_tree, fir_tree_01; rocks rock_moss_set_01, rock_moss_set_02, boulder_01, rock_07, stone_01, namaqualand_boulder_02, namaqualand_boulder_05, coast_rocks_01; grass and plants grass_medium_01, grass_medium_02, grass_bermuda_01, shrub_02, shrub_04, dandelion_01, cut down in Blender to game models.",
  "index": [],
- "textures": [
-  {
-   "id": "patterned_paving_02",
-   "res": [
-    "1k",
-    "2k"
-   ]
-  },
-  {
-   "id": "cobblestone_floor_04",
-   "res": [
-    "1k",
-    "2k"
-   ]
-  },
-  {
-   "id": "stony_dirt_path",
-   "res": [
-    "1k",
-    "2k"
-   ]
-  },
-  {
-   "id": "cliff_side",
-   "res": [
-    "2k"
-   ]
-  },
-  {
-   "id": "forest_floor",
-   "res": [
-    "2k"
-   ]
-  },
-  {
-   "id": "sand_01",
-   "res": [
-    "2k"
-   ]
-  },
-  {
-   "id": "coast_sand_01",
-   "res": [
-    "2k"
-   ]
-  },
-  {
-   "id": "leafy_grass",
-   "res": [
-    "2k"
-   ]
-  }
- ],
+ "textures": [],
  "hdris": [],
- "models": []
+ "models": [
+  {
+   "id": "island_tree_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "island_tree_02",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "tree_small_02",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "jacaranda_tree",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "fir_tree_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "rock_moss_set_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "rock_moss_set_02",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "boulder_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "rock_07",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "stone_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "namaqualand_boulder_02",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "namaqualand_boulder_05",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "coast_rocks_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "grass_medium_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "grass_medium_02",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "grass_bermuda_01",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "shrub_02",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "shrub_04",
+   "res": "2k",
+   "raw": true
+  },
+  {
+   "id": "dandelion_01",
+   "res": "2k",
+   "raw": true
+  }
+ ]
 }

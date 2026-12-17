@@ -7,11 +7,14 @@
 # smooth convex shell too, and a limb is grown again (another angle, height, pitch) until it keeps out of the village's
 # decks (and their head room), bridges, catwalks, ladders and lifts. The navigation mesh sees the trunk and roots, not the
 # limbs (their own body, group nav_skip).
-# Dependencies: game/surface_library.gd (fx_bark, fx_leaf: grain surfaces coloured by the mesh), core/tree_shape.gd,
+# Dependencies: game/surface_library.gd (fx_bark, fx_leaf: grain surfaces coloured by the mesh), game/model_library.gd (the scanned tree's leaf cards), core/tree_shape.gd,
 # core/treetop_rules.gd (handed in: where the village is).
 extends RefCounted
 
 const SurfaceLibrary = preload("res://game/surface_library.gd")
+const ModelLibrary = preload("res://game/model_library.gd")
+const LEAF_MODEL := "island_tree_01"  # (depth pass) whose leaf cards the giant trees wear
+static var _leaf_cards: StandardMaterial3D
 const TreeShape = preload("res://core/tree_shape.gd")
 
 const SEGS := 14  # round the trunk
@@ -25,6 +28,7 @@ const LIMB_TRIES := 24  # a limb that keeps hitting the village after this many 
 
 
 static func build(parent: Node3D, land: RefCounted, centre: Vector3, tops: RefCounted = null) -> void:
+	_leaf_cards = _card_material()
 	var keep_out := _keep_out(tops)
 	var bark := SurfaceTool.new()
 	bark.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -54,8 +58,32 @@ static func build(parent: Node3D, land: RefCounted, centre: Vector3, tops: RefCo
 		n.position = centre
 		var m := SurfaceLibrary.material(String(pair[1]), Color.WHITE)
 		m.vertex_color_use_as_albedo = true
-		n.material_override = m
+		n.material_override = _leaf_cards if (String(pair[1]) == "fx_leaf" and _leaf_cards != null) else m
 		parent.add_child(n)
+
+
+# (depth pass 2026-12-17) The leaf-card material: the leaf clusters rendered from the scanned CC0 tree
+# (tools/blender/nature_cards.py island_tree_01), as a cut-out, both sides lit, tinted by the card's vertex colour.
+# null when that model is not imported (the old lumpy clumps are used then).
+static func _card_material() -> StandardMaterial3D:
+	for entry: Array in ModelLibrary.meshes(LEAF_MODEL):
+		var mesh := entry[1] as Mesh
+		for i in mesh.get_surface_count():
+			var made := mesh.surface_get_material(i) as BaseMaterial3D
+			if made != null and made.albedo_texture != null and String(made.resource_name).contains("leafcards"):
+				var m := StandardMaterial3D.new()
+				m.albedo_texture = made.albedo_texture
+				m.vertex_color_use_as_albedo = true
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				m.alpha_scissor_threshold = 0.5
+				m.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+				m.cull_mode = BaseMaterial3D.CULL_DISABLED
+				m.roughness = 0.8
+				m.backlight_enabled = true  # sun through the leaves
+				m.backlight = Color(0.16, 0.2, 0.08)
+				m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+				return m
+	return null
 
 
 # How wide the trunk is at height y (from the ground) for a tree of this height and girth (radius).
@@ -282,8 +310,46 @@ static func _limb(st: SurfaceTool, base: Vector3, tip: Vector3, r0: float, r1: f
 			_shell(body, hull)
 
 
-# A leaf clump: a squashed, lumpy icosahedron (subdivided once), darker underneath.
+# A leaf clump. (depth pass) With the scanned leaf cards: a ball of crossed cut-out cards, normals pointing out from its
+# middle so it shades like a volume, darker underneath. It draws exactly the numbers the old clump drew from `rng`, so
+# the limbs after it (and the treetop village fitted round them) keep their shape.
 static func _clump(st: SurfaceTool, c: Vector3, r: float, rng: RandomNumberGenerator) -> void:
+	if _leaf_cards == null:
+		_clump_lumpy(st, c, r, rng)
+		return
+	var squash := rng.randf_range(0.55, 0.7)
+	var shade := rng.randf_range(0.85, 1.1)
+	for i in 42:  # the old clump's lumps: one draw per corner of a once-subdivided icosahedron
+		rng.randf()
+	var local := RandomNumberGenerator.new()
+	local.seed = hash(c.snapped(Vector3(0.01, 0.01, 0.01)))
+	for k in int(r * r * 3.2):
+		var dir := Vector3(local.randfn(), local.randfn(), local.randfn()).normalized()
+		var reach := pow(local.randf_range(0.15, 1.0), 0.45)  # most cards near the outside
+		var at := c + Vector3(dir.x * r, dir.y * r * squash, dir.z * r) * reach
+		var size := local.randf_range(1.7, 2.8)
+		var tile := local.randi() % 4
+		var uv0 := Vector2(float(tile % 2) * 0.5, float(tile / 2) * 0.5)
+		var yaw := local.randf_range(0.0, TAU)
+		for cross in 2:
+			var right := Vector3(cos(yaw + cross * PI * 0.5), 0.0, sin(yaw + cross * PI * 0.5))
+			var up := Vector3.UP.rotated(right, local.randf_range(-0.45, 0.45))
+			var h := size * 0.5
+			var corners := [at - right * h - up * h, at + right * h - up * h, at + right * h + up * h, at - right * h + up * h]
+			var uvs := [uv0 + Vector2(0, 0.5), uv0 + Vector2(0.5, 0.5), uv0 + Vector2(0.5, 0), uv0]
+			for tri: Array in [[0, 1, 2], [0, 2, 3]]:
+				for j: int in tri:
+					var p: Vector3 = corners[j]
+					var out := Vector3(p.x - c.x, (p.y - c.y) / squash, p.z - c.z)
+					var under := clampf(0.55 + 0.55 * (p.y - c.y + r * 0.3) / (r * squash), 0.5, 1.08)
+					st.set_color(Color(under * shade, under * shade, under * shade))
+					st.set_normal(out.normalized() if out.length_squared() > 1e-6 else Vector3.UP)
+					st.set_uv(uvs[j])
+					st.add_vertex(p)
+
+
+# The old clump: a squashed, lumpy icosahedron (subdivided once), darker underneath (when the leaf cards are missing).
+static func _clump_lumpy(st: SurfaceTool, c: Vector3, r: float, rng: RandomNumberGenerator) -> void:
 	var t := (1.0 + sqrt(5.0)) * 0.5
 	var v: Array[Vector3] = [Vector3(-1, t, 0), Vector3(1, t, 0), Vector3(-1, -t, 0), Vector3(1, -t, 0), Vector3(0, -1, t), Vector3(0, 1, t),
 		Vector3(0, -1, -t), Vector3(0, 1, -t), Vector3(t, 0, -1), Vector3(t, 0, 1), Vector3(-t, 0, -1), Vector3(-t, 0, 1)]

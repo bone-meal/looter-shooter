@@ -28,6 +28,7 @@ const CENTER := Vector3(500, 0, 0)  # the middle of the spawn island in the worl
 const SAND := Color(0.9, 0.8, 0.55)
 const SECTORS := 96  # the fewest slices round an island's ground (bigger islands get more: about one per 2.4 m of shore)
 const KEEP_CLEAR := 5.0  # no palm, rock or plant this near a painting, the spawn or the end of a bridge
+const GRASS_PER_M2 := 0.32  # (depth pass) scanned grass clumps per square metre of an island's grass patch
 const POST_GAP := 4.0  # metres between the posts of a plank bridge
 const RAMP := 3.0  # metres of ramp at each end of a bridge or sandbar
 
@@ -76,6 +77,7 @@ static func build(parent: Node3D, land: Archipelago = null) -> Dictionary:
 	IslandTerrain.build(parent, land, CENTER)
 	GiantTrees.build(parent, land, CENTER, tops)  # (polish pass) the limbs keep out of the village
 	_plants(parent, land, clear)
+	_grass(parent, land, clear)
 	var debris: Array = []
 	for i in land.bridges.size():
 		debris.append(_bridge(parent, land, i, blend))
@@ -243,33 +245,81 @@ static func _rocks(parent: Node3D, land: Archipelago, clear: Array[Vector2]) -> 
 	parent.add_child(body)
 	LookProps.add(body, true)
 	# [model, node, how many at scatter 1, smallest size, largest size, real radius of the model in metres, most triangles]
-	for kind: Array in [["namaqualand_boulder_04", "boulder_04", 3, 0.45, 0.9, 1.25, 2000], ["rock_09", "rock_09_LOD0", 8, 5.0, 16.0, 0.07, 6000]]:
-		var rock := ModelLibrary.mesh(String(kind[0]), String(kind[1]))
-		if rock == null:
-			continue
-		rock = MeshLite.lighter(rock, int(kind[6]))  # (polish pass) the boulder model alone had 59 000 triangles (13 of them: 0.77 M)
-		var reach := float(kind[5])
-		for index in land.islands.size():
-			var isle: Dictionary = land.islands[index]
-			var radius := float(isle["radius"])
-			var xforms: Array[Transform3D] = []
-			for i in roundi(float(kind[2]) * float(isle["scatter"])):
-				var angle := rng.randf_range(0.0, TAU)
-				var r := rng.randf_range(radius - 1.6, radius + 2.2)
-				var big := rng.randf_range(float(kind[3]), float(kind[4]))
-				var at: Vector2 = (isle["at"] as Vector2) + Vector2(cos(angle), sin(angle)) * r
-				if _near_any(at, clear, KEEP_CLEAR + 1.0) or land.blocked(at.x, at.y, 2.0, true):
-					continue
-				var spot := Vector3(at.x, land.island_height(index, at.x, at.y) - 0.25 * big * reach, at.y)  # sunk into the sand a little
-				var turn := Basis.from_euler(Vector3(rng.randf_range(-0.2, 0.2), rng.randf_range(0.0, TAU), rng.randf_range(-0.2, 0.2)))
-				xforms.append(Transform3D(turn * Basis.from_scale(Vector3(big, big, big)), spot))
-				var ball := SphereShape3D.new()
-				ball.radius = big * reach * 0.8
-				var shape := CollisionShape3D.new()
-				shape.shape = ball
-				shape.position = spot + Vector3(0, ball.radius * 0.5, 0)
-				body.add_child(shape)
-			_near_only(_field(body, rock, xforms, null), land, index)
+	# (depth pass 2026-12-17) scanned rocks cut to game size (tools/blender/nature_rocks.py): mossy sets, granite, coastal
+	# stone; node "" = every rock of the set, the count shared between them; radius 0 = measured from the mesh.
+	for kind: Array in [["namaqualand_boulder_05", "", 3, 0.9, 1.6, 0.0, 4500], ["rock_moss_set_01", "", 8, 1.4, 2.6, 0.0, 3000],
+			["rock_moss_set_02", "", 8, 1.4, 2.6, 0.0, 3000], ["stone_01", "", 3, 1.0, 1.8, 0.0, 3000], ["coast_rocks_01", "", 2, 0.8, 1.2, 0.0, 2200]]:
+		var variants: Array = []
+		if String(kind[1]) != "":
+			variants.append(ModelLibrary.mesh(String(kind[0]), String(kind[1])))
+		else:
+			for entry: Array in ModelLibrary.meshes(String(kind[0])):
+				variants.append(entry[1])
+		for rock_v: Variant in variants:
+			if rock_v != null:
+				_rock_kind(body, land, clear, rng, rock_v as Mesh, kind, variants.size())
+
+
+static func _rock_kind(body: StaticBody3D, land: Archipelago, clear: Array[Vector2], rng: RandomNumberGenerator, rock_in: Mesh, kind: Array, shares: int) -> void:
+	var rock := MeshLite.lighter(rock_in, int(kind[6]))  # (polish pass) the boulder model alone had 59 000 triangles (13 of them: 0.77 M)
+	var reach := float(kind[5]) if float(kind[5]) > 0.0 else rock.get_aabb().size.length() * 0.5
+	for index in land.islands.size():
+		var isle: Dictionary = land.islands[index]
+		var radius := float(isle["radius"])
+		var xforms: Array[Transform3D] = []
+		for i in ceili(float(kind[2]) * float(isle["scatter"]) / float(shares)):
+			var angle := rng.randf_range(0.0, TAU)
+			var r := rng.randf_range(radius - 1.6, radius + 2.2)
+			var big := rng.randf_range(float(kind[3]), float(kind[4]))
+			var at: Vector2 = (isle["at"] as Vector2) + Vector2(cos(angle), sin(angle)) * r
+			if _near_any(at, clear, KEEP_CLEAR + 1.0) or land.blocked(at.x, at.y, 2.0, true):
+				continue
+			var spot := Vector3(at.x, land.island_height(index, at.x, at.y) - 0.25 * big * reach, at.y)  # sunk into the sand a little
+			var turn := Basis.from_euler(Vector3(rng.randf_range(-0.2, 0.2), rng.randf_range(0.0, TAU), rng.randf_range(-0.2, 0.2)))
+			xforms.append(Transform3D(turn * Basis.from_scale(Vector3(big, big, big)), spot))
+			var ball := SphereShape3D.new()
+			ball.radius = big * reach * 0.8
+			var shape := CollisionShape3D.new()
+			shape.shape = ball
+			shape.position = spot + Vector3(0, ball.radius * 0.5, 0)
+			body.add_child(shape)
+		_near_only(_field(body, rock, xforms, null), land, index)
+
+
+# (depth pass 2026-12-17) Scanned grass clumps (tools/blender/nature_cards.py grass) over every island's grass patch,
+# thinning out toward its ragged edge; one MultiMesh per clump kind and island, drawn only near it. Textured look only.
+static func _grass(parent: Node3D, land: Archipelago, clear: Array[Vector2]) -> void:
+	var clumps := ModelLibrary.meshes("grass_cards")
+	if clumps.is_empty():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 41
+	for index in land.islands.size():
+		var isle: Dictionary = land.islands[index]
+		var mid: Vector2 = isle["at"]
+		var reach := float(isle["grass"])
+		var per_kind: Array = []
+		for k in clumps.size():
+			per_kind.append([] as Array[Transform3D])
+		for i in roundi(GRASS_PER_M2 * PI * reach * reach):
+			var angle := rng.randf_range(0.0, TAU)
+			var r := reach * sqrt(rng.randf())
+			if r > reach - rng.randf_range(0.0, 6.0):  # a ragged edge
+				continue
+			var at := mid + Vector2(cos(angle), sin(angle)) * r
+			if _near_any(at, clear, KEEP_CLEAR - 3.0) or land.height_at(at.x, at.y) < -0.01 or land.blocked(at.x, at.y, 0.4, true):  # (the flat middle is at 0)
+				continue
+			var big := rng.randf_range(0.8, 1.5)
+			var turn := Basis(Vector3.UP, rng.randf_range(0.0, TAU)) * Basis.from_scale(Vector3(big, big * rng.randf_range(0.85, 1.25), big))
+			(per_kind[rng.randi() % clumps.size()] as Array[Transform3D]).append(Transform3D(turn, _world(at)))
+		for k in clumps.size():
+			var xforms: Array[Transform3D] = per_kind[k]
+			if xforms.is_empty():
+				continue
+			var field := _field(parent, clumps[k][1] as Mesh, xforms, null)
+			field.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			LookProps.add(field, true)
+			_near_only(field, land, index)
 
 
 # Ferns and broad-leaf plants around the grass edges and the palm feet (textured look only), per island.

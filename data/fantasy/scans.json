@@ -1,0 +1,80 @@
+{
+ "_about": "(depth pass 2026-12-17) Fantasy props drawn with a scanned CC0 model (assets/cc0/models/<model>/<model>_game.glb, cut down by tools/blender/nature_rocks.py) instead of our own Blender model. node = the mesh inside the model (empty = the first, \"*\" = all of them together, as for the trees); tint multiplies its colour (a darker basalt, a paler limestone, a sand-coloured sandstone). The scan is fitted to the prop's own w / h / d from props.json, so placement, colliders and gathering stay as they were. Delete an entry to get the old model back. Trees (tools/blender/nature_cards.py): the scanned trunk cut down plus leaf-cluster cards of the scan's own leaves.",
+ "props": {
+  "boulder_grey": {
+   "model": "namaqualand_boulder_05",
+   "node": "",
+   "tint": "#ffffff"
+  },
+  "boulder_moss": {
+   "model": "rock_moss_set_02",
+   "node": "rock_moss_set_02_rock08",
+   "tint": "#ffffff"
+  },
+  "boulder_basalt": {
+   "model": "rock_moss_set_01",
+   "node": "rock_moss_set_01_rock01",
+   "tint": "#6b6b74"
+  },
+  "boulder_pale": {
+   "model": "stone_01",
+   "node": "",
+   "tint": "#f2ece2"
+  },
+  "boulder_sand": {
+   "model": "stone_01",
+   "node": "",
+   "tint": "#f4d6a6"
+  },
+  "crag_grey": {
+   "model": "rock_07",
+   "node": "",
+   "tint": "#ffffff"
+  },
+  "crag_moss": {
+   "model": "rock_moss_set_01",
+   "node": "rock_moss_set_01_rock05",
+   "tint": "#ffffff"
+  },
+  "crag_basalt": {
+   "model": "rock_07",
+   "node": "",
+   "tint": "#5c5c66"
+  },
+  "crag_pale": {
+   "model": "rock_07",
+   "node": "",
+   "tint": "#ece6dc"
+  },
+  "crag_sand": {
+   "model": "rock_07",
+   "node": "",
+   "tint": "#ecc898"
+  },
+  "rock_plain": {
+   "model": "rock_moss_set_02",
+   "node": "rock_moss_set_02_rock09",
+   "tint": "#ffffff"
+  },
+  "tree_oak": {
+   "model": "island_tree_01",
+   "node": "*",
+   "tint": "#ffffff"
+  },
+  "tree_ash": {
+   "model": "tree_small_02",
+   "node": "*",
+   "tint": "#ffffff"
+  },
+  "tree_stormoak": {
+   "model": "jacaranda_tree",
+   "node": "*",
+   "tint": "#c8d0c4"
+  },
+  "tree_jungle": {
+   "model": "jacaranda_tree",
+   "node": "*",
+   "tint": "#ffffff"
+  }
+ }
+}

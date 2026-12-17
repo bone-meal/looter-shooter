@@ -8,6 +8,7 @@ extends Node
 const API := "https://api.polyhaven.com"
 const JOBS_PATH := "res://tools/cc0_jobs.json"
 const OUT_DIR := "res://assets/cc0/"
+const RAW_DIR := "res://assets/cc0/_zips/"  # gitignored; a .gdignore there keeps the editor from importing it
 const INDEX_DIR := "res://tools/cc0_index/"
 const LOG_PATH := "res://tools/cc0_fetch.log"
 const MAP_NAMES := {"Diffuse": "diff", "nor_gl": "nor", "arm": "arm", "Displacement": "disp", "Rough": "rough", "AO": "ao"}
@@ -176,6 +177,8 @@ func _job_id() -> String:
 
 
 func _asset_dir() -> String:
+	if bool((_step["job"] as Dictionary).get("raw", false)):  # (depth pass) heavy source scans: outside git and the import (assets/cc0/_zips has a .gdignore)
+		return "%sraw/%s/%s/" % [RAW_DIR, _step["type"], _job_id()]
 	return "%s%s/%s/" % [OUT_DIR, _step["type"], _job_id()]
 
 
