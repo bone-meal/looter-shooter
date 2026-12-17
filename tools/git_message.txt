@@ -1,9 +1,9 @@
-Graphics depth pass: scanned rocks, trees and grass
+Depth pass: overrun island village decorations, roof and grass fixes
 
-Rocks: seven Poly Haven scanned rock sets cut to game size (tools/blender/nature_rocks.py) on the island shores and in place of Aurelind's boulders and crags (data/fantasy/scans.json, fitted to each prop's own size).
-Trees: three scanned trees (island_tree_01, tree_small_02, jacaranda_tree) as a cut-down scanned trunk plus 1800 leaf-cluster cards rendered from the scan's own leaves (tools/blender/nature_cards.py); Aurelind's oak, ash, storm oak and jungle trees use them. The island's giant trees keep their limbs and village and wear the same leaf cards instead of the faceted blobs.
-Grass: scanned grass clumps as cut-out cards over the island's grass patches and in place of Aurelind's nine-triangle tufts.
-Raw scans download to assets/cc0/_zips/raw (not in git).
+- Zombie islands: 9 scenes of a fallen village (wrecked huts, sandbag posts, plank barricades, overturned cart, abandoned camp, beached boat with nets, wood cutting, bones, barrel spills) on every island, densest on home (data/island_decor.json, game/island_decor.gd): clear of every gameplay spot, hills and other scenes, box and cylinder colliders, one MultiMesh per model per island, blood decals.
+- 20 Poly Haven CC0 props cut to game size (tools/blender/decor_props.py); our own sandbag wall, wrecked hut and barricade (tools/blender/island_decor_kit.py); blood decals (tools/make_blood_decals.py).
+- Fixes: grain surfaces take their tint (white slate roofs now grey), cloth tinted down, pale boulders tinted, island grass baked per 16 m patch and not drawn past 70 m, fewer tree leaf cards.
+- Dev: !decor n m set / list / hide / show.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

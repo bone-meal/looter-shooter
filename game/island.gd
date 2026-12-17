@@ -1,5 +1,5 @@
 # Purpose: builds the islands of data/archipelago.json: for each one sand that slopes into the sea and a grass patch;
-# the ocean, palm trees, shore rocks and plants; the ways between the islands (plank bridges and sandbars) with the
+# the ocean, palm trees, shore rocks and plants, the overrun village's scenes (game/island_decor.gd); the ways between the islands (plank bridges and sandbars) with the
 # debris across each; and the paintings on posts. The flat part of every island is exactly height 0, so everything
 # that stands on an island keeps y = 0.
 # Dependencies: core/archipelago.gd (where everything is; the session passes its own so both agree), core/data_store.gd,
@@ -22,6 +22,7 @@ const MeshLite = preload("res://game/mesh_lite.gd")
 const PLANT_TRIS := 2500  # (polish pass) the most triangles one island plant may have (some models had 15 800)
 const IslandTerrain = preload("res://game/island_terrain.gd")
 const GiantTrees = preload("res://game/giant_trees.gd")
+const IslandDecor = preload("res://game/island_decor.gd")
 const TreetopRules = preload("res://core/treetop_rules.gd")
 
 const CENTER := Vector3(500, 0, 0)  # the middle of the spawn island in the world
@@ -29,6 +30,8 @@ const SAND := Color(0.9, 0.8, 0.55)
 const SECTORS := 96  # the fewest slices round an island's ground (bigger islands get more: about one per 2.4 m of shore)
 const KEEP_CLEAR := 5.0  # no palm, rock or plant this near a painting, the spawn or the end of a bridge
 const GRASS_PER_M2 := 0.32  # (depth pass) scanned grass clumps per square metre of an island's grass patch
+const GRASS_PATCH := 16.0  # (depth pass, perf) metres of grass baked into one mesh
+const GRASS_FAR := 70.0  # (depth pass, perf) grass is not drawn beyond this (fades out over the last 10 m)
 const POST_GAP := 4.0  # metres between the posts of a plank bridge
 const RAMP := 3.0  # metres of ramp at each end of a bridge or sandbar
 
@@ -65,6 +68,7 @@ static func build(parent: Node3D, land: Archipelago = null) -> Dictionary:
 			clear.append(Vector2((way["foot"] as Vector3).x, (way["foot"] as Vector3).z))
 		for pylon: Vector2 in way.get("pylons", []):  # (the offshore catwalks' pylons on the land)
 			clear.append(pylon)
+	clear.append_array(IslandDecor.build(parent, land, CENTER, clear, KEEP_CLEAR))  # (depth pass) the overrun village's scenes; palms and rocks keep off them
 	_ocean(parent, land)
 	var patches := PackedVector3Array()
 	for isle: Dictionary in land.islands:
@@ -292,15 +296,20 @@ static func _grass(parent: Node3D, land: Archipelago, clear: Array[Vector2]) -> 
 	var clumps := ModelLibrary.meshes("grass_cards")
 	if clumps.is_empty():
 		return
+	var parts: Array = []  # per clump kind: [vertices, normals, uvs, indices]
+	var material: Material = null
+	for entry: Array in clumps:
+		var arrays := (entry[1] as Mesh).surface_get_arrays(0)
+		parts.append(arrays)
+		if material == null:
+			material = (entry[1] as Mesh).surface_get_material(0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41
 	for index in land.islands.size():
 		var isle: Dictionary = land.islands[index]
 		var mid: Vector2 = isle["at"]
 		var reach := float(isle["grass"])
-		var per_kind: Array = []
-		for k in clumps.size():
-			per_kind.append([] as Array[Transform3D])
+		var patches := {}  # (perf) Vector2i patch -> SurfaceTool: grass baked per GRASS_PATCH metres, each patch drawn only near
 		for i in roundi(GRASS_PER_M2 * PI * reach * reach):
 			var angle := rng.randf_range(0.0, TAU)
 			var r := reach * sqrt(rng.randf())
@@ -311,15 +320,35 @@ static func _grass(parent: Node3D, land: Archipelago, clear: Array[Vector2]) -> 
 				continue
 			var big := rng.randf_range(0.8, 1.5)
 			var turn := Basis(Vector3.UP, rng.randf_range(0.0, TAU)) * Basis.from_scale(Vector3(big, big * rng.randf_range(0.85, 1.25), big))
-			(per_kind[rng.randi() % clumps.size()] as Array[Transform3D]).append(Transform3D(turn, _world(at)))
-		for k in clumps.size():
-			var xforms: Array[Transform3D] = per_kind[k]
-			if xforms.is_empty():
-				continue
-			var field := _field(parent, clumps[k][1] as Mesh, xforms, null)
-			field.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			LookProps.add(field, true)
-			_near_only(field, land, index)
+			var key := Vector2i(floori(at.x / GRASS_PATCH), floori(at.y / GRASS_PATCH))
+			if not patches.has(key):
+				var st := SurfaceTool.new()
+				st.begin(Mesh.PRIMITIVE_TRIANGLES)
+				patches[key] = st
+			_bake_clump(patches[key] as SurfaceTool, parts[rng.randi() % parts.size()], Transform3D(turn, _world(at)))
+		for key: Vector2i in patches:
+			var st: SurfaceTool = patches[key]
+			var patch := MeshInstance3D.new()
+			patch.mesh = st.commit()
+			patch.material_override = material
+			patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			patch.visibility_range_end = GRASS_FAR
+			patch.visibility_range_end_margin = 10.0
+			patch.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+			parent.add_child(patch)
+			LookProps.add(patch, true)
+
+
+# One grass clump's triangles, placed by `xform`, into a patch's SurfaceTool.
+static func _bake_clump(st: SurfaceTool, arrays: Array, xform: Transform3D) -> void:
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var order: Variant = arrays[Mesh.ARRAY_INDEX]
+	var list: PackedInt32Array = order if order is PackedInt32Array else PackedInt32Array(range(verts.size()))
+	for v: int in list:
+		st.set_normal(Vector3.UP)
+		st.set_uv(uvs[v])
+		st.add_vertex(xform * verts[v])
 
 
 # Ferns and broad-leaf plants around the grass edges and the palm feet (textured look only), per island.

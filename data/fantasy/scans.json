@@ -19,7 +19,7 @@
   "boulder_pale": {
    "model": "stone_01",
    "node": "",
-   "tint": "#f2ece2"
+   "tint": "#bdb5a8"
   },
   "boulder_sand": {
    "model": "stone_01",
@@ -44,7 +44,7 @@
   "crag_pale": {
    "model": "rock_07",
    "node": "",
-   "tint": "#ece6dc"
+   "tint": "#cfc8bc"
   },
   "crag_sand": {
    "model": "rock_07",

@@ -3111,6 +3111,31 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 				player.call("teleport", Vector3(500.0 + float(words[1]), 0.4, float(words[2])), 0.0)
 				await get_tree().create_timer(0.6, true, false, true).timeout
 				player.call("look_at_point", Vector3(500.0 + float(words[3]), 1.5, float(words[4])))
+		"decor":  # (depth pass) "!decor <n> [m] [set]": stand m metres (default 9) from the n-th overrun-village scene (only scenes of that set when given) on the islands, looking at it; "!decor list": how many of each set where; "!decor hide|show"
+			var scenes: Array = (load("res://game/island_decor.gd") as GDScript).get("placed_scenes")
+			if words.size() > 1 and words[1] in ["hide", "show"]:  # "!decor hide|show": all of it out of / back in the picture (what does it cost?)
+				for found: Node in get_tree().root.find_children("IslandDecor", "StaticBody3D", true, false):
+					(found as Node3D).visible = words[1] == "show"
+				_lines.append("DECOR %s" % words[1])
+			elif words.size() > 1 and words[1] == "list":
+				var count := {}
+				for sc: Array in scenes:
+					count["%s@%d" % [sc[2], sc[0]]] = int(count.get("%s@%d" % [sc[2], sc[0]], 0)) + 1
+				_lines.append("DECOR %d scenes: %s" % [scenes.size(), str(count)])
+			else:
+				if words.size() > 3:
+					scenes = scenes.filter(func(sc: Array) -> bool: return String(sc[2]) == words[3])
+				if scenes.is_empty():
+					_lines.append("DECOR none")
+				else:
+					var sc: Array = scenes[int(words[1]) % scenes.size()]
+					var at: Vector2 = sc[1]
+					var back := float(words[2]) if words.size() > 2 else 9.0
+					var from := at + (Vector2(at.x, at.y) * -1.0).normalized() * back if at.length() > 1.0 else at + Vector2(back, 0.0)  # (from the island's middle side)
+					player.call("teleport", Vector3(500.0 + from.x, 1.0, from.y), 0.0)
+					await get_tree().create_timer(0.6, true, false, true).timeout
+					player.call("look_at_point", Vector3(500.0 + at.x, 0.6, at.y))
+					_lines.append("DECOR at %s %s (island %d)" % [sc[2], str(at), sc[0]])
 		"c3":  # (polish1 C3) "!c3 at x z tx tz" / "perk <id> [m]" / "boat": stand and look (island metres); "!c3 worm x z": a worm drop there; "!c3 fire on|off": the fire pit burns (looks only); "!c3 crab x z": a crab there, killed at once (its remains and the gulls); "!c3 skiff": the skiff builds itself (looks only); "!c3 note": quick revive, perks, down
 			match words[1] if words.size() > 1 else "note":
 				"at":  # "!c3 at x z tx tz": stand there (island metres) and, once there, look at tx tz (1 m up)

@@ -23,6 +23,7 @@ Key files
 - `core/armor_math.gd` (totals + damage after block/defense/resist), `core/status_state.gd` (burn/poison/chill). Armor items live in `data/items.json`; elements in `data/elements.json`.
 - `game/cigarette_model.gd` lit cigarette + smoke; `game/crow_model.gd` giant crow; `game/club_island.gd` + `game/party_people.gd` neon club island and its animated people. Crow rules in `data/crow.json`.
 - `game/island.gd` + `game/painting_art.gd` starting island (x=500): terrain that slopes into the sea (flat inside 12 m), ocean, palms, shore rocks, plants, and the paintings; F on a painting (interact) teleports.
+- `game/island_decor.gd` + `data/island_decor.json` (depth pass) the overrun island village's scenes on every island (wrecked huts, sandbags, barricades, carts, camps, beached boats, bones, blood decals from `assets/decor/`); models from `tools/blender/decor_props.py` (Poly Haven CC0 props) and `tools/blender/island_decor_kit.py` (our own pieces).
 - `game/colosseum.gd` oval arena build (swept wall, seat rows, column gallery, gate portals, cover pillars; one static body with trimesh collision); returns gate spawn points.
 - `game/wave_director.gd` spawns enemies from `core/wave_state.gd`, owns `game/projectile_pool.gd` (48 pooled shots).
 - `game/enemy.gd` one enemy node; decisions in `core/enemy_brain.gd`, hit points in `core/health_state.gd`.

@@ -139,7 +139,8 @@
    "id": "fx_slate",
    "set": "roof_slates_02",
    "tile": 2.0,
-   "grain": true
+   "grain": true,
+   "tint": "#6f747c"
   },
   {
    "id": "fx_stone",
@@ -163,7 +164,8 @@
    "id": "fx_cloth",
    "set": "hessian_230",
    "tile": 0.9,
-   "grain": true
+   "grain": true,
+   "tint": "#c8bca8"
   },
   {
    "id": "fx_leather",

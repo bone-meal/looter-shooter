@@ -388,6 +388,14 @@
    "z": -0.1,
    "solid": true
   },
+  "barricade_planks": {
+   "w": 3.6,
+   "d": 1.96,
+   "h": 1.55,
+   "x": 0.0,
+   "z": 0.39,
+   "solid": true
+  },
   "basalt_columns": {
    "w": 2.98,
    "d": 2.77,
@@ -1859,6 +1867,14 @@
    "z": 0.0,
    "solid": false
   },
+  "hut_wreck": {
+   "w": 7.1,
+   "d": 6.76,
+   "h": 3.84,
+   "x": 0.45,
+   "z": 0.61,
+   "solid": true
+  },
   "ice_shards": {
    "w": 2.25,
    "d": 1.79,
@@ -2759,6 +2775,14 @@
    "h": 0.79,
    "x": -0.01,
    "z": -0.44,
+   "solid": true
+  },
+  "sandbag_wall": {
+   "w": 3.5,
+   "d": 1.26,
+   "h": 0.72,
+   "x": 0.2,
+   "z": -0.38,
    "solid": true
   },
   "sawhorse": {

@@ -323,11 +323,11 @@ static func _clump(st: SurfaceTool, c: Vector3, r: float, rng: RandomNumberGener
 		rng.randf()
 	var local := RandomNumberGenerator.new()
 	local.seed = hash(c.snapped(Vector3(0.01, 0.01, 0.01)))
-	for k in int(r * r * 3.2):
+	for k in int(r * r * 2.2):  # (perf) fewer, larger cards: 3.2 per m2 cost the island 10 ms
 		var dir := Vector3(local.randfn(), local.randfn(), local.randfn()).normalized()
 		var reach := pow(local.randf_range(0.15, 1.0), 0.45)  # most cards near the outside
 		var at := c + Vector3(dir.x * r, dir.y * r * squash, dir.z * r) * reach
-		var size := local.randf_range(1.7, 2.8)
+		var size := local.randf_range(2.1, 3.3)
 		var tile := local.randi() % 4
 		var uv0 := Vector2(float(tile % 2) * 0.5, float(tile / 2) * 0.5)
 		var yaw := local.randf_range(0.0, TAU)

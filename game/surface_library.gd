@@ -102,7 +102,7 @@ static func _apply(id: String) -> void:
 		var grey := texture(set_id, "grain")
 		if grey != null:
 			diff = grey
-			m.albedo_color = Color(2.0, 2.0, 2.0)  # the grey copy averages one half
+			m.albedo_color = Color(2.0, 2.0, 2.0) * Color.html(String(def.get("tint", "#ffffff")))  # the grey copy averages one half; (depth pass) a tint darkens what the model's colour made too light
 	m.albedo_texture = diff
 	m.normal_enabled = nor != null
 	m.normal_texture = nor
