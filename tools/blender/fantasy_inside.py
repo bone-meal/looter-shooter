@@ -112,11 +112,11 @@ def open_house(m, s, w, d, wall_h=3.2, roof_h=2.6, chimney=True):
             door = name == "front"
             for a, b in ([(-half, -DOOR_W / 2 - 0.1), (DOOR_W / 2 + 0.1, half)] if door else [(-half - 0.14, half + 0.14)]):
                 face.box(S(s, "stone"), b - a, 0.5, 0.14, (a + b) / 2, 0.25, 0.07, bevel=fh.soft(0.03))  # footing
+            spots = [-half * 0.62, half * 0.62] if name in ("front", "back") else [0.0]
             if kind == "plaster" and not flat:
-                fh.timber_face(face, s, 0.5, wall_h - 0.5, gap=(0.0, DOOR_W + 0.3) if door else None)
+                fh.timber_face(face, s, 0.5, wall_h - 0.5, gap=(0.0, DOOR_W + 0.3) if door else None, holes=spots)
             elif kind == "stone":
                 fh.stone_face(face, s, 0.0, wall_h)
-            spots = [-half * 0.62, half * 0.62] if name in ("front", "back") else [0.0]
             for u in spots:  # no shutters beside the doorway: the open door lies against that wall
                 fh.window(face, s, u, 1.95, shutters=not flat and not door, stone=kind == "stone" or flat)
         front = fh.Face(m, "front", d / 2, w / 2)
@@ -236,7 +236,8 @@ def build_all():
     mk = fk.Maker()
     mk.model("staff_orb", staff, solid=False)
     mk.model("palisade_gate", palisade_gate, plain=True)
-    mk.sizes["palisade_gate"].update({"walls": [[2.75, 0, 1.5, 0.7], [-2.75, 0, 1.5, 0.7]], "wall_h": 4.3})  # the way through stays open
+    if "palisade_gate" in mk.sizes:  # (ONLY=... may build a few models alone)
+        mk.sizes["palisade_gate"].update({"walls": [[2.75, 0, 1.5, 0.7], [-2.75, 0, 1.5, 0.7]], "wall_h": 4.3})  # the way through stays open
     extra = {}
     for scheme_name, scheme in fk.SCHEMES.items():
         extra["open_house_" + scheme_name] = None
@@ -247,7 +248,8 @@ def build_all():
         extra["open_farmhouse"] = open_house(m, fk.SCHEMES["amber"], 15.0, 10.0, wall_h=3.6, roof_h=3.8)
     mk.model("open_farmhouse", farm, plain=True)
     for name, more in extra.items():
-        mk.sizes[name].update(more)
+        if name in mk.sizes:
+            mk.sizes[name].update(more)
     furniture(mk)
     mk.plain_pass()
     mk.save()

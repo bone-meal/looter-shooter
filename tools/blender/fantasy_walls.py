@@ -142,7 +142,7 @@ def town_gate(m):
         for name in ("front", "back"):
             face = fh.Face(m, name, 1.0, 2.3)
             if GUARD.get("kinds", {}).get("wall", "plaster") == "plaster":  # (polish pass) framed only where the region builds so
-                fh.timber_face(face, GUARD, 5.4, 2.0)
+                fh.timber_face(face, GUARD, 5.4, 2.0, holes=(-1.15, 1.15))
             for u in (-1.15, 1.15):
                 fh.window(face, GUARD, u, 6.55, ww=0.7, wh=0.85)
             for k in range(0 if fh.PLAIN else 6):

@@ -1,9 +1,10 @@
-Depth pass: overrun island village decorations, roof and grass fixes
+Depth pass: building geometry, cobble relief, scanned fir, lighter shadows
 
-- Zombie islands: 9 scenes of a fallen village (wrecked huts, sandbag posts, plank barricades, overturned cart, abandoned camp, beached boat with nets, wood cutting, bones, barrel spills) on every island, densest on home (data/island_decor.json, game/island_decor.gd): clear of every gameplay spot, hills and other scenes, box and cylinder colliders, one MultiMesh per model per island, blood decals.
-- 20 Poly Haven CC0 props cut to game size (tools/blender/decor_props.py); our own sandbag wall, wrecked hut and barricade (tools/blender/island_decor_kit.py); blood decals (tools/make_blood_decals.py).
-- Fixes: grain surfaces take their tint (white slate roofs now grey), cloth tinted down, pale boulders tinted, island grass baked per 16 m patch and not drawn past 70 m, fewer tree leaf cards.
-- Dev: !decor n m set / list / hide / show.
+- Houses (tools/blender/fantasy_house.py): windows set in a deep reveal with the glass back near the wall, thicker timbers standing out of the plaster with worn edges on posts and beams, doors set back in their frames, roofs covered in real courses of tiles, slates or thatch bundles that lap, vary in colour and sag a little. Rebuilt for Amberfield (Hale Farm, Millbrook): farmhouse, cottage, hall, townhouse, shop, barn, chapel, town gate, walk-in houses.
+- Cobbles: half the size and real relief in the ground shader (parallax from the cobblestone height map, dark joints).
+- Pines: the scanned fir (fir_tree_01, split on the PC to pass the 400 MB limit) cut into a card tree; tree_pine uses it.
+- Ultimate shadow map 4096 (was 8192): 3.4 ms less on the island, same reach.
+- Darker blood stains. Tools: split_file, cc0_fetch extra maps and file lists, !sun atlas.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

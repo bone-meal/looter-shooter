@@ -10,6 +10,11 @@
 # shape, but only every other stud and no braces, panels, lattice, joists, courses, straps or pots: about a
 # quarter of the triangles.
 import math
+import random
+
+import bpy  # (bmesh needs Blender loaded first)
+import bmesh
+from mathutils import Matrix
 
 import fantasy_kit as fk
 from fantasy_kit import K, S, c
@@ -27,6 +32,15 @@ PLAIN = False  # set by fantasy_kit.Maker.plain_pass while it builds the low gra
 def soft(bevel):
     """A rounded edge costs about a hundred triangles a block: plain models have none."""
     return 0.0 if PLAIN else bevel
+
+
+def slab(m, mat, size, at, rx=0.0, ry=0.0):
+    """(geometry pass) A block of size (x, up, f) centred at (x, y, f), turned rx degrees about x and ry about f: roof
+    courses that lie on a slope either way."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((at[0], at[2], at[1])) @ Matrix.Rotation(math.radians(ry), 4, "Y")
+        @ Matrix.Rotation(math.radians(rx), 4, "X") @ Matrix.Diagonal((size[0], size[2], size[1], 1.0)))
+    m._add(bm, mat, "Body", 0.0)
 
 
 def tone(mat, k):
@@ -55,19 +69,24 @@ class Face:
 def window(face, s, u, y, ww=0.95, wh=1.15, shutters=False, flowers=False, stone=False):
     """A leaded window: frame, dark glass, mullion and transom, a lattice of lead, a sill; shutters or a flower box."""
     timber = S(s, "stone") if stone else S(s, "timber")
-    face.box(timber, ww + 0.24, wh + 0.24, 0.12, u, y, 0.05)
-    face.box(c(GLASS), ww, wh, 0.1, u, y, 0.075)
+    # (geometry pass) a deep reveal: the frame is four thick pieces standing 0.22 out of the wall and the glass sits
+    # back near the wall's face, so the window is a hole with shadow in it, not a picture stuck on the wall
+    depth = 0.22
+    for side in (-1, 1):
+        face.box(timber, 0.12, wh + 0.24, depth, u + side * (ww / 2 + 0.06), y, depth / 2)
+        face.box(timber, ww + 0.24, 0.12, depth, u, y + side * (wh / 2 + 0.06), depth / 2)
+    face.box(c(GLASS), ww, wh, 0.02, u, y, 0.035)
     if PLAIN:  # frame and glass; shutters as bare boards
         for side in (-1, 1) if shutters else ():
             face.box(S(s, "trim"), 0.44, wh + 0.1, 0.05, u + side * (ww / 2 + 0.37), y, 0.06)
         return
-    face.box(S(s, "timber"), 0.07, wh, 0.12, u, y, 0.085)
-    face.box(S(s, "timber"), ww, 0.06, 0.12, u, y + wh * 0.2, 0.085)
+    face.box(S(s, "timber"), 0.07, wh, 0.07, u, y, 0.08)
+    face.box(S(s, "timber"), ww, 0.06, 0.07, u, y + wh * 0.2, 0.08)
     for k in range(3):  # three crossings of lead make the diamonds
         low = y - wh / 2 + wh * k / 3.0
-        face.rod(c(LEAD), 0.011, (u - ww / 2, low), (u + ww / 2, low + wh / 3.0), 0.13, segs=3)
-        face.rod(c(LEAD), 0.011, (u - ww / 2, low + wh / 3.0), (u + ww / 2, low), 0.13, segs=3)
-    face.box(timber, ww + 0.4, 0.1, 0.24, u, y - wh / 2 - 0.15, 0.1)
+        face.rod(c(LEAD), 0.011, (u - ww / 2, low), (u + ww / 2, low + wh / 3.0), 0.055, segs=3)
+        face.rod(c(LEAD), 0.011, (u - ww / 2, low + wh / 3.0), (u + ww / 2, low), 0.055, segs=3)
+    face.box(timber, ww + 0.46, 0.11, 0.34, u, y - wh / 2 - 0.17, 0.17, bevel=soft(0.02))  # the sill, well out of the wall
     if shutters:
         for side in (-1, 1):
             face.box(S(s, "trim"), 0.44, wh + 0.1, 0.05, u + side * (ww / 2 + 0.37), y, 0.06)
@@ -81,26 +100,26 @@ def window(face, s, u, y, ww=0.95, wh=1.15, shutters=False, flowers=False, stone
             face.m.ball(c(FLOWERS[(k + int(abs(u) * 3)) % len(FLOWERS)]), 0.085, at, u=4, v=2)
 
 
-def timber_face(face, s, y0, height, gap=None, panels=True):
+def timber_face(face, s, y0, height, gap=None, panels=True, holes=()):
     """The frame of one wall of one floor: end posts, sill and top beams, studs, a rail, braces; `gap` = (u, width)
     left free for a doorway. Plaster panels between the studs, each a shade of its own."""
     timber = S(s, "timber")
     long = face.half
     wide = face.name in ("front", "back")
-    for side in (-1, 1):
-        face.box(timber, 0.24, height, 0.1, side * (long - 0.1), y0 + height / 2, 0.03)
+    for side in (-1, 1):  # (geometry pass) posts, beams, rails and studs 0.15-0.18 thick, standing 0.1 out of the plaster, edges worn round
+        face.box(timber, 0.24, height, 0.18, side * (long - 0.1), y0 + height / 2, 0.07, bevel=soft(0.02))
         if PLAIN:
             continue
         if wide:  # a foot brace, clear of the windows
-            face.rod(timber, 0.075, (side * (long - 0.22), y0 + 0.95), (side * (long - 1.0), y0 + 0.22), 0.075)
+            face.rod(timber, 0.075, (side * (long - 0.22), y0 + 0.95), (side * (long - 1.0), y0 + 0.22), 0.09)
         else:
-            face.rod(timber, 0.075, (side * (long - 0.2), y0 + 0.3), (side * (long - 1.3), y0 + height - 0.25), 0.075)
-    face.box(timber, 2 * long, 0.2, 0.1, 0, y0 + height - 0.1, 0.035)
+            face.rod(timber, 0.075, (side * (long - 0.2), y0 + 0.3), (side * (long - 1.3), y0 + height - 0.25), 0.09)
+    face.box(timber, 2 * long, 0.2, 0.17, 0, y0 + height - 0.1, 0.07, bevel=soft(0.02))
     runs = [(-long, long)] if gap is None else [(-long, gap[0] - gap[1] / 2 - 0.02), (gap[0] + gap[1] / 2 + 0.02, long)]
     for a, b in runs:
         if b - a > 0.1:
-            face.box(timber, b - a, 0.2, 0.1, (a + b) / 2, y0 + 0.1, 0.035)
-            face.box(timber, b - a, 0.13, 0.08, (a + b) / 2, y0 + 1.0, 0.03)
+            face.box(timber, b - a, 0.2, 0.17, (a + b) / 2, y0 + 0.1, 0.07, bevel=soft(0.02))
+            face.box(timber, b - a, 0.13, 0.14, (a + b) / 2, y0 + 1.0, 0.06)
     bays = max(2, int(round(2 * long / (0.85 if wide else 1.25))))
     edges = [-long + 2 * long * k / bays for k in range(bays + 1)]
     for k in range(bays):
@@ -110,8 +129,9 @@ def timber_face(face, s, y0, height, gap=None, panels=True):
             shade = 0.8 + 0.2 * ((k * 37 + int(y0 * 10) + len(face.name) * 11) % 10) / 10.0
             if panels and not PLAIN:
                 face.box(tone(S(s, "wall"), shade), edges[k + 1] - edges[k] - 0.12, height - 0.4, 0.03, mid, y0 + height / 2, 0.012)
-        if 0 < k and (not PLAIN or k % 2 == 0) and not (gap is not None and abs(edges[k] - gap[0]) < gap[1] / 2 + 0.05):
-            face.box(timber, 0.13, height - 0.4, 0.08, edges[k], y0 + height / 2, 0.028)
+        in_window = any(abs(edges[k] - hu) < 0.62 for hu in holes)  # (geometry pass) no stud across a window: they stand proud of the glass now
+        if 0 < k and not in_window and (not PLAIN or k % 2 == 0) and not (gap is not None and abs(edges[k] - gap[0]) < gap[1] / 2 + 0.05):
+            face.box(timber, 0.13, height - 0.4, 0.14, edges[k], y0 + height / 2, 0.06)  # (no rounding: studs are many; the posts and beams carry the worn look)
 
 
 def stone_face(face, s, y0, height):
@@ -126,17 +146,18 @@ def stone_face(face, s, y0, height):
 def door(face, s, u, stone=False):
     """A plank door at street level, proud of the plinth: heavy frame, strap hinges, a ring, a lintel, a threshold."""
     frame = S(s, "stone") if stone else S(s, "timber")
-    face.box(frame, 1.42, 2.36, 0.16, u, 1.26, 0.16)
-    face.box(S(s, "trim"), 1.02, 2.04, 0.1, u, 1.16, 0.22)
-    face.box(frame, 1.75, 0.26, 0.22, u, 2.5, 0.19)
+    for side in (-1, 1):  # (geometry pass) jambs and a deep lintel; the leaf sits back inside them
+        face.box(frame, 0.2, 2.36, 0.3, u + side * 0.61, 1.26, 0.15, bevel=soft(0.02))
+    face.box(S(s, "trim"), 1.02, 2.04, 0.08, u, 1.16, 0.06)
+    face.box(frame, 1.75, 0.28, 0.34, u, 2.5, 0.17, bevel=soft(0.02))
     face.box(S(s, "stone"), 1.8, 0.14, 0.62, u, 0.07, 0.3, bevel=soft(0.03))
     if PLAIN:
         return
     for k in (-1, 0, 1):
-        face.box(tone(S(s, "trim"), 0.6), 0.025, 1.96, 0.11, u + k * 0.26, 1.16, 0.22)
+        face.box(tone(S(s, "trim"), 0.6), 0.025, 1.96, 0.09, u + k * 0.26, 1.16, 0.07)
     for dy in (0.55, 1.75):
-        face.box(K("metal", IRON), 0.82, 0.07, 0.03, u - 0.06, dy, 0.285)
-    face.m.ball(K("metal", IRON), 0.065, face.at(u + 0.33, 1.15, 0.31), u=6, v=4)
+        face.box(K("metal", IRON), 0.82, 0.07, 0.03, u - 0.06, dy, 0.115)
+    face.m.ball(K("metal", IRON), 0.065, face.at(u + 0.33, 1.15, 0.14), u=6, v=4)
 
 
 def great_doors(face, s, u, y0, wide, high):
@@ -193,9 +214,7 @@ def gable_roof(m, s, hw, hd, wall_h, roof_h, dormers=0, timbered=True, front=Fal
         if PLAIN:
             continue
         bar(S(s, "timber"), 2 * (along + verge), 0.13, 0.08, 0, low - deep * 0.5, way * (half - 0.03))
-        for k in range(1, 4 if thatch else 6):  # courses, so the big sheets are not blank
-            b = way * half * k / (4.0 if thatch else 6.0)
-            bar(tone(roof, 0.8), 2 * (along + verge) - 0.04, 0.1, 0.16, 0, roof_y(b), b)  # a step that stands out of the slope
+        courses(m, roof, thatch, s.get("kinds", {}).get("roof") == "slate", way, front, along + verge, half, slope, roof_y, at)
     for side in (-1, 1):
         m.prof(S(s, "wall"), 0.12, [(-span, wall_h - 0.05), (-span, roof_y(span) - deep), (0, top - deep - 0.02), (span, roof_y(span) - deep), (span, wall_h - 0.05)], x=side * (along - 0.06), bevel=0.0, across=across)
         if timbered:  # tie beam, king post, struts and a collar
@@ -226,6 +245,34 @@ def gable_roof(m, s, hw, hd, wall_h, roof_h, dormers=0, timbered=True, front=Fal
         m.prof(roof, half * 0.62, [(x - 0.95, base + 1.05), (x, base + 1.6), (x + 0.95, base + 1.05)], x=f + half * 0.14, bevel=0.0, across="f")
         for way in () if PLAIN else (-1, 1):
             m.rod(S(s, "timber"), 0.06, (x + way * 0.95, base + 1.03, f + half * 0.455), (x, base + 1.6, f + half * 0.455), segs=4)
+
+
+def courses(m, roof, thatch, slate, way, front, length, half, slope, roof_y, at):
+    """(geometry pass) One roof sheet covered in real courses from the ridge down to the eave: each course a separate
+    row of tiles, slates or thatch bundles lying a little steeper than the sheet so its lower edge stands up over the
+    next and throws a line of shadow, broken along the ridge into lengths that each sit a touch higher or lower and
+    are never quite one colour, the whole sheet sagging a little toward its middle (an old roof, not a printed one)."""
+    rnd = random.Random(int(length * 100) * 7 + int(half * 100) + (1 if way > 0 else 0))
+    pitch = math.degrees(math.atan(slope))
+    run = half * math.hypot(1.0, slope)  # the sheet's length down the slope
+    step, thick, lift, sag = (0.5, 0.13, 7.0, 0.09) if thatch else ((0.28, 0.035, 5.0, 0.04) if slate else (0.33, 0.05, 6.0, 0.05))
+    rows = max(3, int(run / step))
+    for i in range(rows):
+        b = way * half * (i + 0.5) / rows
+        a = -length
+        while a < length - 0.05:
+            piece = min(rnd.uniform(1.1, 2.3) if not thatch else rnd.uniform(1.8, 3.2), length - a)
+            mid = a + piece / 2
+            dip = sag * (1.0 - (mid / length) ** 2) + rnd.uniform(-0.012, 0.012)
+            y = roof_y(b) + thick * 0.5 + 0.008 - dip
+            size_down = step * 1.22
+            mat = tone(roof, rnd.uniform(0.8, 1.06))
+            angle = pitch - lift
+            if front:  # the ridge runs along f, the slope across x
+                slab(m, mat, (size_down, thick, piece), at(mid, y, b), ry=way * angle)
+            else:
+                slab(m, mat, (piece, thick, size_down), at(mid, y, b), rx=-way * angle)
+            a += piece
 
 
 def flat_roof(m, s, hw, hd, wall_h):
@@ -270,19 +317,18 @@ def build(m, s, w, d, floors, roof_h, chimney=True, frame=True, door_x=0.0, gabl
             for name, plane, half in (("front", hd, hw), ("back", hd, hw), ("right", hw, hd), ("left", hw, hd)):
                 face = Face(m, name, plane, half)
                 ground_front = name == "front" and i == 0
-                if timbered:
-                    timber_face(face, s, y0, STOREY, gap=(door_x, 1.4) if ground_front else None)
-                elif stone:
-                    stone_face(face, s, y0, STOREY)
                 if name in ("front", "back"):
                     spots = [-half + 1.3, half - 1.3] + ([0.0] if 2 * half >= 8.5 else [])
                     if 2 * half < 4.6:
                         spots = [0.0]
                 else:
                     spots = [0.0] if 2 * half >= 4.0 else []
+                spots = [u for u in spots if not (ground_front and abs(u - door_x) < 1.45)]
+                if timbered:
+                    timber_face(face, s, y0, STOREY, gap=(door_x, 1.4) if ground_front else None, holes=spots)
+                elif stone:
+                    stone_face(face, s, y0, STOREY)
                 for u in spots:
-                    if ground_front and abs(u - door_x) < 1.45:
-                        continue
                     window(face, s, u, y0 + 1.6, shutters=i == 0 and not flat, flowers=i > 0 and name == "front", stone=stone or flat)
                 if i > 0 and timbered and not PLAIN and name in ("front", "back"):  # the jetty: joist ends and brackets under the overhang
                     count = max(3, int(2 * half / 0.7))

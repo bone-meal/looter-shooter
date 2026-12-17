@@ -22,6 +22,12 @@ from scipy.cluster.vq import kmeans2
 TRUNK_TRIS = 7000
 CARDS = 900          # leaf clusters per tree (two crossed cards each)
 SPRITE = 1024        # pixels per leaf-cluster picture (a 2048 atlas)
+# (geometry pass) per tree: which of the scan's meshes to use (fir_tree_01 holds three trees side by side), which
+# materials are the foliage and which are dropped
+MESHES = {"fir_tree_01": [0]}
+LEAF_WORDS = {"fir_tree_01": ("twig",)}
+DROP_WORDS = {"fir_tree_01": ("dead",)}
+TRUNK_MAP_PX = {"fir_tree_01": 1024}  # the fir's two bark sets at 2k made a 24 MB model
 GRASS_RECTS = [      # the clump pictures in grass_medium_01's atlas, pixels (x0, y0, x1, y1) of 2048
     (401, 1520, 1025, 1853), (1197, 1550, 1873, 1770), (1180, 1766, 1617, 2042), (56, 1784, 413, 2042), (489, 1819, 1023, 2042)]
 
@@ -78,13 +84,21 @@ class Gltf:
             arr = arr.copy().view(dtype).reshape(acc["count"], width)
         return arr
 
-    def primitives(self):
-        """(material name, primitive dict) for every primitive of every mesh, with the node's transform applied later."""
+    def primitives(self, meshes=None):
+        """(material name, primitive dict) for every primitive of every mesh (or of the meshes listed), with the node's transform applied later."""
         out = []
-        for mesh in self.json["meshes"]:
+        for k, mesh in enumerate(self.json["meshes"]):
+            if meshes is not None and k not in meshes:
+                continue
             for prim in mesh["primitives"]:
                 out.append((self.json["materials"][prim["material"]]["name"], prim))
         return out
+
+    def base_colour(self, mat_name):
+        """The file of a material's colour map."""
+        mat = next(x for x in self.json["materials"] if x["name"] == mat_name)
+        ref = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+        return os.path.join(self.dir, self.json["images"][self.json["textures"][ref]["source"]]["uri"])
 
 
 def mesh_from_arrays(name, pos, uv, tris):
@@ -299,11 +313,13 @@ def tree(raw, out, model_id):
     folder = os.path.join(out, model_id)
     os.makedirs(folder, exist_ok=True)
     trunk_prims, leaf_prims = [], []
-    for mat_name, prim in g.primitives():
+    leaf_mat = None
+    for mat_name, prim in g.primitives(MESHES.get(model_id)):
         low = mat_name.lower()
-        if "leaves" in low or "leaf" in low:
+        if any(w in low for w in LEAF_WORDS.get(model_id, ("leaves", "leaf"))):
             leaf_prims.append(prim)
-        elif "branch" in low or "twig" in low:
+            leaf_mat = mat_name
+        elif any(w in low for w in DROP_WORDS.get(model_id, ("branch", "twig"))):
             continue  # twigs are lost inside the canopy cards
         else:
             trunk_prims.append((mat_name, prim))
@@ -347,8 +363,15 @@ def tree(raw, out, model_id):
         base += len(used)
     leaves = mesh_from_arrays("%s_leafpatch" % model_id, np.concatenate(near_pos), np.concatenate(near_uv), np.concatenate(near_tri))
     bpy.context.scene.collection.objects.link(leaves)
-    leaf_src = os.path.join(raw, model_id, "textures", "%s_leaves_diff_2k.jpg" % model_id)
-    rgba_leaf = alpha_from_black(leaf_src, os.path.join(folder, "_leaf_rgba_tmp.png"), threshold=14, shrink=1)
+    leaf_src = g.base_colour(leaf_mat)
+    cutout = leaf_src.replace("_diff_", "_alpha_")
+    if os.path.exists(cutout):  # (geometry pass) the fir's needles: their own alpha map (the colour map is not on black)
+        rgba_leaf = os.path.join(folder, "_leaf_rgba_tmp.png")
+        im = Image.open(leaf_src).convert("RGB")
+        im.putalpha(Image.open(cutout).convert("L").point(lambda v: 255 if v > 127 else 0))
+        im.save(rgba_leaf)
+    else:
+        rgba_leaf = alpha_from_black(leaf_src, os.path.join(folder, "_leaf_rgba_tmp.png"), threshold=14, shrink=1)
     atlas = render_sprites(leaves, picks, radius, axis_xy, rgba_leaf, os.path.join(folder, "%s_leafcards.png" % model_id))
     os.remove(rgba_leaf)
     bpy.data.objects.remove(leaves)
@@ -409,6 +432,10 @@ def tree(raw, out, model_id):
     cards = quad_mesh("%s_leaves" % model_id, quads, uvs, normals)
     cards.data.materials.append(card_material("%s_leafcards" % model_id, atlas))
     bpy.context.scene.collection.objects.link(cards)
+    if model_id in TRUNK_MAP_PX:
+        for img in bpy.data.images:
+            if img.size[0] > TRUNK_MAP_PX[model_id] and "leafcards" not in img.name:
+                img.scale(TRUNK_MAP_PX[model_id], TRUNK_MAP_PX[model_id])
     path = os.path.join(folder, "%s_game.glb" % model_id)
     export(path, [trunk, cards])
     os.remove(atlas)  # packed into the glb

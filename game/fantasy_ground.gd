@@ -8,6 +8,7 @@
 # (polish1 F1a) Rock is read from three sides (triplanar, so steep faces facing any way are not streaked) and snow
 # settles on the level parts of snowy ground (ledges and tops), leaving the steep faces rock. (polish1 looks) Steep rock
 # also mixes in one large read of the photo, so its rock layers do not line up into stripes across mountainsides.
+# (geometry pass) Trodden ground with a height map (cobbles) gets real relief: parallax along the eye's ray, dark joints.
 extends RefCounted
 
 const SurfaceLibrary = preload("res://game/surface_library.gd")
@@ -35,6 +36,10 @@ uniform sampler2D nor_a : hint_normal, repeat_enable, filter_linear_mipmap_aniso
 uniform sampler2D nor_b : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D nor_rock : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D nor_yard : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+#endif
+#ifdef YARD_HEIGHT
+uniform sampler2D disp_yard : hint_default_white, repeat_enable, filter_linear_mipmap;
+uniform float yard_depth = 0.04;
 #endif
 #endif
 
@@ -84,13 +89,48 @@ void fragment() {
 		float rock_l = dot(rock, vec3(0.2126, 0.7152, 0.0722)) / max(dot(1.0 / gain_rock, vec3(0.2126, 0.7152, 0.0722)), 0.001);
 		grain = mix(grain, vec3(rock_l), mix_w.g);
 	}
-	grain = mix(grain, texture(tex_yard, p / tiles.w).rgb * gain_yard, mix_w.b);
+	vec2 py = p / tiles.w;
+	float crevice = 1.0;
+#ifdef YARD_HEIGHT
+	// (geometry pass) the trodden ground's relief: the cobbles stand up out of the ground and their joints sink, the
+	// picture read along the eye's ray through the height map (twelve steps, then the last two blended), and the
+	// joints darkened. Only where there is trodden ground.
+	vec2 gx = dFdx(py);
+	vec2 gy = dFdy(py);
+	if (mix_w.b > 0.01) {
+		vec3 to_eye = normalize((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz);
+		vec2 shift = -to_eye.xz / max(to_eye.y, 0.3) * (yard_depth / tiles.w) / 12.0;
+		vec2 uv = py;
+		float layer = 0.0;
+		float h = textureGrad(disp_yard, uv, gx, gy).r;
+		vec2 prev_uv = uv;
+		float prev_layer = 0.0;
+		float prev_h = h;
+		for (int i = 0; i < 12; i++) {
+			if (layer >= 1.0 - h) {
+				break;
+			}
+			prev_uv = uv;
+			prev_layer = layer;
+			prev_h = h;
+			uv += shift;
+			layer += 1.0 / 12.0;
+			h = textureGrad(disp_yard, uv, gx, gy).r;
+		}
+		float after = (1.0 - h) - layer;
+		float before = (1.0 - prev_h) - prev_layer;
+		uv = mix(uv, prev_uv, clamp(after / (after - before - 0.0001), 0.0, 1.0));
+		py = mix(py, uv, smoothstep(0.0, 0.25, mix_w.b));
+		crevice = mix(0.55, 1.0, textureGrad(disp_yard, py, gx, gy).r);
+	}
+#endif
+	grain = mix(grain, texture(tex_yard, py).rgb * gain_yard * crevice, mix_w.b);
 	ALBEDO = grain * toned(COLOR.rgb);
 	ALBEDO = mix(ALBEDO, toned(SNOW) * (0.9 + 0.2 * dot(grain, vec3(0.33))), snowy);
 #ifdef NORMALS
 	vec3 n = mix(texture(nor_a, p / tiles.x).rgb, texture(nor_b, p / tiles.y).rgb, mix_w.r);
 	n = mix(n, texture(nor_rock, steep / tiles.z).rgb, mix_w.g);
-	NORMAL_MAP = mix(n, texture(nor_yard, p / tiles.w).rgb, mix_w.b);
+	NORMAL_MAP = mix(n, texture(nor_yard, py).rgb, mix_w.b);
 #endif
 	ROUGHNESS = 0.94;
 	SPECULAR = 0.3;
@@ -228,6 +268,13 @@ static func _fill(key: String) -> void:
 		prefix += "#define TEXTURED\n"
 		if normals:
 			prefix += "#define NORMALS\n"
+			# (geometry pass) relief for trodden ground whose set has a height map ("height" metres in data/surfaces.json)
+			var yard_def := SurfaceLibrary.definition(String(ids[3]))
+			var disp := SurfaceLibrary.texture(String(yard_def.get("set", "")), "disp") if yard_def.has("height") and SurfaceLibrary.map_count() >= 3 else null
+			if disp != null:
+				prefix += "#define YARD_HEIGHT\n"
+				m.set_shader_parameter("disp_yard", disp)
+				m.set_shader_parameter("yard_depth", float(yard_def["height"]))
 	if not _shaders.has(prefix):
 		var shader := Shader.new()
 		shader.code = CODE.replace("shader_type spatial;", "shader_type spatial;\n" + prefix)

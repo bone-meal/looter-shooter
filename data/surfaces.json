@@ -339,7 +339,8 @@
   {
    "id": "g_cobble",
    "set": "cobblestone_floor_04",
-   "tile": 2.6,
+   "tile": 1.6,
+   "height": 0.04,
    "gain": [
     3.557,
     4.35,

@@ -75,6 +75,11 @@
    "model": "jacaranda_tree",
    "node": "*",
    "tint": "#ffffff"
+  },
+  "tree_pine": {
+   "model": "fir_tree_01",
+   "node": "*",
+   "tint": "#ffffff"
   }
  }
 }

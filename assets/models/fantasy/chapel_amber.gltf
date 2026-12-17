@@ -1,6 +1,6 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v5.2.41",
+		"generator":"Khronos glTF Blender I/O v5.3.43",
 		"version":"2.0"
 	},
 	"scene":0,
@@ -84,7 +84,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Body",
+			"name":"Body.003",
 			"primitives":[
 				{
 					"attributes":{
@@ -204,14 +204,14 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":392,
+			"count":5168,
 			"max":[
-				3.5999999046325684,
+				3.654865264892578,
 				17.600000381469727,
 				5.480000019073486
 			],
 			"min":[
-				-3.5999999046325684,
+				-3.654865264892578,
 				4.559309959411621,
 				-8.399999618530273
 			],
@@ -220,26 +220,26 @@
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":392,
+			"count":5168,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":392,
+			"count":5168,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":8,
 			"componentType":5123,
-			"count":392,
+			"count":5168,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":9,
 			"componentType":5123,
-			"count":648,
+			"count":7812,
 			"type":"SCALAR"
 		},
 		{
@@ -481,188 +481,188 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":4704,
+			"byteLength":62016,
 			"byteOffset":60688,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4704,
-			"byteOffset":65392,
+			"byteLength":62016,
+			"byteOffset":122704,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3136,
-			"byteOffset":70096,
+			"byteLength":41344,
+			"byteOffset":184720,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3136,
-			"byteOffset":73232,
+			"byteLength":41344,
+			"byteOffset":226064,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1296,
-			"byteOffset":76368,
+			"byteLength":15624,
+			"byteOffset":267408,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1728,
-			"byteOffset":77664,
+			"byteOffset":283032,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1728,
-			"byteOffset":79392,
+			"byteOffset":284760,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1152,
-			"byteOffset":81120,
+			"byteOffset":286488,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1152,
-			"byteOffset":82272,
+			"byteOffset":287640,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":432,
-			"byteOffset":83424,
+			"byteOffset":288792,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":3120,
-			"byteOffset":83856,
+			"byteOffset":289224,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3120,
-			"byteOffset":86976,
+			"byteOffset":292344,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2080,
-			"byteOffset":90096,
+			"byteOffset":295464,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2080,
-			"byteOffset":92176,
+			"byteOffset":297544,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":960,
-			"byteOffset":94256,
+			"byteOffset":299624,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":4032,
-			"byteOffset":95216,
+			"byteOffset":300584,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":4032,
-			"byteOffset":99248,
+			"byteOffset":304616,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2688,
-			"byteOffset":103280,
+			"byteOffset":308648,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2688,
-			"byteOffset":105968,
+			"byteOffset":311336,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1008,
-			"byteOffset":108656,
+			"byteOffset":314024,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":5832,
-			"byteOffset":109664,
+			"byteOffset":315032,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":5832,
-			"byteOffset":115496,
+			"byteOffset":320864,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3888,
-			"byteOffset":121328,
+			"byteOffset":326696,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3888,
-			"byteOffset":125216,
+			"byteOffset":330584,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1464,
-			"byteOffset":129104,
+			"byteOffset":334472,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1608,
-			"byteOffset":130568,
+			"byteOffset":335936,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1608,
-			"byteOffset":132176,
+			"byteOffset":337544,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1072,
-			"byteOffset":133784,
+			"byteOffset":339152,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1072,
-			"byteOffset":134856,
+			"byteOffset":340224,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":432,
-			"byteOffset":135928,
+			"byteOffset":341296,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":136360,
+			"byteLength":341728,
 			"uri":"chapel_amber.bin"
 		}
 	]

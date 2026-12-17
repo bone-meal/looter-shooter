@@ -109,6 +109,18 @@ func _plan_downloads(body: PackedByteArray) -> void:
 	var job: Dictionary = _step["job"]
 	var id := _job_id()
 	var dir := _asset_dir()
+	if bool(job.get("raw", false)):  # (depth pass) the whole file list kept beside a raw download, to find maps the glTF leaves out
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
+		var listing := FileAccess.open(dir + "files.json", FileAccess.WRITE)
+		listing.store_string(body.get_string_from_utf8())
+		listing.close()
+	for keys: Variant in job.get("extra", []):  # (depth pass) more files by their place in the list, e.g. ["twig_alpha", "2k", "png"]
+		var extra := _dig(files, keys as Array)
+		if extra.is_empty():
+			_note("FAILED no %s for %s" % [str(keys), id])
+			_failed += 1
+		else:
+			_queue.push_front({"kind": "get", "url": String(extra["url"]), "path": dir + "textures/" + String(extra["url"]).get_file()})
 	match String(_step["type"]):
 		"textures":
 			for res: Variant in job.get("res", ["1k"]):

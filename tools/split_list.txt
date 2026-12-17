@@ -1,0 +1,1 @@
+res://assets/cc0/_zips/raw/models/fir_tree_01/fir_tree_01.bin

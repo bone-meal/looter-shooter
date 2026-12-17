@@ -5102,7 +5102,11 @@ func _dev(renderer: String, session: Node, words: PackedStringArray) -> void:
 					for light in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
 						(light as DirectionalLight3D).shadow_enabled = on
 			_lines.append("fx %s %s" % [words[1], words[2]])
-		"sun":  # "!sun light_angular_distance 0": one property of every sun in the scene, for the rest of the run or until settings are applied again
+		"sun":  # "!sun light_angular_distance 0": one property of every sun in the scene, for the rest of the run or until settings are applied again; "!sun atlas 4096": the size of the sun's shadow map
+			if words[1] == "atlas":
+				RenderingServer.directional_shadow_atlas_set_size(int(words[2]), true)
+				_lines.append("sun atlas = %s" % words[2])
+				return
 			for light in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
 				if words[2].contains("."):
 					light.set(words[1], float(words[2]))

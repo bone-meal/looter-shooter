@@ -16,9 +16,9 @@ def colour(mask, seed):
     n=noise(seed+50,6)
     edge=cv2.GaussianBlur(mask,(0,0),6); dry=np.clip((mask-edge)*4+0.0,0,1)  # darker drying rim
     dark=np.clip(0.55+0.5*n-0.35*dry,0.2,1.0)
-    rgb=np.stack([0.17*dark,0.018*dark,0.014*dark],-1)
+    rgb=np.stack([0.3*dark,0.035*dark,0.025*dark],-1)  # stored as seen on screen: dark, dried red
     a=np.clip(mask,0,1)*np.clip(0.75+0.3*n,0,1)
-    img=np.concatenate([rgb**(1/2.2),a[...,None]],-1)
+    img=np.concatenate([rgb,a[...,None]],-1)
     return (np.clip(img,0,1)*255).astype(np.uint8)
 def blobs(seed, centres):
     m=np.zeros((N,N),np.float32)

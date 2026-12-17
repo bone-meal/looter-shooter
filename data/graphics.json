@@ -198,7 +198,7 @@
    "realistic": {
     "tex": "2k",
     "maps": 3,
-    "shadows": 8192,
+    "shadows": 4096,
     "shadow_far": 160.0,
     "ssao": true,
     "props": 1.0,
