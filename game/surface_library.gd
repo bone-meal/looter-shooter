@@ -14,6 +14,8 @@ static var _flat := {}      # surface id -> Color used by the flat look
 static var _textured := false
 static var _tex_res := "1k"
 static var _maps := 3       # 1 = colour only, 2 = + normal map, 3 = + occlusion/roughness map
+static var _depth := {}     # (depth pass 2026-12-16) the lighting preset's normal_gain / ao_light / macro (none = engine defaults)
+static var _macro_tex: NoiseTexture2D  # one shared large-scale light/dark variation that breaks up the tiling
 
 
 # The shared material of a surface. `flat` is its colour in the flat look (first caller decides).
@@ -40,12 +42,13 @@ static func material_uv(id: String, flat: Color) -> StandardMaterial3D:
 	return material(id + "@uv", flat)
 
 
-static func configure(textured: bool, tex_res: String, maps: int) -> void:
-	if textured == _textured and tex_res == _tex_res and maps == _maps:
+static func configure(textured: bool, tex_res: String, maps: int, depth := {}) -> void:
+	if textured == _textured and tex_res == _tex_res and maps == _maps and depth == _depth:
 		return
 	_textured = textured
 	_tex_res = tex_res
 	_maps = maps
+	_depth = depth
 	for id: String in _mats:
 		_apply(id)
 
@@ -115,6 +118,40 @@ static func _apply(id: String) -> void:
 	m.uv1_triplanar_sharpness = 4.0
 	m.uv1_scale = (Vector3.ONE / tile / (5.0 if mode == "uv" else 1.0)) if diff != null else Vector3.ONE
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	# (depth pass) deeper relief, occlusion that also darkens direct light, and a broad light/dark variation over the
+	# texture so its repeats do not read as one flat print. A surface may set its own "normal" gain in data/surfaces.json.
+	m.normal_scale = float(def.get("normal", _depth.get("normal_gain", 1.0)))
+	m.ao_light_affect = float(_depth.get("ao_light", 0.0)) if arm != null else 0.0
+	var macro := float(def.get("macro", _depth.get("macro", 0.0)))
+	m.detail_enabled = diff != null and macro > 0.0
+	if m.detail_enabled:
+		m.detail_albedo = _macro(macro)
+		m.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MUL
+		m.detail_uv_layer = BaseMaterial3D.DETAIL_UV_2
+		m.uv2_triplanar = true
+		m.uv2_world_triplanar = mode == ""  # moving things carry the variation with them
+		m.uv2_triplanar_sharpness = 2.0
+		m.uv2_scale = Vector3.ONE / 11.0  # one variation cycle about every 11 m
+
+
+# The shared variation map: soft noise between (1 - strength) and 1 (the MUL blend only darkens).
+static func _macro(strength: float) -> Texture2D:
+	if _macro_tex == null:
+		_macro_tex = NoiseTexture2D.new()
+		_macro_tex.width = 512
+		_macro_tex.height = 512
+		_macro_tex.seamless = true
+		_macro_tex.generate_mipmaps = true
+		var noise := FastNoiseLite.new()
+		noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		noise.frequency = 0.006
+		noise.fractal_octaves = 4
+		_macro_tex.noise = noise
+		_macro_tex.color_ramp = Gradient.new()
+	var ramp := _macro_tex.color_ramp
+	ramp.set_color(0, Color.WHITE * (1.0 - strength))
+	ramp.set_color(1, Color.WHITE)
+	return _macro_tex
 
 
 # Loads one map of a texture set at the configured size, or at the other size when that file is missing.

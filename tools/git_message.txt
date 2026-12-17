@@ -1,1 +1,9 @@
-Release v1.20
+Graphics depth pass, phase 1: renderer and lighting
+
+Forward+ is the default (old settings files move to it once), Realistic lighting retuned: ambient light halved, stronger ambient occlusion that also shades sunlit corners, a lower sun, natural sky colour, lower exposure.
+Every textured surface: stronger relief, occlusion in direct light, broad light and dark variation that breaks up the tiling.
+Island ground: second turned texture scale against repeats, dry and dark patches, deeper grass colour.
+Ultimate: 8192 shadows to 160 m, full bounce light. Project: 16x anisotropic filtering, best soft shadows, full-size AO and SSIL.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5

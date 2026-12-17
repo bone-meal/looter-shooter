@@ -157,8 +157,12 @@ func _textured() -> bool:
 func _apply_world_look() -> void:
 	var tier := _tier()
 	var toon := bool(_shaders.get("toon", false))
-	SurfaceLibrary.configure(_textured(), String(tier.get("tex", "1k")), int(tier.get("maps", 3)))
-	GroundBlend.configure(toon)
+	var depth := {}
+	for key: String in ["normal_gain", "ao_light", "macro"]:  # (depth pass) material depth knobs of the lighting preset
+		if _shaders.has(key):
+			depth[key] = _shaders[key]
+	SurfaceLibrary.configure(_textured(), String(tier.get("tex", "1k")), int(tier.get("maps", 3)), depth)
+	GroundBlend.configure(toon, depth)
 	FantasyGround.configure(toon)
 	IsleGround.configure(toon)
 	var water := 0
@@ -272,6 +276,8 @@ func _apply_environment() -> void:
 	env.adjustment_saturation = float(s.get("saturation", 1.0))
 	env.adjustment_contrast = float(s.get("contrast", 1.0))
 	sun.light_energy = float(s.get("sun_energy", 1.0))
+	if s.has("sun_pitch"):  # (depth pass) a lower sun: longer shadows and light raking across walls and ground
+		sun.rotation_degrees.x = -float(s["sun_pitch"])
 	var shadow_size := int(s.get("shadows", 0))
 	if _textured():
 		shadow_size = int(_tier().get("shadows", shadow_size))  # the realistic look takes its shadow size from the graphics tier
@@ -293,7 +299,8 @@ func _apply_environment() -> void:
 		ssao = float(s.get("ssao", 0.0))
 	env.ssao_enabled = ssao > 0.0
 	env.ssao_intensity = maxf(ssao, 0.01)
-	env.ssao_radius = 1.0
+	env.ssao_radius = float(s.get("ssao_radius", 1.0))
+	env.ssao_light_affect = float(s.get("ssao_light_affect", 0.0))  # (depth pass) contact shading in sunlight too, not only in the shade
 	_apply_forward_extras()
 
 

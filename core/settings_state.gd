@@ -17,9 +17,9 @@ var vsync := true
 var fullscreen := false
 var max_fps := 0
 var show_debug := false
-var graphics := "medium"
+var graphics := "high"  # (depth pass 2026-12-16: laptops set aside for now; was "medium")
 var shaders := "realistic"
-var renderer := "compatibility"  # applied at the next start (game/renderer_switch.gd)
+var renderer := "forward_plus"  # applied at the next start (game/renderer_switch.gd). (depth pass 2026-12-16: was "compatibility")
 var picks := {}  # the player's own choices over the graphics preset: option id -> choice id (data/graphics.json "options"); missing = "preset"
 var bindings := {}  # action -> up to three codes ["key:87", "mouse:4"]; missing = the default (see game/input_setup.gd)
 var dev_commands := true  # chat commands such as /give (game/admin_commands.gd). Director 2026-11-10: ON IN RELEASE BUILDS TOO for now (was: debug builds only)
@@ -50,6 +50,7 @@ func to_dict() -> Dictionary:
 		"sound_groups": sound_groups,
 		"loot_filter": loot_filter,
 		"crosshair": crosshair,
+		"depth_pass": 1,
 	}
 
 
@@ -63,6 +64,9 @@ func from_dict(d: Dictionary) -> void:
 	graphics = String(d.get("graphics", graphics))
 	shaders = String(d.get("shaders", shaders))
 	renderer = String(d.get("renderer", renderer))
+	if not d.has("depth_pass"):  # (depth pass 2026-12-16) a settings file from before it moves ONCE to the full renderer and look
+		renderer = "forward_plus"
+		shaders = "realistic"
 	dev_commands = true  # on everywhere for now (director 2026-11-10); a saved "off" from an older build is ignored
 	volume = clampf(float(d.get("volume", volume)), 0.0, 1.0)
 	var quiet: Variant = d.get("muted_sounds", [])
