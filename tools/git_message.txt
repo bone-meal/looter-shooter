@@ -1,9 +1,1 @@
-Hero masks batch 2: Champion, Oathbound, The House
-
-Champion (col_won_50, ballistic): crimson crest, dome ribs and temple bosses.
-Oathbound (f_kings, featureless): calm steel face, squared mail coif, heavier neck folds.
-The House (tcg_full_binder, mascot): upright sword, deck-edge striped sides.
-mask_bake: thin each low part before the join (many big parts stalled the collapse decimate).
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_016gSias6zhcE1FHgzcyYsY5
+Release v1.20
